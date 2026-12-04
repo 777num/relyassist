@@ -1,0 +1,55 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      RELYASSIST_MODEL_PROVIDER: extractive
+      RELYASSIST_EMBEDDING_PROVIDER: tfidf
+      RELYASSIST_API_KEY: ""
+      RELYASSIST_EMBEDDING_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.1"
+          enable-cache: true
+      - run: uv sync --frozen --extra dev --python 3.12
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen python scripts/check_secrets.py
+      - run: uv run --frozen pytest
+      - run: uv run --frozen relyassist evaluate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --check src/relyassist/static/app.js
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t relyassist:ci .
+      - run: docker run -d --name relyassist-ci -p 127.0.0.1:8000:8000 relyassist:ci
+      - name: Check container health
+        shell: bash
+        run: |
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/health; then exit 0; fi
+            sleep 2
+          done
+          docker logs relyassist-ci
+          exit 1
+      - if: always()
+        run: docker rm -f relyassist-ci

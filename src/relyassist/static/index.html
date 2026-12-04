@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233c">
+  <title>RelyAssist · 有依据的开发助手</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#message">跳到提问</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="项目与会话">
+      <a class="brand" href="/" aria-label="RelyAssist 首页"><span class="brand-mark" aria-hidden="true">R<span>·</span></span><span>RelyAssist<small>DEVELOPER EVIDENCE</small></span></a>
+      <div class="project-block">
+        <label class="eyebrow" for="project-id">当前项目</label>
+        <form id="project-form" class="project-form">
+          <input id="project-id" value="default" maxlength="80" autocomplete="off" spellcheck="false" aria-label="项目 ID">
+          <button class="icon-button" type="submit" title="切换项目" aria-label="切换项目">↵</button>
+        </form>
+        <p class="small muted">会话和记忆按项目分开保存</p>
+      </div>
+      <button id="new-thread" class="new-thread" type="button"><span aria-hidden="true">＋</span> 新建会话 <kbd>Ctrl K</kbd></button>
+      <div class="history-heading"><span class="eyebrow">最近会话</span><button id="refresh-threads" class="text-button" title="刷新会话" aria-label="刷新会话">↻</button></div>
+      <nav id="thread-list" class="thread-list" aria-label="会话列表"><p class="empty-hint">尚无会话</p></nav>
+      <div class="sidebar-footer">
+        <button id="memory-button" class="sidebar-action" type="button"><span aria-hidden="true">◈</span><span>项目记忆<small>查看、更新与删除</small></span><span aria-hidden="true">↗</span></button>
+        <div class="source-health"><span class="status-dot" id="health-dot"></span><span id="corpus-summary">正在读取知识库…</span></div>
+        <a class="small api-link" href="/docs" target="_blank" rel="noopener noreferrer">API 文档 <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-title"><button id="menu-button" class="icon-button mobile-only" aria-label="展开项目栏" aria-expanded="false">☰</button><div><span class="eyebrow">开发者问题取证</span><h1 id="thread-title">新的会话</h1></div></div>
+        <div class="topbar-actions"><span class="mode-badge" id="provider-badge">连接中</span><button id="evidence-toggle" class="outline-button" aria-expanded="true" aria-controls="evidence-panel">证据 <span id="evidence-count">0</span></button></div>
+      </header>
+
+      <div class="environment-bar">
+        <label for="package">框架<select id="package"><option value="">沿用会话</option><option value="langgraph">LangGraph</option><option value="langchain">LangChain</option></select></label>
+        <label class="version-field" for="version">项目版本<input id="version" list="version-options" placeholder="未知 / 沿用会话" autocomplete="off" spellcheck="false" maxlength="80"><datalist id="version-options"></datalist></label>
+        <label class="retrieval-field" for="retrieval-mode">检索<select id="retrieval-mode"><option value="hybrid">混合检索</option><option value="bm25">BM25</option><option value="vector">向量检索</option></select></label>
+        <button id="environment-button" class="text-button path-button" type="button" title="设置可读取的项目路径">项目路径 <span aria-hidden="true">⌁</span></button>
+      </div>
+
+      <div id="mode-notice" class="mode-notice" hidden></div>
+      <div id="alert" class="alert" role="alert" hidden></div>
+      <section id="chat-scroll" class="chat-scroll" aria-label="对话内容">
+        <div id="welcome" class="welcome">
+          <div class="welcome-symbol" aria-hidden="true"><span>⌕</span><i></i></div>
+          <div class="eyebrow">先确认环境，再给出方案</div>
+          <h2>让开发问题的答案，<br>有据可循。</h2>
+          <p>检索官方资料，核对适用版本。继续追问时，<br class="desktop-only">保留你的环境、已选方案和每次修正。</p>
+          <div class="suggestions">
+            <button data-prompt="LangGraph 如何持久化会话？需要提供哪些版本信息？"><span class="suggestion-icon">↳</span><span>保存会话状态<small>持久化与 checkpointer</small></span><span aria-hidden="true">↗</span></button>
+            <button data-prompt="LangGraph 的短期记忆和跨会话长期记忆有什么区别？"><span class="suggestion-icon">◈</span><span>理解记忆边界<small>线程状态与长期存储</small></span><span aria-hidden="true">↗</span></button>
+            <button data-prompt="我想把同步调用改成异步，检索文档前需要确认什么？"><span class="suggestion-icon">⇄</span><span>调整执行方式<small>异步调用与版本约束</small></span><span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite" aria-relevant="additions"></div>
+      </section>
+
+      <div class="composer-wrap">
+        <div id="execution-status" class="execution-status" role="status" hidden><span class="working-dot"></span><span id="execution-label">正在准备…</span></div>
+        <form id="chat-form" class="composer">
+          <label for="message" class="sr-only">输入开发问题</label>
+          <textarea id="message" placeholder="描述你的问题，也可以补充依赖版本、报错和已有方案…" rows="2" maxlength="12000" required></textarea>
+          <div class="composer-bottom"><span id="conversation-context">答案将附带可查看的来源</span><div><span class="key-hint">Enter 发送 · Shift Enter 换行</span><button id="stop-button" class="stop-button" type="button" hidden>■ 停止</button><button id="send-button" class="send-button" type="submit" aria-label="发送问题">发送 <span aria-hidden="true">↑</span></button></div></div>
+        </form>
+        <p class="composer-note">证据适用范围以来源为准。资料不足时，助手会请求补充或说明限制。</p>
+      </div>
+    </main>
+
+    <aside class="evidence-panel" id="evidence-panel" aria-label="回答证据">
+      <div class="evidence-heading"><div><span class="eyebrow">SOURCE EVIDENCE</span><h2>回答依据</h2></div><button id="evidence-close" class="icon-button" title="收起证据" aria-label="收起证据">×</button></div>
+      <div id="evidence-empty" class="evidence-empty"><div aria-hidden="true">▤</div><h3>证据会出现在这里</h3><p>每条引用包含原文片段、来源链接<br>和资料适用范围。</p></div>
+      <div id="citations" class="citations"></div>
+      <div id="run-summary" class="run-summary" hidden></div>
+    </aside>
+  </div>
+  <button id="sidebar-backdrop" class="sidebar-backdrop" hidden aria-label="关闭项目栏"></button>
+
+  <dialog id="memory-dialog" aria-labelledby="memory-title">
+    <div class="dialog-header"><div><span class="eyebrow">PROJECT MEMORY</span><h2 id="memory-title">项目记忆</h2></div><button class="icon-button" data-close="memory-dialog" aria-label="关闭记忆窗口">×</button></div>
+    <p class="dialog-description">只保存你明确希望跨会话保留的配置或偏好。当前请求中的修正优先；不同项目独立保存。</p>
+    <form id="memory-form" class="memory-form"><label>名称<input id="memory-key" placeholder="例如 language、preferred_backend" pattern="[A-Za-z0-9_.-]+" maxlength="80" required></label><label>内容<textarea id="memory-value" rows="2" maxlength="2000" placeholder="例如 优先使用中文解释，代码使用 Python" required></textarea></label><button class="primary-button" type="submit">保存记忆</button></form>
+    <div id="memory-list" class="memory-list"></div>
+    <p id="memory-error" class="dialog-error" role="alert"></p>
+  </dialog>
+
+  <dialog id="environment-dialog" aria-labelledby="environment-title">
+    <div class="dialog-header"><div><span class="eyebrow">PROJECT ENVIRONMENT</span><h2 id="environment-title">读取项目依赖</h2></div><button class="icon-button" data-close="environment-dialog" aria-label="关闭环境窗口">×</button></div>
+    <p class="dialog-description">可选。填写服务端已授权的项目目录，助手通过只读工具检查依赖声明与锁定版本。不会执行项目代码。</p>
+    <form id="environment-form"><label class="stacked-label">项目目录<input id="project-path" placeholder="C:\Users\you\projects\my-app" autocomplete="off" spellcheck="false"></label><p class="small muted" id="allowed-roots">目录权限由服务端 RELYASSIST_PROJECT_ROOTS 配置。</p><div class="dialog-actions"><button class="outline-button" type="button" id="clear-path">清除路径</button><button class="primary-button" type="submit">应用到本会话</button></div></form>
+  </dialog>
+
+  <dialog id="trace-dialog" class="trace-dialog" aria-labelledby="trace-title">
+    <div class="dialog-header"><div><span class="eyebrow">EXECUTION TRACE</span><h2 id="trace-title">执行记录</h2></div><button class="icon-button" data-close="trace-dialog" aria-label="关闭执行记录">×</button></div>
+    <pre id="trace-content" tabindex="0"></pre>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

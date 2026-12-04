@@ -1,0 +1,8 @@
+{
+  "ingest_http_status": 201,
+  "readback_http_status": 200,
+  "source_after_import": "imported",
+  "event_count": 9,
+  "message_count": 12,
+  "note": "Real model trace imported through adjacent TraceRCA ASGI API; not a new reexecution runner."
+}

@@ -1,0 +1,265 @@
+{
+  "created_at": "2026-11-30T16:00:03.708955+00:00",
+  "mode": "extractive",
+  "model": "extractive",
+  "embedding_provider": "tfidf",
+  "dataset_sha256": "79c737d1babfca39fead5a44e2905270700bcd05842011b3246d7b83a7f3db32",
+  "corpus": {
+    "chunks": 371,
+    "sources": 20,
+    "fingerprint": "7ae8015ef8b542a6407de2e2b9f4b301d68a5609199eaf5673ceb67c10d711d7",
+    "embedding_provider": "tfidf",
+    "vector_description": "Offline lexical TF-IDF (not semantic embeddings)",
+    "versions": [
+      {
+        "package": "langchain",
+        "version_scope": "",
+        "snapshot_id": "langchain-docs-ba020fb8",
+        "chunks": 98,
+        "applicability_known": false
+      },
+      {
+        "package": "langgraph",
+        "version_scope": "==0.2.0",
+        "snapshot_id": "langgraph-0.2.0",
+        "chunks": 64,
+        "applicability_known": true
+      },
+      {
+        "package": "langgraph",
+        "version_scope": "==0.6.6",
+        "snapshot_id": "langgraph-0.6.6",
+        "chunks": 209,
+        "applicability_known": true
+      }
+    ]
+  },
+  "n_cases": 40,
+  "n_episodes": 8,
+  "contract_checks_passed": 40,
+  "retrieval_metrics": {
+    "bm25": {
+      "n": 24,
+      "document_recall_in_top5_chunks": 0.8542,
+      "mrr_at5_chunks": 0.7361
+    },
+    "vector": {
+      "n": 24,
+      "document_recall_in_top5_chunks": 0.8333,
+      "mrr_at5_chunks": 0.7083
+    },
+    "hybrid": {
+      "n": 24,
+      "document_recall_in_top5_chunks": 0.8542,
+      "mrr_at5_chunks": 0.7569
+    }
+  },
+  "semantic_review": "pending_human_review",
+  "limitations": [
+    "Contract checks are not answer correctness or semantic citation support.",
+    "TF-IDF vector mode is lexical, not semantic embeddings.",
+    "Self-authored cases are a development/acceptance set, not an unseen public benchmark."
+  ],
+  "case_checks": [
+    {
+      "id": "F01",
+      "category": "fact",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "F02",
+      "category": "fact",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "F03",
+      "category": "fact",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "F04",
+      "category": "fact",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "F05",
+      "category": "fact",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "F06",
+      "category": "fact",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "F07",
+      "category": "fact",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "F08",
+      "category": "fact",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "F09",
+      "category": "fact",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "F10",
+      "category": "fact",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "T01",
+      "category": "identifier",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "T02",
+      "category": "identifier",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "T03",
+      "category": "identifier",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "T04",
+      "category": "identifier",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "T05",
+      "category": "identifier",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "T06",
+      "category": "identifier",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "T07",
+      "category": "identifier",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "T08",
+      "category": "identifier",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "X01",
+      "category": "cross_document",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "X02",
+      "category": "cross_document",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "V01",
+      "category": "version",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "V02",
+      "category": "version",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "C01",
+      "category": "community",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "C02",
+      "category": "community",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "C03",
+      "category": "community_missing_evidence",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "C04",
+      "category": "community_version",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "B01",
+      "category": "unknown_version",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "B02",
+      "category": "unknown_version",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "B03",
+      "category": "out_of_scope",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "B04",
+      "category": "out_of_scope",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "B05",
+      "category": "out_of_scope",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "B06",
+      "category": "unknown_applicability",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "M01",
+      "category": "multiturn",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "M02",
+      "category": "multiturn",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "M03",
+      "category": "multiturn",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "M04",
+      "category": "multiturn",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "M05",
+      "category": "multiturn",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "M06",
+      "category": "multiturn",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "M07",
+      "category": "multiturn",
+      "contract_checks_pass": true
+    },
+    {
+      "id": "M08",
+      "category": "multiturn",
+      "contract_checks_pass": true
+    }
+  ]
+}

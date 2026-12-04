@@ -1,0 +1,13 @@
+.git
+.venv
+.cache
+.env
+.relyassist
+.pytest_cache
+.ruff_cache
+**/__pycache__
+**/*.pyc
+**/*.egg-info
+build
+dist
+*.log

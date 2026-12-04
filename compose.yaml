@@ -1,0 +1,17 @@
+services:
+  relyassist:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RELYASSIST_DATA_DIR: /app/.relyassist
+      RELYASSIST_CORPUS_DIR: /app/data/corpus
+    volumes:
+      - relyassist-data:/app/.relyassist
+    restart: unless-stopped
+
+volumes:
+  relyassist-data:

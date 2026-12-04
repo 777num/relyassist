@@ -1,0 +1,5 @@
+# Authored test fixture; this is not a third-party production project.
+[project]
+name = "checkpoint-demo"
+version = "0.1.0"
+dependencies = ["langgraph>=0.6,<0.7", "langgraph-checkpoint-sqlite>=2,<3"]

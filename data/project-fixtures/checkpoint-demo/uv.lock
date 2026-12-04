@@ -1,0 +1,12 @@
+# Authored test fixture for manifest parsing, not an installable environment lock.
+version = 1
+
+[[package]]
+name = "langgraph"
+version = "0.6.6"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "langgraph-checkpoint-sqlite"
+version = "2.0.11"
+source = { registry = "https://pypi.org/simple" }
