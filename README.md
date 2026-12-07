@@ -31,7 +31,7 @@ uv sync --frozen --extra dev --python 3.12
 uv run --frozen relyassist serve --port 8000
 ```
 
-打开 **http://127.0.0.1:8000**。资料已随仓库提供，安装依赖后无需额外下载知识库。
+打开 **[http://127.0.0.1:8000](http://127.0.0.1:8000)**。资料已随仓库提供，安装依赖后无需额外下载知识库。
 
 > 默认使用 `extractive` 回答模式与 `tfidf` 检索后端：系统检索并整理原文摘录，不调用大模型，也不调用付费 embedding API。TF-IDF 是词项向量，不等同于语义 embedding。
 
@@ -49,7 +49,7 @@ uv run --frozen relyassist search "checkpointer thread_id persistence" --package
 
 输出为 JSON，包含片段、来源、版本范围和排名。当前随附语料中，首条命中是 `Persistence > Threads`，`version_scope` 为 `==0.6.6`，可继续回到固定提交的官方原文。
 
-需要接入自己的前端或脚本时，启动服务后访问 **http://127.0.0.1:8000/docs** 查看交互式 API 文档。
+需要接入自己的前端或脚本时，启动服务后访问 **[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)** 查看交互式 API 文档。
 
 ### 启用模型回答
 
@@ -87,7 +87,7 @@ RELYASSIST_PROJECT_ROOTS=C:\Users\you\projects
 docker compose up --build -d
 ```
 
-访问地址仍为 http://127.0.0.1:8000，会话数据保存在 `relyassist-data` 命名卷中。容器默认无法读取宿主机项目；如需读取，请在 [`compose.yaml`](compose.yaml) 中添加指定目录的只读挂载，并将允许根设为容器内路径。
+访问地址仍为 [http://127.0.0.1:8000](http://127.0.0.1:8000)，会话数据保存在 `relyassist-data` 命名卷中。容器默认无法读取宿主机项目；如需读取，请在 [`compose.yaml`](compose.yaml) 中添加指定目录的只读挂载，并将允许根设为容器内路径。
 
 ## 工作原理
 
