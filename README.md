@@ -1,127 +1,166 @@
 # RelyAssist
 
-面向 LangChain / LangGraph 的开发者问题取证助手。读取项目环境，检索适用的官方资料，在多轮中保留方案与修正，回答附带可回到原文的引用。资料或版本依据不足时，说明缺口并请求补充。
+**面向 LangChain / LangGraph 的版本感知问答助手：先核对项目版本，再检索官方资料，让回答有据可查。**
 
-主线：**项目环境 → 版本约束 → 文档检索 → 受控补查 → 回答与证据 → 多轮修正 → 执行记录**。
+[![CI](https://github.com/777num/relyassist/actions/workflows/ci.yml/badge.svg)](https://github.com/777num/relyassist/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-blue)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-本次实现与真实验收记录见 [交付记录](docs/implementation-acceptance.md)。数据为20份官方固定提交文件、371片段、40个验收初稿；题集语义审核仍待独立人工完成。
+[快速开始](#快速开始) · [工作原理](#工作原理) · [评测结果](#评测结果) · [文档导航](#文档导航)
 
-## 本地启动
+查到一段 API 示例之后，它是否适用于当前项目？修改依赖版本后，上一轮的建议是否还成立？RelyAssist 将项目依赖、版本约束和文档来源放到同一条问答链路中，帮助开发者核对这些问题。
 
-需要 Python 3.12 和 [uv](https://docs.astral.sh/uv/)。在项目根目录执行：
+项目提供本地 Web 界面、命令行检索和 HTTP API。默认无需 API Key，即可体验真实文档检索、引用查看和多轮状态管理；配置模型 API 后，可启用模型驱动的补查与回答生成。
 
-```powershell
-uv sync --frozen --extra dev --python 3.12 --cache-dir .cache/uv
-uv run --frozen --cache-dir .cache/uv relyassist serve --port 8000
+## 核心能力
+
+- **按版本找资料**：区分依赖声明、锁定版本和用户指定的目标版本，按适用范围过滤文档；版本依据不足时请求澄清。
+- **查看回答依据**：检索固定提交的官方资料，保留原文片段、来源链接和版本范围；支持 BM25、TF-IDF 词项向量及 RRF 融合检索。
+- **连续追问与修正**：通过 LangGraph + SQLite 保存会话状态；项目记忆可查看、更新和删除，当前明确指令优先于历史偏好。
+- **只读检查项目环境**：通过 MCP stdio 读取允许目录内的依赖文件，限制文件格式、大小与访问范围，并为工具调用设置预算。
+- **观察执行过程**：Web 界面支持 SSE 流式响应、取消、来源侧栏和执行记录；可选导出轨迹到 TraceRCA。
+
+## 快速开始
+
+准备 Python 3.12 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)，在终端执行：
+
+```bash
+git clone https://github.com/777num/relyassist.git
+cd relyassist
+uv sync --frozen --extra dev --python 3.12
+uv run --frozen relyassist serve --port 8000
 ```
 
-打开 <http://127.0.0.1:8000>。静态前端不依赖 npm、CDN 或前端构建服务。
+打开 **http://127.0.0.1:8000**。资料已随仓库提供，安装依赖后无需额外下载知识库。
 
-默认使用无需密钥的 `extractive` 模式和本地 TF-IDF 词项向量。它会执行真实检索并整理原文证据，用于检查应用链路；它不是 LLM 推理，也不代表真实模型准确率。TF-IDF 不称为语义 embedding。
+> 默认使用 `extractive` 回答模式与 `tfidf` 检索后端：系统检索并整理原文摘录，不调用大模型，也不调用付费 embedding API。TF-IDF 是词项向量，不等同于语义 embedding。
 
-页面支持项目切换、历史会话、框架/版本约束、检索模式、流式回答、来源侧栏、执行记录及显式项目记忆。首次可问：
+### 试一次带版本的问答
 
-> LangGraph 如何持久化会话？我需要先提供哪些版本信息？
+1. 在页面中选择 **LangGraph**，将“项目版本”填写为 **0.6.6**。
+2. 提问：`checkpointer thread_id persistence`，在右侧查看原文及其适用版本。
+3. 将“项目版本”改为 **9.9.9**，再次提问。由于资料未覆盖该版本，系统应请求澄清，而不是换用另一版本的文档。
 
-再补充已收录的具体版本，继续追问“改成异步需要调整哪里”。资料版本范围以页面及来源清单为准。
+同样可以直接运行检索命令：
 
-## 使用模型 API
+```bash
+uv run --frozen relyassist search "checkpointer thread_id persistence" --package langgraph --version 0.6.6 --mode hybrid
+```
 
-复制 `.env.example` 为 `.env`，保留本地，不提交密钥。设置服务支持的兼容 API 及模型名称，然后重启：
+输出为 JSON，包含片段、来源、版本范围和排名。当前随附语料中，首条命中是 `Persistence > Threads`，`version_scope` 为 `==0.6.6`，可继续回到固定提交的官方原文。
+
+需要接入自己的前端或脚本时，启动服务后访问 **http://127.0.0.1:8000/docs** 查看交互式 API 文档。
+
+### 启用模型回答
+
+将 [`.env.example`](.env.example) 复制为 `.env`，填写模型服务配置。以下与仓库示例一致，以 DeepSeek 为例：
 
 ```dotenv
 RELYASSIST_MODEL_PROVIDER=api
 RELYASSIST_MODEL=deepseek-flash
 RELYASSIST_BASE_URL=https://api.deepseek.com/v1
-RELYASSIST_API_KEY=在本机填写
+RELYASSIST_API_KEY=在本机填写你的密钥
 RELYASSIST_DEEPSEEK_THINKING=false
 ```
 
-语义向量可另外配置，回答模型与 embedding 服务不必相同：
+重启服务后，模型可基于检索证据补查并生成回答。模型调用按服务商规则计费；模型名与可用性以你的服务账户为准。`.env` 已被 Git 忽略，请勿提交密钥。
 
-```dotenv
-RELYASSIST_EMBEDDING_PROVIDER=api
-RELYASSIST_EMBEDDING_MODEL=text-embedding-3-small
-RELYASSIST_EMBEDDING_BASE_URL=https://api.openai.com/v1
-RELYASSIST_EMBEDDING_API_KEY=在本机填写
-```
+回答模型和检索 embedding 分别配置。启用模型回答后仍可保留免费的本地 TF-IDF；如需语义 embedding，再填写 `.env.example` 中的 `RELYASSIST_EMBEDDING_*` 配置，此时检索也可能产生 API 费用。
 
-真实回答、embedding 和语义评测都会产生所配置服务的费用。使用固定资料和缓存控制重复调用，结果记录模型及用量；当前价格以供应商为准。
+### 读取本地项目依赖
 
-DeepSeek chat密钥不能作为OpenAI embedding密钥。本项目已验证 `deepseek-flash`；DeepSeek默认思考模式会消耗输出预算，应用默认显式关闭，可由配置开启。示例文件只保留空密钥，真实密钥只放被忽略的 `.env`。
-
-## 只读 MCP 项目工具
-
-通过 `RELYASSIST_PROJECT_ROOTS` 明确允许读取的项目根目录，多个路径以分号分隔。页面“项目路径”填写其中的项目目录；容器中应填写挂载后的容器路径。
+默认仅允许读取随仓库提供的 [`data/project-fixtures`](data/project-fixtures)。如需检查自己的项目，在 `.env` 设置允许根目录：
 
 ```dotenv
 RELYASSIST_PROJECT_ROOTS=C:\Users\you\projects
 ```
 
-工具读取依赖声明与锁定版本，并分开返回来源。它不执行项目代码。首次演示可使用仓库内明确标记的项目 fixture；真实项目需要自己的允许目录配置。缺文件、无法解析、越界及 transport 失败应保持可区分。
+多个根目录用 `;` 分隔，Linux / macOS 可填写 `/home/you/projects` 等绝对路径。重启后，在页面“项目路径”中填写该根目录内的具体项目目录。
 
-MCP SDK 与适配路径通过依赖锁文件固定。实现与测试见 `environment.py`、`mcp_server.py`、`mcp_client.py`。不要求同时实现多种 MCP transport 才能完成首版。
+工具只读取依赖声明与锁文件，不执行项目代码。你也可以只在页面填写框架及版本，不授权本地项目目录。
 
-## Docker
+### Docker 启动
 
-需要 Docker Engine / Desktop 和支持可选 `env_file` 的 Docker Compose v2.24+：
+使用 Docker 与 Compose v2.24+：
 
-```powershell
+```bash
 docker compose up --build -d
 ```
 
-Compose 将端口绑定到本机 `127.0.0.1:8000`，会话和记忆保存在命名卷 `relyassist-data`。普通 `docker compose down` 不删除卷。容器内应用以非 root 用户运行。
+访问地址仍为 http://127.0.0.1:8000，会话数据保存在 `relyassist-data` 命名卷中。容器默认无法读取宿主机项目；如需读取，请在 [`compose.yaml`](compose.yaml) 中添加指定目录的只读挂载，并将允许根设为容器内路径。
 
-如需在容器中读取项目，将选定目录只读挂载到一个固定位置，例如 `/projects/my-app`，并将允许根设为 `/projects`；工具不会自动获得宿主机全部目录。若接宿主机的 TraceRCA，配置其容器可访问地址，不能直接把容器内 `127.0.0.1` 当作宿主机。
+## 工作原理
 
-本项目面向个人本地开发。当前不提供互联网多用户认证、租户权限管理或生产流量承诺。CI 配置了 Linux / Windows 基础测试和 Linux Docker smoke；“写有工作流”与“远端工作流已运行通过”分别记录。
-
-## 验证
-
-```powershell
-uv run --frozen --cache-dir .cache/uv pytest
-uv run --frozen --cache-dir .cache/uv ruff check .
-node --check src/relyassist/static/app.js
-uv run --frozen --cache-dir .cache/uv python scripts/check_secrets.py
-uv run --frozen --cache-dir .cache/uv relyassist evaluate
+```mermaid
+flowchart LR
+    Q[问题与目标版本] --> G[LangGraph 问答流程]
+    G --> E[MCP 只读依赖检查]
+    E --> R[版本过滤与文档检索]
+    G --> R
+    D[固定提交的官方资料] --> R
+    R --> A[摘录或模型回答]
+    A --> C[引用与来源侧栏]
+    G <--> S[SQLite 会话与项目记忆]
+    G --> T[执行轨迹]
+    T -. 可选导出 .-> X[TraceRCA]
 ```
 
-默认测试不需要付费 API。真实模型结果、检索基线和人工引用审核须分别报告；没有实测记录时不填成功率或提升值。
+核心流程为 `prepare → reason → tools → reason → finalize`。API 模式下，模型可在调用预算内决定是否补查；默认摘录模式直接使用检索资料组织输出。工具失败、资料不足和版本冲突会保留为可观察的状态。
 
-`relyassist evaluate --live` 明确开启付费生成；完整四轮在线验收可运行 `uv run python scripts/live_smoke.py --allow-paid`。人工审核表输出到 `.relyassist/evaluation/manual-review.csv`。检索指标的精确口径是“前5检索片段覆盖的gold文档比例”和“前5片段首个命中的倒数排名”，不是模型回答正确率。
+声明范围、锁定版本和用户目标版本分别保存。用户改变目标版本时，系统保留原有锁定值并提示冲突；固定文档提交用于追溯来源，不能单独证明它适用于所有版本。设计细节见 [架构说明](docs/architecture.md)。
 
-- 入库：来源、固定提交、内容 hash 与版本范围。
-- 检索：固定用例上的 Recall@5 / MRR，BM25、向量、混合分开比较。
-- 生成与引用：引用存在自动检查；支持具体结论和版本适用性人工检查。
-- 多轮与记忆：完整 episode、版本修正、项目隔离、持久化更新/删除。
+## 评测结果
 
-MCP 真实往返、流式取消与独立启动另做集成检查。构造用例与真实社区问题标记来源，不混称生产用户日志。数据、演示模式、模型模式和人工审核状态的细节见 [验收说明](docs/acceptance.md)。
+随附语料包含 **20 份官方资料快照、371 个片段**。LangGraph 资料标注了 **0.2.0 / 0.6.6** 的适用范围；LangChain 资料保留快照来源，但尚未确认版本适用范围，不能据此承诺特定版本的回答覆盖。
 
-## API
+以下为 **2026-11-30** 留档的离线检索结果，使用同一组 **24 条可答单轮样例**，比较本地检索方案：
 
-启动后访问 <http://127.0.0.1:8000/docs> 查看实际 OpenAPI schema。
+| 检索方式 | Recall@5 | MRR |
+| --- | ---: | ---: |
+| BM25 | 0.8542 | 0.7361 |
+| TF-IDF 词项向量 | 0.8333 | 0.7083 |
+| RRF 融合 | 0.8542 | 0.7569 |
 
-| 接口 | 用途 |
-|---|---|
-| `POST /api/chat` | 完整回答，返回环境、引用、状态与用量 |
-| `POST /api/stream` | fetch/SSE 流式文本、证据、工具进度与最终结果 |
-| `GET /api/threads` | 当前项目的会话列表 |
-| `GET /api/threads/{id}` | 历史消息与回答证据 |
-| `POST /api/threads/{id}/cancel` | 请求取消进行中的执行 |
-| `GET/PUT /api/memory/{project_id}` | 查看、写入或更新显式项目记忆 |
-| `DELETE /api/memory/{project_id}/{key}` | 删除记忆 |
-| `GET /api/corpus` | 资料统计及适用版本范围 |
-| `GET /api/runs/{run_id}` | 结构化执行记录 |
+Recall@5 按前 5 个片段覆盖的目标文档计算；MRR 按其中首个目标文档命中的倒数排名计算。该组实验中，RRF 与 BM25 的召回相同，首个相关结果的排名有所改善。
 
-当前 `project_id` 用于本地项目隔离，不代表身份认证。SSE 的 `result` 是完整结果，浏览器不能把连接关闭当作成功；`done`、错误和取消保持区别。
+完整开发集共 **40 条用例（32 条单轮 + 8 条多轮）**，还覆盖版本澄清、状态更新和失败处理。上述检索指标不代表回答准确率；独立人工语义审核尚未完成。
 
-## 来源与项目关系
+- [逐题结果与检索配置](docs/evidence/offline-evaluation.md) · [机器可读汇总](docs/evidence/offline-evaluation-summary.json)
+- [真实模型四轮对话记录](docs/evidence/live-acceptance.json)：覆盖持久化、异步追问、版本修正与未知版本澄清。
+- [验收方法](docs/acceptance.md) · [实现与验收记录](docs/implementation-acceptance.md)
 
-RelyAssist 独立运行，不需要同时启动 RelyQuery 或 TraceRCA。
+## 开发与验证
 
-- 工具信封和错误传播设计借鉴自 RelyQuery，并为文档/版本任务定义本领域行为。
-- 轨迹事件参考 TraceRCA 的 `TraceRun/Event` 边界，可选通过接口接入；采集轨迹与完成语义回归门禁分别说明。
-- 官方资料保留原始来源、固定提交与许可；数据清单位于 `data/`。
-- 开源应用实践参考 Onyx 的流式引用、DocsGPT 的引用身份、Grounded Docs 的版本/资料组织及 Deep Agents 的分类验收；未整仓引入这些平台。
+在默认离线配置下运行：
 
-详细取舍见 [架构与实现边界](docs/architecture.md)。FreshStack / MTRAG 可作为后续外部评测扩展，不是首版启动依赖。
+```bash
+uv run --frozen pytest
+uv run --frozen ruff check .
+uv run --frozen python scripts/check_secrets.py
+uv run --frozen relyassist evaluate
+```
+
+修改前端 JavaScript 时，另运行 `node --check src/relyassist/static/app.js`。CI 包含 Linux / Windows 检查和容器启动检查，当前状态见顶部 CI 徽章。
+
+`evaluate` 默认使用摘录模式；如已配置 API embedding，检索仍可能产生费用。需要全离线复现时，保持 `RELYASSIST_EMBEDDING_PROVIDER=tfidf`。只有明确需要真实模型评测时才使用 `evaluate --live`，或执行 `scripts/live_smoke.py --allow-paid`。
+
+欢迎通过 [Issues](https://github.com/777num/relyassist/issues) 提交复现问题或改进建议。涉及版本适配时，请附框架版本、最小问题和预期来源；提交 PR 前请运行相关检查。
+
+## 文档导航
+
+- [架构与设计取舍](docs/architecture.md)：版本约束、记忆、检索、工具与追踪。
+- [代码阅读和演示路线](docs/walkthrough.md)：从 HTTP 入口跟到图执行、引用和评测。
+- [验收方法](docs/acceptance.md)：检索、回答、引用和多轮状态如何分别验证。
+- [实现与验收记录](docs/implementation-acceptance.md)：已留档的运行结果和已知限制。
+- [配置示例](.env.example) · [CI 流程](.github/workflows/ci.yml) · [资料清单](data/corpus)
+
+## 适用范围与许可
+
+当前面向个人本地使用与开发实验。服务没有多用户身份认证，`project_id` 用于项目数据隔离，不是访问权限控制；内置资料是固定快照，需要更新语料才能覆盖更多版本。
+
+项目采用 [MIT License](LICENSE)。官方文档片段保留来源、提交及许可证信息。工具结果结构借鉴 RelyQuery，保留了 [上游 MIT 声明](docs/licenses/relyquery-upstream-MIT.txt)；轨迹契约参考 TraceRCA，具体边界见架构说明。
+
+相关项目可独立使用：
+
+- [RelyQuery Agent](https://github.com/777num/relyquery-agent)：关注数据查询中的业务校验、工具失败传播与恢复策略。
+- [TraceRCA](https://github.com/777num/TraceRCA)：关注 Agent 执行轨迹、失败诊断与回归检查。RelyAssist 可选接入轨迹导出，基础问答无需启动它。
