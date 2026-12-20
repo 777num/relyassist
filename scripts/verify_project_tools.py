@@ -109,6 +109,9 @@ async def run(projects, *, live=False):
 
 
 if __name__ == "__main__":
+    # Windows CI may redirect stdout through a code page that cannot encode the query.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--project", type=Path, action="append")
     ap.add_argument(
