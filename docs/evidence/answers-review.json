@@ -1,0 +1,254 @@
+[
+  {
+    "key": "h01A",
+    "correct": true,
+    "supported": true,
+    "note": "S2 给出 Annotated[list, operator.add] 拼接示例。片段漏导入 TypedDict，S1 未要求所有分支必写该键。"
+  },
+  {
+    "key": "h01B",
+    "correct": true,
+    "supported": true,
+    "note": "S1 直接演示给并行更新的列表添加 operator.add，S2 确认需用 reducer。"
+  },
+  {
+    "key": "h01C",
+    "correct": true,
+    "supported": false,
+    "note": "合并方法正确，但 S1 只说需要 reducer，S2 在示例中途截断，没有支持 Annotated 加 add 的具体定义。"
+  },
+  {
+    "key": "h02A",
+    "correct": true,
+    "supported": true,
+    "note": "S1 展示列表返回值触发异常，并要求用已声明的状态键返回字典。"
+  },
+  {
+    "key": "h02B",
+    "correct": true,
+    "supported": true,
+    "note": "S2 的错误示例及修复要求直接支持用状态字段包装查询行。"
+  },
+  {
+    "key": "h02C",
+    "correct": true,
+    "supported": true,
+    "note": "S2 支持返回状态字典。S4 的空列表例子仅针对加法合并，不能推广到所有 reducer。"
+  },
+  {
+    "key": "h03A",
+    "correct": true,
+    "supported": true,
+    "note": "S1 明确顶层配置，S3 给出 invoke 示例。200 比 S1 所列默认值低，提限应选高于原上限的数。"
+  },
+  {
+    "key": "h03B",
+    "correct": true,
+    "supported": true,
+    "note": "S1 排除 configurable，S3 支持把配置作为第二参数。示例 200 未必比现有上限高。"
+  },
+  {
+    "key": "h03C",
+    "correct": true,
+    "supported": true,
+    "note": "S2、S5 直接支持顶层 recursion_limit。示例 1000 低于 S2 所列默认值。"
+  },
+  {
+    "key": "h04A",
+    "correct": true,
+    "supported": true,
+    "note": "S2 支持线程与持久化要求，S5 演示用 Command(resume=True) 交回审批结果。"
+  },
+  {
+    "key": "h04B",
+    "correct": true,
+    "supported": true,
+    "note": "S2、S3 支持同线程恢复和 Command 回传。S5 的 v3 流式写法是否兼容目标版本仍需核对。"
+  },
+  {
+    "key": "h04C",
+    "correct": true,
+    "supported": false,
+    "note": "恢复调用正确。S2 只讲返回值传递，S5 截于审批分支，未展示关键的 Command(resume=...) 调用。"
+  },
+  {
+    "key": "h05A",
+    "correct": true,
+    "supported": true,
+    "note": "S1 支持重跑与幂等去重，S2 支持拆节点。若是邀请审核的邮件，应提前去重发送，批准后发会改变用途。"
+  },
+  {
+    "key": "h05B",
+    "correct": true,
+    "supported": true,
+    "note": "S1、S3、S5 解释节点重跑及幂等键，覆盖必须在审批前发邮件的场景。"
+  },
+  {
+    "key": "h05C",
+    "correct": true,
+    "supported": true,
+    "note": "S2 支持用 task 保存已完成动作，S4、S5 支持分离并去重。提醒审核的邮件不宜延后到批准后。"
+  },
+  {
+    "key": "h06A",
+    "correct": true,
+    "supported": true,
+    "note": "S3、S4 展示 goto 和 graph=Command.PARENT，S1 补充共享键的 reducer 要求。"
+  },
+  {
+    "key": "h06B",
+    "correct": true,
+    "supported": true,
+    "note": "S5 给出跳到父图节点的完整 Command 参数，S1 支持父图配置 reducer。"
+  },
+  {
+    "key": "h06C",
+    "correct": true,
+    "supported": true,
+    "note": "S3、S5 直接展示目标节点和最近父图的指定方式。"
+  },
+  {
+    "key": "h07A",
+    "correct": true,
+    "supported": true,
+    "note": "S2 演示暂停后 get_state 的 subgraphs 开关，S3、S4 支持快照位置和发现条件。"
+  },
+  {
+    "key": "h07B",
+    "correct": true,
+    "supported": true,
+    "note": "S1、S4 给出子图快照读取方式。是否跨调用累积取决于持久化配置，不能一概而论。"
+  },
+  {
+    "key": "h07C",
+    "correct": true,
+    "supported": true,
+    "note": "S1、S4 支持读取子图状态。S4 也允许从节点内部调用，回答把挂载要求说得过窄。"
+  },
+  {
+    "key": "h08A",
+    "correct": true,
+    "supported": true,
+    "note": "S1 指定未知列时查 sql_db_schema，S2 展示取列名。具体 invoke 字典格式没有完整示例。"
+  },
+  {
+    "key": "h08B",
+    "correct": true,
+    "supported": true,
+    "note": "S1、S2 明示未知列应查询 sql_db_schema，S1 还说明表名格式和返回值。"
+  },
+  {
+    "key": "h08C",
+    "correct": true,
+    "supported": true,
+    "note": "S1、S2 直接给出未知列对应的查表工具。S1 建议先确认表存在。"
+  },
+  {
+    "key": "h09A",
+    "correct": true,
+    "supported": true,
+    "note": "S1 的测试代码只调用编译图 nodes 中的一个节点，说明会忽略检查点。"
+  },
+  {
+    "key": "h09B",
+    "correct": true,
+    "supported": true,
+    "note": "S1 明确演示按节点名 invoke，并说明跳过 checkpointer。"
+  },
+  {
+    "key": "h09C",
+    "correct": true,
+    "supported": true,
+    "note": "S2 给出编译图节点调用和输入示例，直接支持单节点测试。"
+  },
+  {
+    "key": "h10A",
+    "correct": false,
+    "supported": false,
+    "note": "仅澄清，未给进度写入方式。S1 至 S5 没有节点内 custom 流写入示例。"
+  },
+  {
+    "key": "h10B",
+    "correct": false,
+    "supported": false,
+    "note": "没有给出写入步骤，也没有引用可核对的证据。"
+  },
+  {
+    "key": "h10C",
+    "correct": false,
+    "supported": false,
+    "note": "拒绝给出用法。S1、S3、S4 讲 RAG 节点和路由，未支持 custom 写入。"
+  },
+  {
+    "key": "h11A",
+    "correct": true,
+    "supported": true,
+    "note": "S2 给出节点级 RetryPolicy(max_attempts=3)，S1 对应网络等临时故障。"
+  },
+  {
+    "key": "h11B",
+    "correct": true,
+    "supported": false,
+    "note": "方案可行。S1、S2 支持节点重试，S5 描述耗尽后处理，均没给设置次数的 max_attempts 参数。"
+  },
+  {
+    "key": "h11C",
+    "correct": true,
+    "supported": true,
+    "note": "S2 直接演示在单一节点设定最大尝试次数，S1 支持瞬时故障场景。"
+  },
+  {
+    "key": "h12A",
+    "correct": true,
+    "supported": true,
+    "note": "S1 支持逐任务保存和恢复时跳过成功节点，S4 解释并行步的事务边界。"
+  },
+  {
+    "key": "h12B",
+    "correct": true,
+    "supported": true,
+    "note": "S1、S2 直接说明成功分支的 pending writes 如何持久化并避免重复执行。"
+  },
+  {
+    "key": "h12C",
+    "correct": true,
+    "supported": true,
+    "note": "S1 明确任务输出写入 checkpoint_writes 并用于失败恢复。末句截断，未完整说明无需重跑。"
+  },
+  {
+    "key": "h13A",
+    "correct": true,
+    "supported": true,
+    "note": "S1 完整展示修改旧快照并从新分支继续，S3 支持可选的 as_node。"
+  },
+  {
+    "key": "h13B",
+    "correct": true,
+    "supported": true,
+    "note": "S1 支持查历史、更新和恢复的调用链，S4 说明断点前后的重跑范围。"
+  },
+  {
+    "key": "h13C",
+    "correct": true,
+    "supported": true,
+    "note": "S1 明示旧快照 update_state 后用 None 继续，S4 支持重跑范围。摘录未展示 as_node 参数。"
+  },
+  {
+    "key": "h14A",
+    "correct": true,
+    "supported": true,
+    "note": "S3 支持 Overwrite 替换和并行覆盖限制。多次覆盖报错与单次覆盖丢弃普通更新需区分。"
+  },
+  {
+    "key": "h14B",
+    "correct": true,
+    "supported": true,
+    "note": "S3 明确用 Overwrite 包装新值绕过累加器，支持直接清空。"
+  },
+  {
+    "key": "h14C",
+    "correct": true,
+    "supported": true,
+    "note": "S2 解释直接替换、同键覆盖冲突和普通写入丢弃规则。"
+  }
+]

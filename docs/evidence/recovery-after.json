@@ -1,0 +1,102 @@
+{
+  "scenarios": 7,
+  "context_recovered": 7,
+  "audit_consistent": 7,
+  "cases": [
+    {
+      "phase": "status",
+      "fault": "error",
+      "diagnosis": {
+        "node": "prepare",
+        "code": "ConnectionError"
+      },
+      "audit_consistent": true,
+      "state_preserved": true,
+      "version_after_restart": "0.6.6",
+      "clean_query": true,
+      "clean_history": true,
+      "recovered": true
+    },
+    {
+      "phase": "status",
+      "fault": "cancelled",
+      "diagnosis": {
+        "node": "prepare",
+        "code": "CANCELLED"
+      },
+      "audit_consistent": true,
+      "state_preserved": true,
+      "version_after_restart": "0.6.6",
+      "clean_query": true,
+      "clean_history": true,
+      "recovered": true
+    },
+    {
+      "phase": "citations",
+      "fault": "error",
+      "diagnosis": {
+        "node": "prepare",
+        "code": "ConnectionError"
+      },
+      "audit_consistent": true,
+      "state_preserved": true,
+      "version_after_restart": "0.6.6",
+      "clean_query": true,
+      "clean_history": true,
+      "recovered": true
+    },
+    {
+      "phase": "citations",
+      "fault": "cancelled",
+      "diagnosis": {
+        "node": "prepare",
+        "code": "CANCELLED"
+      },
+      "audit_consistent": true,
+      "state_preserved": true,
+      "version_after_restart": "0.6.6",
+      "clean_query": true,
+      "clean_history": true,
+      "recovered": true
+    },
+    {
+      "phase": "token",
+      "fault": "error",
+      "diagnosis": {
+        "node": "finalize",
+        "code": "ConnectionError"
+      },
+      "audit_consistent": true,
+      "state_preserved": true,
+      "version_after_restart": "0.6.6",
+      "clean_query": true,
+      "clean_history": true,
+      "recovered": true
+    },
+    {
+      "phase": "token",
+      "fault": "cancelled",
+      "diagnosis": {
+        "node": "finalize",
+        "code": "CANCELLED"
+      },
+      "audit_consistent": true,
+      "state_preserved": true,
+      "version_after_restart": "0.6.6",
+      "clean_query": true,
+      "clean_history": true,
+      "recovered": true
+    },
+    {
+      "phase": "commit",
+      "fault": "sqlite",
+      "diagnosis": null,
+      "audit_consistent": true,
+      "state_preserved": true,
+      "version_after_restart": "0.6.6",
+      "clean_query": true,
+      "clean_history": true,
+      "recovered": true
+    }
+  ]
+}

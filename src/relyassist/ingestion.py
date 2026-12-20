@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from relyassist.langgraph_docs import changelog_lines, python_lines, scope
 from relyassist.models import Chunk
 
 
@@ -16,6 +17,12 @@ def sha256(text: str) -> str:
 
 
 def split_markdown(text: str, max_chars: int = 2400) -> list[tuple[str, str]]:
+    return [(heading, body) for heading, body, _, _ in _sections(text, max_chars)]
+
+
+def _sections(
+    text: str, max_chars: int = 2400, *, mdx: bool = False
+) -> list[tuple[str, str, int, int]]:
     """Split on paragraphs/headings; keep fenced examples intact, even when long.
 
     Heading context is stored separately. No byte slicing through code fences and no
@@ -24,20 +31,25 @@ def split_markdown(text: str, max_chars: int = 2400) -> list[tuple[str, str]]:
     if max_chars < 100:
         raise ValueError("max_chars must be at least 100")
     text = text.replace("\r\n", "\n")
-    text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+    front = re.match(r"\A---\n.*?\n---\n", text, flags=re.S)
+    offset = front[0].count("\n") if front else 0
     heading = "Introduction"
     headings: list[str] = []
-    result: list[tuple[str, str]] = []
+    levels: dict[int, str] = {}
+    result: list[tuple[str, str, int, int]] = []
     buffer: list[str] = []
+    lines: list[int] = []
     paragraph: list[str] = []
+    positions: list[int] = []
     fence: str | None = None
 
     def flush_buffer() -> None:
         if buffer:
             value = "\n\n".join(buffer).strip()
             if value:
-                result.append((heading, value))
+                result.append((heading, value, lines[0], lines[-1]))
             buffer.clear()
+            lines.clear()
 
     def flush_paragraph() -> None:
         if paragraph:
@@ -47,8 +59,10 @@ def split_markdown(text: str, max_chars: int = 2400) -> list[tuple[str, str]]:
                 flush_buffer()
             if value:
                 buffer.append(value)
+                lines.extend(positions)
+            positions.clear()
 
-    for line in text.splitlines():
+    for number, line in enumerate(text.splitlines()[offset:], offset + 1):
         stripped = line.lstrip()
         marker = re.match(r"(`{3,}|~{3,})", stripped)
         if marker:
@@ -57,6 +71,7 @@ def split_markdown(text: str, max_chars: int = 2400) -> list[tuple[str, str]]:
                 fence = marker.group(1)[0]
             elif marker.group(1)[0] == fence:
                 paragraph.append(line)
+                positions.append(number)
                 fence = None
                 flush_paragraph()
                 continue
@@ -65,15 +80,71 @@ def split_markdown(text: str, max_chars: int = 2400) -> list[tuple[str, str]]:
             flush_paragraph()
             flush_buffer()
             level = len(match.group(1))
-            headings = headings[: level - 1] + [match.group(2)]
+            if mdx:
+                levels = {k: v for k, v in levels.items() if k < level}
+                levels[level] = match.group(2)
+                headings = list(levels.values())
+            else:
+                headings = headings[: level - 1] + [match.group(2)]
             heading = " > ".join(headings)
         elif not line.strip() and fence is None:
             flush_paragraph()
         else:
             paragraph.append(line)
+            positions.append(number)
     flush_paragraph()
     flush_buffer()
     return result
+
+
+def _source_sections(source: dict, text: str):
+    mdx = source.get("format") == "langgraph-python-mdx-v1"
+    if mdx and source["path"] == "src/oss/python/releases/changelog.mdx":
+        text = changelog_lines(text)
+    for heading, body, start, end in _sections(python_lines(text) if mdx else text, mdx=mdx):
+        yield source.get("parent_heading") or heading, body, start, end
+
+
+def anchor_sources(corpus_dir: Path, chunks: list[Chunk]) -> None:
+    """Bind immutable chunks to GitHub line ranges without changing stored IDs or text."""
+    root = corpus_dir.resolve()
+    manifest = root / "manifest.json"
+    if not manifest.exists():  # Custom indexes can have just chunks.jsonl.
+        return
+    indexed = {chunk.id: chunk for chunk in chunks}
+    for source in json.loads(manifest.read_text(encoding="utf-8"))["sources"]:
+        path = (root / source["local_path"]).resolve()
+        if not path.is_relative_to(root):
+            raise ValueError("Source file is outside the corpus directory")
+        text = path.read_text(encoding="utf-8")
+        if sha256(text) != source["sha256"]:
+            raise ValueError(f"Source checksum mismatch: {source['local_path']}")
+        for ordinal, (heading, body, start, end) in enumerate(_source_sections(source, text)):
+            key = f"{source['snapshot_id']}:{source['path']}:{ordinal}:{sha256(body)[:12]}"
+            chunk = indexed.pop(key, None)
+            if not chunk:
+                continue
+            if (
+                chunk.text != body
+                or chunk.heading != heading
+                or chunk.version_scope != scope(source, heading, body)
+                or any(
+                    getattr(chunk, field) != source.get(field, "")
+                    for field in (
+                        "snapshot_id",
+                        "commit",
+                        "repo",
+                        "path",
+                        "source_url",
+                        "package",
+                    )
+                )
+            ):
+                raise ValueError(f"Chunk does not match the source: {key}")
+            if chunk.source_url.startswith("https://github.com/"):
+                chunk.source_url += f"?plain=1#L{start}-L{end}"
+    if indexed:
+        raise ValueError(f"Unverified source for chunk: {next(iter(indexed))}")
 
 
 def build_chunks(manifest_path: Path, output: Path | None = None) -> list[Chunk]:
@@ -90,7 +161,7 @@ def build_chunks(manifest_path: Path, output: Path | None = None) -> list[Chunk]
         text = path.read_text(encoding="utf-8")
         if sha256(text) != source["sha256"]:
             raise ValueError(f"Source checksum mismatch: {relative}")
-        for ordinal, (heading, body) in enumerate(split_markdown(text)):
+        for ordinal, (heading, body, _, _) in enumerate(_source_sections(source, text)):
             identity = f"{source['snapshot_id']}:{source['path']}:{ordinal}:{sha256(body)[:12]}"
             chunk = Chunk(
                 id=identity,
@@ -102,7 +173,7 @@ def build_chunks(manifest_path: Path, output: Path | None = None) -> list[Chunk]
                 commit=source["commit"],
                 path=source["path"],
                 package=source["package"],
-                version_scope=source.get("version_scope", ""),
+                version_scope=scope(source, heading, body),
                 snapshot_id=source["snapshot_id"],
                 content_sha256=sha256(body),
             )

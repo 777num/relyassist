@@ -126,12 +126,30 @@ def main() -> None:
             destination.write_text(license_text, encoding="utf-8")
         except urllib.error.HTTPError as exc:
             raise RuntimeError(f"Cannot preserve upstream license for {repo}: {exc}") from exc
-    (target / "manifest.json").write_text(
+    # Preserve any independently collected sources, including the Python 1.x
+    # guides. The legacy refresh used to silently replace the entire manifest.
+    manifest_path = target / "manifest.json"
+    if manifest_path.exists():
+        existing = json.loads(manifest_path.read_text(encoding="utf-8"))["sources"]
+        by_key = {(s["snapshot_id"], s["path"]): s for s in sources}
+        for entry in existing:
+            key = (entry["snapshot_id"], entry["path"])
+            if key in by_key:
+                if by_key[key]["sha256"] != entry["sha256"]:
+                    raise ValueError(f"Original source pin changed: {entry['path']}")
+                by_key[key].update(entry)
+            else:
+                sources.append(entry)
+    manifest_path.write_text(
         json.dumps({"schema_version": "1.0", "sources": sources}, ensure_ascii=False, indent=2)
         + "\n",
         encoding="utf-8",
     )
+    from snapshot_langgraph import collect
+
+    collect(online=True)
     chunks = build_chunks(target / "manifest.json")
+    sources = json.loads(manifest_path.read_text(encoding="utf-8"))["sources"]
     print(f"Pinned {len(sources)} source files; built {len(chunks)} chunks.")
 
 

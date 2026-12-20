@@ -1,5 +1,11 @@
 .venv/
 .env
+.env.*
+!.env.example
+*.sqlite3
+*.sqlite3-*
+*.log
+compose.override.yaml
 .relyassist/
 .cache/
 __pycache__/
@@ -8,3 +14,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+# Local study notes and rehearsals
+/docs/one-day*
+/docs/resume-results.md

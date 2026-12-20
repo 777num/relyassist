@@ -86,7 +86,9 @@ def test_config_never_returns_credentials(tmp_path):
         assert "secret-value" not in payload and "embed-secret" not in payload
 
 
-def test_read_only_mcp_end_to_end_in_chat(client):
+@pytest.mark.parametrize("transport", ["local", "mcp"])
+def test_read_only_mcp_end_to_end_in_chat(client, transport):
+    client.app.state.runtime.settings.dependency_transport = transport
     roots = client.get("/api/config").json()["project_roots"]
     value = client.post(
         "/api/chat",
@@ -98,6 +100,8 @@ def test_read_only_mcp_end_to_end_in_chat(client):
     assert value["environment"]["version_source"] == "lockfile"
     assert value["environment"]["version"] == "0.6.6"
     assert value["tool_calls"] == 1
+    trace = client.get(f"/api/runs/{value['run_id']}").json()
+    assert trace["metadata"]["dependency_transport"] == transport
 
 
 def test_requested_target_persists_across_lockfile_followups(client):

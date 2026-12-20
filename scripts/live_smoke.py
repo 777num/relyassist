@@ -14,6 +14,7 @@ async def run():
     if settings.model_provider != "api" or not settings.api_key:
         raise SystemExit("Configure API credentials in your ignored .env first.")
     settings = settings.model_copy(update={"data_dir": settings.data_dir / "live-smoke"})
+    fixture = "data/project-fixtures/checkpoint-demo"
     rt = Runtime(settings)
     events, responses = [], []
 
@@ -26,7 +27,7 @@ async def run():
             ChatRequest(
                 message="请说明这个项目如何使用 checkpointer 持久化会话，给出适用资料引用。",
                 project_id="live-acceptance",
-                project_path=str(ROOT / "data/project-fixtures/checkpoint-demo"),
+                project_path=str(ROOT / fixture),
             ),
             emit,
         )
@@ -76,7 +77,11 @@ async def run():
         }
         destination = ROOT / "docs" / "evidence" / "live-acceptance.json"
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        # Keep the published fixture path portable, including nested stream events.
+        payload = json.dumps(report, ensure_ascii=False, indent=2)
+        local_path = json.dumps(str(ROOT / fixture), ensure_ascii=False)
+        payload = payload.replace(local_path, json.dumps(fixture))
+        destination.write_text(payload, encoding="utf-8")
         print(
             json.dumps(
                 {

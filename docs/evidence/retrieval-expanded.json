@@ -1,0 +1,2341 @@
+{
+  "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27",
+  "embedding_provider": "tfidf",
+  "review": "AI-assisted, pending independent human review. Retrieval only.",
+  "development": {
+    "dataset": "cases.jsonl",
+    "sha256": "79c737d1babfca39fead5a44e2905270700bcd05842011b3246d7b83a7f3db32",
+    "target": "snapshot + path",
+    "metrics": {
+      "all": {
+        "bm25": {
+          "n": 24,
+          "recall_at_5": 0.8542,
+          "mrr_at_5": 0.7361,
+          "top1_hits": 14,
+          "complete_at_5": 19
+        },
+        "vector": {
+          "n": 24,
+          "recall_at_5": 0.8125,
+          "mrr_at_5": 0.7188,
+          "top1_hits": 15,
+          "complete_at_5": 18
+        },
+        "rrf": {
+          "n": 24,
+          "recall_at_5": 0.8542,
+          "mrr_at_5": 0.7847,
+          "top1_hits": 16,
+          "complete_at_5": 19
+        },
+        "rerank": {
+          "n": 24,
+          "recall_at_5": 0.9167,
+          "mrr_at_5": 0.8431,
+          "top1_hits": 18,
+          "complete_at_5": 20
+        },
+        "hybrid": {
+          "n": 24,
+          "recall_at_5": 0.9583,
+          "mrr_at_5": 0.8611,
+          "top1_hits": 18,
+          "complete_at_5": 22
+        }
+      },
+      "multi_document": {
+        "bm25": {
+          "n": 4,
+          "recall_at_5": 0.375,
+          "mrr_at_5": 0.75,
+          "top1_hits": 3,
+          "complete_at_5": 0
+        },
+        "vector": {
+          "n": 4,
+          "recall_at_5": 0.375,
+          "mrr_at_5": 0.75,
+          "top1_hits": 3,
+          "complete_at_5": 0
+        },
+        "rrf": {
+          "n": 4,
+          "recall_at_5": 0.375,
+          "mrr_at_5": 0.75,
+          "top1_hits": 3,
+          "complete_at_5": 0
+        },
+        "rerank": {
+          "n": 4,
+          "recall_at_5": 0.5,
+          "mrr_at_5": 0.8,
+          "top1_hits": 3,
+          "complete_at_5": 0
+        },
+        "hybrid": {
+          "n": 4,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.8333,
+          "top1_hits": 3,
+          "complete_at_5": 2
+        }
+      },
+      "en": {
+        "bm25": {
+          "n": 24,
+          "recall_at_5": 0.8542,
+          "mrr_at_5": 0.7361,
+          "top1_hits": 14,
+          "complete_at_5": 19
+        },
+        "vector": {
+          "n": 24,
+          "recall_at_5": 0.8125,
+          "mrr_at_5": 0.7188,
+          "top1_hits": 15,
+          "complete_at_5": 18
+        },
+        "rrf": {
+          "n": 24,
+          "recall_at_5": 0.8542,
+          "mrr_at_5": 0.7847,
+          "top1_hits": 16,
+          "complete_at_5": 19
+        },
+        "rerank": {
+          "n": 24,
+          "recall_at_5": 0.9167,
+          "mrr_at_5": 0.8431,
+          "top1_hits": 18,
+          "complete_at_5": 20
+        },
+        "hybrid": {
+          "n": 24,
+          "recall_at_5": 0.9583,
+          "mrr_at_5": 0.8611,
+          "top1_hits": 18,
+          "complete_at_5": 22
+        }
+      },
+      "langgraph-0.2.0": {
+        "bm25": {
+          "n": 2,
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "top1_hits": 2,
+          "complete_at_5": 2
+        },
+        "vector": {
+          "n": 2,
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "top1_hits": 2,
+          "complete_at_5": 2
+        },
+        "rrf": {
+          "n": 2,
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "top1_hits": 2,
+          "complete_at_5": 2
+        },
+        "rerank": {
+          "n": 2,
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "top1_hits": 2,
+          "complete_at_5": 2
+        },
+        "hybrid": {
+          "n": 2,
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "top1_hits": 2,
+          "complete_at_5": 2
+        }
+      },
+      "langgraph-0.6.6": {
+        "bm25": {
+          "n": 22,
+          "recall_at_5": 0.8409,
+          "mrr_at_5": 0.7121,
+          "top1_hits": 12,
+          "complete_at_5": 17
+        },
+        "vector": {
+          "n": 22,
+          "recall_at_5": 0.7955,
+          "mrr_at_5": 0.6932,
+          "top1_hits": 13,
+          "complete_at_5": 16
+        },
+        "rrf": {
+          "n": 22,
+          "recall_at_5": 0.8409,
+          "mrr_at_5": 0.7652,
+          "top1_hits": 14,
+          "complete_at_5": 17
+        },
+        "rerank": {
+          "n": 22,
+          "recall_at_5": 0.9091,
+          "mrr_at_5": 0.8288,
+          "top1_hits": 16,
+          "complete_at_5": 18
+        },
+        "hybrid": {
+          "n": 22,
+          "recall_at_5": 0.9545,
+          "mrr_at_5": 0.8485,
+          "top1_hits": 16,
+          "complete_at_5": 20
+        }
+      }
+    },
+    "cases": [
+      {
+        "id": "F01",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            2
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            2
+          ],
+          "hybrid": [
+            2
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:1:bf11c47fb11e",
+            "langgraph-0.6.6:libs/checkpoint/README.md:2:c6f9d2df184d",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:61:98159e185434",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:11:12d2abfa33d9",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:1:06e61207dc19"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:libs/checkpoint/README.md:2:c6f9d2df184d",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:1:bf11c47fb11e",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:61:98159e185434",
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:1:98ee71f6efe6",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:3:6bf89d691f88"
+          ]
+        }
+      },
+      {
+        "id": "F02",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:9:3531155312f1",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:5:8dc43a94a1c7",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:7:7e470dc0d458",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:8:6ac7c280c8aa",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:6:fbf542c89708"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:9:3531155312f1",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:54:1bd623b4b16d",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:5:8dc43a94a1c7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:57:101b29cb251f",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:8:6ac7c280c8aa"
+          ]
+        }
+      },
+      {
+        "id": "F03",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            2
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:7:7e470dc0d458",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:56:40945a64a119",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:60:c867ad27746e",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:26:5f77e4c7755a",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:10:c1517063ba6d"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:7:7e470dc0d458",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:56:40945a64a119",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:26:5f77e4c7755a",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:12:1716c491c094",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:60:c867ad27746e"
+          ]
+        }
+      },
+      {
+        "id": "F04",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1,
+            null
+          ],
+          "vector": [
+            1,
+            null
+          ],
+          "rrf": [
+            1,
+            null
+          ],
+          "rerank": [
+            1,
+            null
+          ],
+          "hybrid": [
+            1,
+            null
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:46:18c57d4195c7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:1:06e61207dc19",
+            "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:1:8fc6d258bedd",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:2:04f3079b7a65"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:46:18c57d4195c7",
+            "langgraph-0.6.6:libs/checkpoint/README.md:6:7dae9e5aec1a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:1:06e61207dc19",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:2:04f3079b7a65"
+          ]
+        }
+      },
+      {
+        "id": "F05",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            3
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            2
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:33:4036bc266d78",
+            "langgraph-0.6.6:libs/checkpoint/README.md:4:09659aa823a7",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:34:6af83741066e",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:26:5f77e4c7755a",
+            "langgraph-0.6.6:libs/checkpoint/README.md:1:78559d7457c8"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:libs/checkpoint/README.md:4:09659aa823a7",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:33:4036bc266d78",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:34:6af83741066e",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:59:c1d6781ed760",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:22:287d9dda9ace"
+          ]
+        }
+      },
+      {
+        "id": "F06",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            2
+          ],
+          "vector": [
+            2
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:libs/checkpoint/README.md:2:c6f9d2df184d",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:5:8dc43a94a1c7",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:11:12d2abfa33d9",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:6:fbf542c89708"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:libs/checkpoint/README.md:2:c6f9d2df184d",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:5:8dc43a94a1c7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:54:1bd623b4b16d",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:11:12d2abfa33d9",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:55:50d5fca43b56"
+          ]
+        }
+      },
+      {
+        "id": "F07",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            3
+          ],
+          "vector": [
+            3
+          ],
+          "rrf": [
+            3
+          ],
+          "rerank": [
+            3
+          ],
+          "hybrid": [
+            2
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:27:8ebc5492873a",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:28:9a3e347aa222",
+            "langgraph-0.6.6:libs/checkpoint/README.md:3:fa28f1c1a446",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:29:8b3ea686ed40",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:27:8ebc5492873a",
+            "langgraph-0.6.6:libs/checkpoint/README.md:3:fa28f1c1a446",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:28:9a3e347aa222",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:29:8b3ea686ed40",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:10:cfb9d3319160"
+          ]
+        }
+      },
+      {
+        "id": "F08",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            null
+          ],
+          "rrf": [
+            2
+          ],
+          "rerank": [
+            2
+          ],
+          "hybrid": [
+            2
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:0:7dcceed97859",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:0:a0322514589a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:3:eff47a7bd6fd",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:1:847d241add2a"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:3:eff47a7bd6fd",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:0:7dcceed97859",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:1:847d241add2a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:14:5ac932ee1ac0"
+          ]
+        }
+      },
+      {
+        "id": "F09",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:2:96b8e50bf71a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:49:838a69765dd7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:47:6361b9702acf",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:0:7dcceed97859"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:2:96b8e50bf71a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:49:838a69765dd7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:11:9f23e28b3adb",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:19:989652dca05c"
+          ]
+        }
+      },
+      {
+        "id": "F10",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            2
+          ],
+          "vector": [
+            4
+          ],
+          "rrf": [
+            2
+          ],
+          "rerank": [
+            2
+          ],
+          "hybrid": [
+            2
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:16:0b7e1cbf403f",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:15:ce4bd85f386f",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:31:f8030cdccceb",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:14:5ac932ee1ac0",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:27:688d8a99069b"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:16:0b7e1cbf403f",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:15:ce4bd85f386f",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:31:f8030cdccceb",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:27:688d8a99069b",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:19:48582f3ce885"
+          ]
+        }
+      },
+      {
+        "id": "T01",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            2
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:2:cbe31ca7ad9d",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:26:5f77e4c7755a",
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:0:0447fdcb7df6",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:29:8b3ea686ed40"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:2:cbe31ca7ad9d",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:26:5f77e4c7755a",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:4:6cd552be0ca7",
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:0:0447fdcb7df6"
+          ]
+        }
+      },
+      {
+        "id": "T02",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:1:98ee71f6efe6",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:29:8b3ea686ed40",
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:2:cbe31ca7ad9d",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:2:4e98b68ab910"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:1:98ee71f6efe6",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:29:8b3ea686ed40",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:2:4e98b68ab910",
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:2:cbe31ca7ad9d",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:4:6cd552be0ca7"
+          ]
+        }
+      },
+      {
+        "id": "T03",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            2
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:4:6cd552be0ca7",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:26:5f77e4c7755a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:4:87faf13372a3",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:18:d4808df4f7e0"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:4:6cd552be0ca7",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:26:5f77e4c7755a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:4:87faf13372a3",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:2:9b59acec6d0f",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7"
+          ]
+        }
+      },
+      {
+        "id": "T04",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            3
+          ],
+          "rrf": [
+            2
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:2:4e98b68ab910",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:3:6bf89d691f88",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:3:add9e40dfc75",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:2:9b59acec6d0f",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:5:02036e05a950"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:3:6bf89d691f88",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:2:4e98b68ab910",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:2:9b59acec6d0f",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:3:add9e40dfc75"
+          ]
+        }
+      },
+      {
+        "id": "T05",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:2:9b59acec6d0f",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:2:4e98b68ab910",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:1:2421215397ca",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:3:add9e40dfc75",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:3:6bf89d691f88"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:2:9b59acec6d0f",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:2:4e98b68ab910",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:3:6bf89d691f88",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:3:add9e40dfc75"
+          ]
+        }
+      },
+      {
+        "id": "T06",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:36:1e2da93b8da2",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:10:0607d59c9df6",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:29:a3438b7625ab",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:1:6000a06190c9",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:34:c8027385e08f"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:36:1e2da93b8da2",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:10:0607d59c9df6",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:34:c8027385e08f",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:29:a3438b7625ab",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:23:173158a0c737"
+          ]
+        }
+      },
+      {
+        "id": "T07",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:12:1716c491c094",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:14:3c15eb5d9045",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:15:df797df35e84",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:0:a4987a8dd786",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:42:9c8b22abbb23"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:12:1716c491c094",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:42:9c8b22abbb23",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:14:3c15eb5d9045",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:15:df797df35e84",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:17:ac84feffdc8a"
+          ]
+        }
+      },
+      {
+        "id": "T08",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            2
+          ],
+          "vector": [
+            3
+          ],
+          "rrf": [
+            2
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:49:838a69765dd7",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:2:2913a01d36fd",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:14:5ac932ee1ac0",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:24:970ef9b690e0",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:10:d40c54e7cbf7"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:2:2913a01d36fd",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:49:838a69765dd7",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:24:970ef9b690e0",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:1:e78c74b8f63b",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:14:5ac932ee1ac0"
+          ]
+        }
+      },
+      {
+        "id": "X01",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            null,
+            1
+          ],
+          "vector": [
+            null,
+            1
+          ],
+          "rrf": [
+            null,
+            1
+          ],
+          "rerank": [
+            null,
+            1
+          ],
+          "hybrid": [
+            4,
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:0:a0322514589a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:58:96f2121f0d3e",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:61:98159e185434",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:1:847d241add2a",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:15:ce4bd85f386f"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:0:a0322514589a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:58:96f2121f0d3e",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:61:98159e185434",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:21:2528a675a521",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:1:847d241add2a"
+          ]
+        }
+      },
+      {
+        "id": "X02",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1,
+            null
+          ],
+          "vector": [
+            1,
+            null
+          ],
+          "rrf": [
+            1,
+            null
+          ],
+          "rerank": [
+            1,
+            null
+          ],
+          "hybrid": [
+            1,
+            4
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:0:0447fdcb7df6",
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:2:cbe31ca7ad9d",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:1:98ee71f6efe6",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:28:9a3e347aa222"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:2:cbe31ca7ad9d",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:0:0447fdcb7df6",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:6:e2fb8623e5f3",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:26:5f77e4c7755a"
+          ]
+        }
+      },
+      {
+        "id": "V01",
+        "language": "en",
+        "snapshot": "langgraph-0.2.0",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:0:0447fdcb7df6",
+            "langgraph-0.2.0:docs/docs/reference/checkpoints.md:8:9fd6770f0b20",
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:2:52184e4c1818",
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:1:108b5c33e8c5",
+            "langgraph-0.2.0:docs/docs/reference/checkpoints.md:7:8303e0585c81"
+          ],
+          "hybrid": [
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:2:52184e4c1818",
+            "langgraph-0.2.0:docs/docs/reference/checkpoints.md:8:9fd6770f0b20",
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:0:0447fdcb7df6",
+            "langgraph-0.2.0:libs/checkpoint-postgres/README.md:0:b1f8db45c873",
+            "langgraph-0.2.0:docs/docs/reference/checkpoints.md:7:8303e0585c81"
+          ]
+        }
+      },
+      {
+        "id": "V02",
+        "language": "en",
+        "snapshot": "langgraph-0.2.0",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:0:0447fdcb7df6",
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:2:52184e4c1818",
+            "langgraph-0.2.0:docs/docs/reference/checkpoints.md:7:8303e0585c81",
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:1:108b5c33e8c5",
+            "langgraph-0.2.0:docs/docs/reference/checkpoints.md:8:9fd6770f0b20"
+          ],
+          "hybrid": [
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:2:52184e4c1818",
+            "langgraph-0.2.0:docs/docs/reference/checkpoints.md:7:8303e0585c81",
+            "langgraph-0.2.0:libs/checkpoint-postgres/README.md:2:f23048442c9b",
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:0:0447fdcb7df6",
+            "langgraph-0.2.0:libs/checkpoint/README.md:2:023a36088662"
+          ]
+        }
+      },
+      {
+        "id": "C01",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            null,
+            null
+          ],
+          "vector": [
+            null,
+            null
+          ],
+          "rrf": [
+            null,
+            null
+          ],
+          "rerank": [
+            5,
+            null
+          ],
+          "hybrid": [
+            3,
+            null
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:15:845fedac6fdf",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:34:b6c358463efa",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:20:3c802d126999",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:16:4f34157b1a34"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:15:845fedac6fdf",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:34:b6c358463efa",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:21:2528a675a521",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:15:ce4bd85f386f"
+          ]
+        }
+      },
+      {
+        "id": "C02",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            null
+          ],
+          "vector": [
+            null
+          ],
+          "rrf": [
+            null
+          ],
+          "rerank": [
+            5
+          ],
+          "hybrid": [
+            3
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:5:02036e05a950",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:26:5f77e4c7755a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:6:84df468b0137",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:7:d73d803c4399"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:5:02036e05a950",
+            "langgraph-0.6.6:libs/checkpoint/README.md:5:5104211c6b74",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:26:5f77e4c7755a",
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:0:0447fdcb7df6"
+          ]
+        }
+      }
+    ]
+  },
+  "evidence": {
+    "dataset": "evidence_cases.jsonl",
+    "sha256": "3d6eb9d8c5e7b1f78704bc8907a2dcc8109f9d540caa83e95738ec30b18f4850",
+    "target": "snapshot + path + exact quote in chunk",
+    "metrics": {
+      "all": {
+        "bm25": {
+          "n": 24,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.7431,
+          "top1_hits": 16,
+          "complete_at_5": 16
+        },
+        "vector": {
+          "n": 24,
+          "recall_at_5": 0.8125,
+          "mrr_at_5": 0.7639,
+          "top1_hits": 17,
+          "complete_at_5": 18
+        },
+        "rrf": {
+          "n": 24,
+          "recall_at_5": 0.8125,
+          "mrr_at_5": 0.7688,
+          "top1_hits": 17,
+          "complete_at_5": 18
+        },
+        "rerank": {
+          "n": 24,
+          "recall_at_5": 0.8542,
+          "mrr_at_5": 0.8056,
+          "top1_hits": 18,
+          "complete_at_5": 19
+        },
+        "hybrid": {
+          "n": 24,
+          "recall_at_5": 0.8542,
+          "mrr_at_5": 0.809,
+          "top1_hits": 18,
+          "complete_at_5": 19
+        }
+      },
+      "multi_document": {
+        "bm25": {
+          "n": 6,
+          "recall_at_5": 0.6667,
+          "mrr_at_5": 0.7222,
+          "top1_hits": 3,
+          "complete_at_5": 2
+        },
+        "vector": {
+          "n": 6,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.7778,
+          "top1_hits": 4,
+          "complete_at_5": 3
+        },
+        "rrf": {
+          "n": 6,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.7083,
+          "top1_hits": 3,
+          "complete_at_5": 3
+        },
+        "rerank": {
+          "n": 6,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.7639,
+          "top1_hits": 4,
+          "complete_at_5": 3
+        },
+        "hybrid": {
+          "n": 6,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.7778,
+          "top1_hits": 4,
+          "complete_at_5": 3
+        }
+      },
+      "en": {
+        "bm25": {
+          "n": 12,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.7361,
+          "top1_hits": 8,
+          "complete_at_5": 8
+        },
+        "vector": {
+          "n": 12,
+          "recall_at_5": 0.875,
+          "mrr_at_5": 0.75,
+          "top1_hits": 8,
+          "complete_at_5": 10
+        },
+        "rrf": {
+          "n": 12,
+          "recall_at_5": 0.875,
+          "mrr_at_5": 0.7875,
+          "top1_hits": 9,
+          "complete_at_5": 10
+        },
+        "rerank": {
+          "n": 12,
+          "recall_at_5": 0.9583,
+          "mrr_at_5": 0.8403,
+          "top1_hits": 9,
+          "complete_at_5": 11
+        },
+        "hybrid": {
+          "n": 12,
+          "recall_at_5": 0.9167,
+          "mrr_at_5": 0.8403,
+          "top1_hits": 9,
+          "complete_at_5": 10
+        }
+      },
+      "zh": {
+        "bm25": {
+          "n": 12,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.75,
+          "top1_hits": 8,
+          "complete_at_5": 8
+        },
+        "vector": {
+          "n": 12,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.7778,
+          "top1_hits": 9,
+          "complete_at_5": 8
+        },
+        "rrf": {
+          "n": 12,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.75,
+          "top1_hits": 8,
+          "complete_at_5": 8
+        },
+        "rerank": {
+          "n": 12,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.7708,
+          "top1_hits": 9,
+          "complete_at_5": 8
+        },
+        "hybrid": {
+          "n": 12,
+          "recall_at_5": 0.7917,
+          "mrr_at_5": 0.7778,
+          "top1_hits": 9,
+          "complete_at_5": 9
+        }
+      },
+      "langchain-docs-ba020fb8": {
+        "bm25": {
+          "n": 8,
+          "recall_at_5": 0.8125,
+          "mrr_at_5": 0.7292,
+          "top1_hits": 5,
+          "complete_at_5": 6
+        },
+        "vector": {
+          "n": 8,
+          "recall_at_5": 0.8125,
+          "mrr_at_5": 0.7917,
+          "top1_hits": 6,
+          "complete_at_5": 6
+        },
+        "rrf": {
+          "n": 8,
+          "recall_at_5": 0.8125,
+          "mrr_at_5": 0.7188,
+          "top1_hits": 5,
+          "complete_at_5": 6
+        },
+        "rerank": {
+          "n": 8,
+          "recall_at_5": 0.875,
+          "mrr_at_5": 0.6979,
+          "top1_hits": 5,
+          "complete_at_5": 7
+        },
+        "hybrid": {
+          "n": 8,
+          "recall_at_5": 0.8125,
+          "mrr_at_5": 0.7083,
+          "top1_hits": 5,
+          "complete_at_5": 6
+        }
+      },
+      "langgraph-0.2.0": {
+        "bm25": {
+          "n": 8,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.8125,
+          "top1_hits": 6,
+          "complete_at_5": 5
+        },
+        "vector": {
+          "n": 8,
+          "recall_at_5": 0.9375,
+          "mrr_at_5": 0.75,
+          "top1_hits": 5,
+          "complete_at_5": 7
+        },
+        "rrf": {
+          "n": 8,
+          "recall_at_5": 0.9375,
+          "mrr_at_5": 0.9,
+          "top1_hits": 7,
+          "complete_at_5": 7
+        },
+        "rerank": {
+          "n": 8,
+          "recall_at_5": 0.9375,
+          "mrr_at_5": 0.9062,
+          "top1_hits": 7,
+          "complete_at_5": 7
+        },
+        "hybrid": {
+          "n": 8,
+          "recall_at_5": 0.9375,
+          "mrr_at_5": 0.9062,
+          "top1_hits": 7,
+          "complete_at_5": 7
+        }
+      },
+      "langgraph-0.6.6": {
+        "bm25": {
+          "n": 8,
+          "recall_at_5": 0.6875,
+          "mrr_at_5": 0.6875,
+          "top1_hits": 5,
+          "complete_at_5": 5
+        },
+        "vector": {
+          "n": 8,
+          "recall_at_5": 0.6875,
+          "mrr_at_5": 0.75,
+          "top1_hits": 6,
+          "complete_at_5": 5
+        },
+        "rrf": {
+          "n": 8,
+          "recall_at_5": 0.6875,
+          "mrr_at_5": 0.6875,
+          "top1_hits": 5,
+          "complete_at_5": 5
+        },
+        "rerank": {
+          "n": 8,
+          "recall_at_5": 0.75,
+          "mrr_at_5": 0.8125,
+          "top1_hits": 6,
+          "complete_at_5": 5
+        },
+        "hybrid": {
+          "n": 8,
+          "recall_at_5": 0.8125,
+          "mrr_at_5": 0.8125,
+          "top1_hits": 6,
+          "complete_at_5": 6
+        }
+      }
+    },
+    "cases": [
+      {
+        "id": "E01",
+        "language": "zh",
+        "snapshot": "langgraph-0.2.0",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:2:65f17ab587aa",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:9:95257e2cdaa5",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:10:b6f949d5aa55",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:8:9df4018bf7bd"
+          ],
+          "hybrid": [
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:2:65f17ab587aa",
+            "langgraph-0.2.0:docs/docs/reference/checkpoints.md:0:a0e898e0a852",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:9:95257e2cdaa5",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64",
+            "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59"
+          ]
+        }
+      },
+      {
+        "id": "E02",
+        "language": "en",
+        "snapshot": "langgraph-0.2.0",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            3
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:11:f2977a1edccb",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:15:6c3c0294c1fb",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+            "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:12:c8ab4b2b8768"
+          ],
+          "hybrid": [
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:11:f2977a1edccb",
+            "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:15:6c3c0294c1fb",
+            "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36"
+          ]
+        }
+      },
+      {
+        "id": "E03",
+        "language": "zh",
+        "snapshot": "langgraph-0.2.0",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:28:425e578c0197",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:3:b1274fd8f91b",
+            "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+            "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844"
+          ],
+          "hybrid": [
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:28:425e578c0197",
+            "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:3:b1274fd8f91b",
+            "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+            "langgraph-0.2.0:libs/checkpoint/README.md:0:b8e024fb351b"
+          ]
+        }
+      },
+      {
+        "id": "E04",
+        "language": "en",
+        "snapshot": "langgraph-0.2.0",
+        "ranks": {
+          "bm25": [
+            null
+          ],
+          "vector": [
+            3
+          ],
+          "rrf": [
+            5
+          ],
+          "rerank": [
+            4
+          ],
+          "hybrid": [
+            4
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:14:287d9dda9ace",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:17:4f8adfdc831c",
+            "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:30:c8df8d01a421",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:18:f0ae27fdadb9"
+          ],
+          "hybrid": [
+            "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:14:287d9dda9ace",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:17:4f8adfdc831c",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:18:f0ae27fdadb9",
+            "langgraph-0.2.0:libs/langgraph/README.md:2:737b0916b5a5"
+          ]
+        }
+      },
+      {
+        "id": "E05",
+        "language": "zh",
+        "snapshot": "langgraph-0.2.0",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+            "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64",
+            "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:27:ecf58b9b4781"
+          ],
+          "hybrid": [
+            "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+            "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:27:ecf58b9b4781",
+            "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e"
+          ]
+        }
+      },
+      {
+        "id": "E06",
+        "language": "en",
+        "snapshot": "langgraph-0.2.0",
+        "ranks": {
+          "bm25": [
+            2
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.2.0:libs/checkpoint/README.md:1:78559d7457c8",
+            "langgraph-0.2.0:libs/checkpoint/README.md:5:c9952e8f5617",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:22:4279ab367554",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844",
+            "langgraph-0.2.0:docs/docs/reference/checkpoints.md:1:53a8af414eaf"
+          ],
+          "hybrid": [
+            "langgraph-0.2.0:libs/checkpoint/README.md:1:78559d7457c8",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:22:4279ab367554",
+            "langgraph-0.2.0:docs/docs/reference/checkpoints.md:1:53a8af414eaf",
+            "langgraph-0.2.0:libs/checkpoint/README.md:5:c9952e8f5617",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844"
+          ]
+        }
+      },
+      {
+        "id": "E07",
+        "language": "zh",
+        "snapshot": "langgraph-0.2.0",
+        "ranks": {
+          "bm25": [
+            null,
+            1
+          ],
+          "vector": [
+            null,
+            3
+          ],
+          "rrf": [
+            null,
+            1
+          ],
+          "rerank": [
+            null,
+            1
+          ],
+          "hybrid": [
+            null,
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.2.0:libs/checkpoint/README.md:2:023a36088662",
+            "langgraph-0.2.0:libs/checkpoint/README.md:6:58fe08e86b7a",
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:1:108b5c33e8c5",
+            "langgraph-0.2.0:libs/checkpoint/README.md:5:c9952e8f5617",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:22:4279ab367554"
+          ],
+          "hybrid": [
+            "langgraph-0.2.0:libs/checkpoint/README.md:2:023a36088662",
+            "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:1:108b5c33e8c5",
+            "langgraph-0.2.0:libs/checkpoint-postgres/README.md:1:cd0b62d083bb",
+            "langgraph-0.2.0:libs/checkpoint/README.md:6:58fe08e86b7a",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844"
+          ]
+        }
+      },
+      {
+        "id": "E08",
+        "language": "en",
+        "snapshot": "langgraph-0.2.0",
+        "ranks": {
+          "bm25": [
+            1,
+            null
+          ],
+          "vector": [
+            1,
+            3
+          ],
+          "rrf": [
+            1,
+            4
+          ],
+          "rerank": [
+            1,
+            4
+          ],
+          "hybrid": [
+            1,
+            2
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+            "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+            "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:19:44c16f9c01f9"
+          ],
+          "hybrid": [
+            "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+            "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+            "langgraph-0.2.0:docs/docs/concepts/low_level.md:19:44c16f9c01f9",
+            "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36"
+          ]
+        }
+      },
+      {
+        "id": "E09",
+        "language": "zh",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:20:037f5086e2d6",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:21:aaf0a4ea94cf",
+            "langgraph-0.6.6:libs/checkpoint/README.md:6:7dae9e5aec1a",
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:1:98ee71f6efe6",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:3:6bf89d691f88"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:20:037f5086e2d6",
+            "langgraph-0.6.6:libs/checkpoint/README.md:6:7dae9e5aec1a",
+            "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:1:98ee71f6efe6",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:21:aaf0a4ea94cf",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:3:6bf89d691f88"
+          ]
+        }
+      },
+      {
+        "id": "E10",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:29:a3438b7625ab",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:24:6486e4e0bc35",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:28:1020874612f4",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:25:f157584ea1fb"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:29:a3438b7625ab",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:25:f157584ea1fb",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:24:6486e4e0bc35",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:10:06f1b26eb09d"
+          ]
+        }
+      },
+      {
+        "id": "E11",
+        "language": "zh",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            null
+          ],
+          "vector": [
+            null
+          ],
+          "rrf": [
+            null
+          ],
+          "rerank": [
+            null
+          ],
+          "hybrid": [
+            null
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:1:847d241add2a",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:0:a0322514589a",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:31:e839d042274e",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:25:f1ae2a75ed1f",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:1:847d241add2a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:25:f1ae2a75ed1f",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:31:e839d042274e",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:0:a0322514589a",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:17:634f7e7ff838"
+          ]
+        }
+      },
+      {
+        "id": "E12",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:11:12d2abfa33d9",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:0:a4987a8dd786",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:15:10d5ddb9a541",
+            "langgraph-0.6.6:libs/checkpoint/README.md:4:09659aa823a7"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:11:12d2abfa33d9",
+            "langgraph-0.6.6:libs/checkpoint/README.md:4:09659aa823a7",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:0:a4987a8dd786",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a"
+          ]
+        }
+      },
+      {
+        "id": "E13",
+        "language": "zh",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:29:8b3ea686ed40",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:28:9a3e347aa222",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:27:8ebc5492873a",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:25:f4c4ed7ae3b7",
+            "langgraph-0.6.6:libs/checkpoint/README.md:3:fa28f1c1a446"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:29:8b3ea686ed40",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:28:9a3e347aa222",
+            "langgraph-0.6.6:libs/checkpoint/README.md:3:fa28f1c1a446",
+            "langgraph-0.6.6:docs/docs/concepts/persistence.md:27:8ebc5492873a",
+            "langgraph-0.6.6:libs/checkpoint-postgres/README.md:2:9b59acec6d0f"
+          ]
+        }
+      },
+      {
+        "id": "E14",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            null
+          ],
+          "vector": [
+            null
+          ],
+          "rrf": [
+            null
+          ],
+          "rerank": [
+            2
+          ],
+          "hybrid": [
+            2
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:24:970ef9b690e0",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:25:f157584ea1fb",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:26:f1d69860c5dc",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:4:c31d647f776b",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:2:7461e7b62d78"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:24:970ef9b690e0",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:34:67a67c8c7dbd",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:4:c31d647f776b",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:27:1476777dc1c7",
+            "langgraph-0.6.6:docs/docs/concepts/streaming.md:1:831ff071b1f7"
+          ]
+        }
+      },
+      {
+        "id": "E15",
+        "language": "zh",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            4,
+            2
+          ],
+          "vector": [
+            4,
+            1
+          ],
+          "rrf": [
+            4,
+            2
+          ],
+          "rerank": [
+            null,
+            1
+          ],
+          "hybrid": [
+            3,
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:30:17344e2d47e3",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:12:6a3b0ae0f59c",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:13:fff4d5f3618b",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:10:d40c54e7cbf7",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:14:00b1344716b4"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:12:6a3b0ae0f59c",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:30:17344e2d47e3",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:10:d40c54e7cbf7",
+            "langgraph-0.6.6:docs/docs/concepts/streaming.md:1:831ff071b1f7",
+            "langgraph-0.6.6:docs/docs/how-tos/streaming.md:13:fff4d5f3618b"
+          ]
+        }
+      },
+      {
+        "id": "E16",
+        "language": "en",
+        "snapshot": "langgraph-0.6.6",
+        "ranks": {
+          "bm25": [
+            null,
+            1
+          ],
+          "vector": [
+            null,
+            1
+          ],
+          "rrf": [
+            null,
+            1
+          ],
+          "rerank": [
+            null,
+            1
+          ],
+          "hybrid": [
+            null,
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:34:b6c358463efa",
+            "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:0:532c19382289",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:14:c47e0ae642e1",
+            "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:2:4724e63254bd",
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:27:42b2fd9a23fc"
+          ],
+          "hybrid": [
+            "langgraph-0.6.6:docs/docs/concepts/low_level.md:34:b6c358463efa",
+            "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:0:532c19382289",
+            "langgraph-0.6.6:docs/docs/concepts/memory.md:14:c47e0ae642e1",
+            "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:33:b23daee496c5",
+            "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:2:4724e63254bd"
+          ]
+        }
+      },
+      {
+        "id": "E17",
+        "language": "zh",
+        "snapshot": "langchain-docs-ba020fb8",
+        "ranks": {
+          "bm25": [
+            null
+          ],
+          "vector": [
+            null
+          ],
+          "rrf": [
+            null
+          ],
+          "rerank": [
+            null
+          ],
+          "hybrid": [
+            null
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:4:d330d67ad0c4",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:28:d5fdf4f4ea2f",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:3:948ba6fc4f7c",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:17:cd1322ba61dd"
+          ],
+          "hybrid": [
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:4:d330d67ad0c4",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:28:d5fdf4f4ea2f",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:3:948ba6fc4f7c"
+          ]
+        }
+      },
+      {
+        "id": "E18",
+        "language": "en",
+        "snapshot": "langchain-docs-ba020fb8",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:25:a2d7e0a008b5",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:26:1b212020e1ee",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:24:906cd0772961",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:29:8f8054fb5499",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:0:28ac2f4b0b2d"
+          ],
+          "hybrid": [
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:25:a2d7e0a008b5",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:26:1b212020e1ee",
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:7:8ba102ebd9f4",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:10:65c5757183a2",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:24:906cd0772961"
+          ]
+        }
+      },
+      {
+        "id": "E19",
+        "language": "zh",
+        "snapshot": "langchain-docs-ba020fb8",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:42:2bd985a36ba8",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:35:123dbfd2d55f",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:23:8b0f49aa0640",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:36:079c83c9aa17",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:34:a9cb354e509b"
+          ],
+          "hybrid": [
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:42:2bd985a36ba8",
+            "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:1:5b656005da7d",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:35:123dbfd2d55f",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:1:d9e2067ad394"
+          ]
+        }
+      },
+      {
+        "id": "E20",
+        "language": "en",
+        "snapshot": "langchain-docs-ba020fb8",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:6:c5750ff4c6fa",
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:0:0d1196d8fc9f",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:22:766aa4b74627",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:33:e669619ce4ce",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:20:4ec23b2286ae"
+          ],
+          "hybrid": [
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:6:c5750ff4c6fa",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:33:e669619ce4ce",
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:0:0d1196d8fc9f",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:20:4ec23b2286ae",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:22:766aa4b74627"
+          ]
+        }
+      },
+      {
+        "id": "E21",
+        "language": "zh",
+        "snapshot": "langchain-docs-ba020fb8",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:14:48d2d477a44a",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:5:9d094167a3da",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:17:cd1322ba61dd",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:18:6c4c0152d6bd",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:15:af468bd58906"
+          ],
+          "hybrid": [
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:14:48d2d477a44a",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:17:cd1322ba61dd",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:15:af468bd58906",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:18:6c4c0152d6bd",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:5:9d094167a3da"
+          ]
+        }
+      },
+      {
+        "id": "E22",
+        "language": "en",
+        "snapshot": "langchain-docs-ba020fb8",
+        "ranks": {
+          "bm25": [
+            1
+          ],
+          "vector": [
+            1
+          ],
+          "rrf": [
+            1
+          ],
+          "rerank": [
+            1
+          ],
+          "hybrid": [
+            1
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:16:b1ebc7dd90a2",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:6:de05899e7829",
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:13:2d37b4315814",
+            "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:0:7f0ab53bd707"
+          ],
+          "hybrid": [
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:16:b1ebc7dd90a2",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+            "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:0:7f0ab53bd707",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:3:401d18ae0420",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:6:de05899e7829"
+          ]
+        }
+      },
+      {
+        "id": "E23",
+        "language": "zh",
+        "snapshot": "langchain-docs-ba020fb8",
+        "ranks": {
+          "bm25": [
+            null,
+            2
+          ],
+          "vector": [
+            null,
+            1
+          ],
+          "rrf": [
+            null,
+            2
+          ],
+          "rerank": [
+            4,
+            5
+          ],
+          "hybrid": [
+            5,
+            3
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:18:21ba3a1610c1",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:10:cab89c13c865",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:19:9b62e578c063",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:24:906cd0772961",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489"
+          ],
+          "hybrid": [
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:18:21ba3a1610c1",
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:7:8ba102ebd9f4",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:10:cab89c13c865",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:4:769f4b6c64ef"
+          ]
+        }
+      },
+      {
+        "id": "E24",
+        "language": "en",
+        "snapshot": "langchain-docs-ba020fb8",
+        "ranks": {
+          "bm25": [
+            3,
+            4
+          ],
+          "vector": [
+            5,
+            3
+          ],
+          "rrf": [
+            5,
+            4
+          ],
+          "rerank": [
+            3,
+            5
+          ],
+          "hybrid": [
+            3,
+            null
+          ]
+        },
+        "top5": {
+          "rrf": [
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:6:de05899e7829",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:37:d8691c54330d",
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:8:bbd7d319b1d3",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:15:55163b402209",
+            "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:0:7f0ab53bd707"
+          ],
+          "hybrid": [
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:6:de05899e7829",
+            "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:8:bbd7d319b1d3",
+            "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:0:7f0ab53bd707",
+            "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:37:d8691c54330d",
+            "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489"
+          ]
+        }
+      }
+    ]
+  }
+}

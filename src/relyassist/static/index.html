@@ -40,7 +40,7 @@
       <div class="environment-bar">
         <label for="package">框架<select id="package"><option value="">沿用会话</option><option value="langgraph">LangGraph</option><option value="langchain">LangChain</option></select></label>
         <label class="version-field" for="version">项目版本<input id="version" list="version-options" placeholder="未知 / 沿用会话" autocomplete="off" spellcheck="false" maxlength="80"><datalist id="version-options"></datalist></label>
-        <label class="retrieval-field" for="retrieval-mode">检索<select id="retrieval-mode"><option value="hybrid">混合检索</option><option value="bm25">BM25</option><option value="vector">向量检索</option></select></label>
+        <label class="retrieval-field" for="retrieval-mode">检索<select id="retrieval-mode"><option value="hybrid">混合重排</option><option value="rrf">原始 RRF</option><option value="bm25">BM25</option><option value="vector">向量检索</option></select></label>
         <button id="environment-button" class="text-button path-button" type="button" title="设置可读取的项目路径">项目路径 <span aria-hidden="true">⌁</span></button>
       </div>
 
@@ -91,8 +91,8 @@
 
   <dialog id="environment-dialog" aria-labelledby="environment-title">
     <div class="dialog-header"><div><span class="eyebrow">PROJECT ENVIRONMENT</span><h2 id="environment-title">读取项目依赖</h2></div><button class="icon-button" data-close="environment-dialog" aria-label="关闭环境窗口">×</button></div>
-    <p class="dialog-description">可选。填写服务端已授权的项目目录，助手通过只读工具检查依赖声明与锁定版本。不会执行项目代码。</p>
-    <form id="environment-form"><label class="stacked-label">项目目录<input id="project-path" placeholder="C:\Users\you\projects\my-app" autocomplete="off" spellcheck="false"></label><p class="small muted" id="allowed-roots">目录权限由服务端 RELYASSIST_PROJECT_ROOTS 配置。</p><div class="dialog-actions"><button class="outline-button" type="button" id="clear-path">清除路径</button><button class="primary-button" type="submit">应用到本会话</button></div></form>
+    <p class="dialog-description">选择授权目录后，助手会读取项目声明与锁文件。若已启用本地签名工具，还能查询 .venv 内的 API 参数。不会运行项目代码。</p>
+    <form id="environment-form"><label class="stacked-label">项目目录<input id="project-path" list="project-options" placeholder="C:\Users\you\projects\my-app" autocomplete="off" spellcheck="false"></label><datalist id="project-options"></datalist><p class="small muted" id="allowed-roots">目录权限由服务端 RELYASSIST_PROJECT_ROOTS 配置。</p><div class="dialog-actions"><button class="outline-button" type="button" id="clear-path">清除路径</button><button class="primary-button" type="submit">应用到本会话</button></div></form>
   </dialog>
 
   <dialog id="trace-dialog" class="trace-dialog" aria-labelledby="trace-title">

@@ -113,7 +113,7 @@
       "environment": {
         "package": "langgraph",
         "version": "0.6.6",
-        "project_path": "C:\\Users\\gj\\AgentProjects\\relyassist\\data\\project-fixtures\\checkpoint-demo",
+        "project_path": "data/project-fixtures/checkpoint-demo",
         "version_source": "lockfile",
         "dependencies": [
           {
@@ -278,7 +278,7 @@
       "environment": {
         "package": "langgraph",
         "version": "0.6.6",
-        "project_path": "C:\\Users\\gj\\AgentProjects\\relyassist\\data\\project-fixtures\\checkpoint-demo",
+        "project_path": "data/project-fixtures/checkpoint-demo",
         "version_source": "lockfile",
         "dependencies": [
           {
@@ -443,7 +443,7 @@
       "environment": {
         "package": "langgraph",
         "version": "0.2.0",
-        "project_path": "C:\\Users\\gj\\AgentProjects\\relyassist\\data\\project-fixtures\\checkpoint-demo",
+        "project_path": "data/project-fixtures/checkpoint-demo",
         "version_source": "current_request",
         "dependencies": [
           {
@@ -510,7 +510,7 @@
       "environment": {
         "package": "langgraph",
         "version": "9.9.9",
-        "project_path": "C:\\Users\\gj\\AgentProjects\\relyassist\\data\\project-fixtures\\checkpoint-demo",
+        "project_path": "data/project-fixtures/checkpoint-demo",
         "version_source": "current_request",
         "dependencies": [
           {
@@ -10149,7 +10149,7 @@
         "environment": {
           "package": "langgraph",
           "version": "0.6.6",
-          "project_path": "C:\\Users\\gj\\AgentProjects\\relyassist\\data\\project-fixtures\\checkpoint-demo",
+          "project_path": "data/project-fixtures/checkpoint-demo",
           "version_source": "lockfile",
           "dependencies": [
             {
@@ -19480,7 +19480,7 @@
         "environment": {
           "package": "langgraph",
           "version": "0.6.6",
-          "project_path": "C:\\Users\\gj\\AgentProjects\\relyassist\\data\\project-fixtures\\checkpoint-demo",
+          "project_path": "data/project-fixtures/checkpoint-demo",
           "version_source": "lockfile",
           "dependencies": [
             {
@@ -29832,7 +29832,7 @@
         "environment": {
           "package": "langgraph",
           "version": "0.2.0",
-          "project_path": "C:\\Users\\gj\\AgentProjects\\relyassist\\data\\project-fixtures\\checkpoint-demo",
+          "project_path": "data/project-fixtures/checkpoint-demo",
           "version_source": "current_request",
           "dependencies": [
             {
@@ -29934,7 +29934,7 @@
         "environment": {
           "package": "langgraph",
           "version": "9.9.9",
-          "project_path": "C:\\Users\\gj\\AgentProjects\\relyassist\\data\\project-fixtures\\checkpoint-demo",
+          "project_path": "data/project-fixtures/checkpoint-demo",
           "version_source": "current_request",
           "dependencies": [
             {

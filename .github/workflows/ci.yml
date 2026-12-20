@@ -30,11 +30,15 @@ jobs:
       - run: uv run --frozen ruff check .
       - run: uv run --frozen python scripts/check_secrets.py
       - run: uv run --frozen pytest
-      - run: uv run --frozen relyassist evaluate
+      - run: uv run --frozen relyassist evaluate --check
+      - run: uv run --frozen relyassist benchmark --check
+      - run: uv run --frozen python scripts/rag_ablation.py --check
+      - run: uv run --frozen python scripts/verify_project_tools.py
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
       - run: node --check src/relyassist/static/app.js
+      - run: node scripts/mcp_host_demo.mjs "${{ github.workspace }}/data/project-fixtures/checkpoint-demo"
 
   container:
     runs-on: ubuntu-latest

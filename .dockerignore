@@ -2,6 +2,10 @@
 .venv
 .cache
 .env
+.env.*
+compose.override.yaml
+docs/one-day*
+docs/resume-results.md
 .relyassist
 .pytest_cache
 .ruff_cache

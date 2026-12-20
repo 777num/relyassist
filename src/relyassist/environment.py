@@ -65,6 +65,25 @@ def _requirement(raw: str, source: str) -> Requirement:
         ) from exc
 
 
+def _declared_pin(declarations: list[tuple[Requirement, str]]) -> str | None:
+    """An unconditional main dependency can constrain search, never prove installation."""
+    pins = {
+        Version(spec.version)
+        for req, source in declarations
+        if source in {"pyproject.toml:project.dependencies", "requirements.txt"} and not req.marker
+        for spec in req.specifier
+        if spec.operator == "==" and "*" not in spec.version
+    }
+    if len(pins) != 1:
+        return None
+    pin = pins.pop()
+    # If any variant rules out the pin, the target would depend on a profile
+    # or platform we have not established. Never evaluate markers on the server.
+    if any(req.url or not req.specifier.contains(pin, prereleases=True) for req, _ in declarations):
+        return None
+    return str(pin)
+
+
 def _requirements_lines(text: str):
     """Join continuations without following -r/-c or processing index options."""
     pending = ""
@@ -104,7 +123,7 @@ def read_project_dependencies(project_path: str, allowed_roots: list[Path]) -> T
             raise ManifestError("INVALID_PROJECT_PATH", "Select a project directory, not a file.")
 
         rows: dict[str, dict[str, Any]] = {}
-        requirements: dict[str, list[Requirement]] = {}
+        requirements: dict[str, list[tuple[Requirement, str]]] = {}
         warnings: list[str] = []
         manifests: list[str] = []
 
@@ -136,7 +155,7 @@ def read_project_dependencies(project_path: str, allowed_roots: list[Path]) -> T
                 entry["declarations"].append(display)
             if source not in entry["sources"]:
                 entry["sources"].append(source)
-            requirements.setdefault(canonicalize_name(req.name), []).append(req)
+            requirements.setdefault(canonicalize_name(req.name), []).append((req, source))
 
         pyproject = project / "pyproject.toml"
         if pyproject.exists() or pyproject.is_symlink():
@@ -231,9 +250,16 @@ def read_project_dependencies(project_path: str, allowed_roots: list[Path]) -> T
                 warnings.append(
                     f"{name}: lock contains several resolutions; target platform is needed."
                 )
-            for req in requirements.get(name, []):
+            declarations = requirements.get(name, [])
+            entry["declared_pin"] = _declared_pin(declarations)
+            for req, source in declarations:
                 # Marked/optional declarations may intentionally vary by environment.
-                if req.marker or not req.specifier or not versions:
+                if (
+                    req.marker
+                    or source.startswith("pyproject.toml:optional.")
+                    or not req.specifier
+                    or not versions
+                ):
                     continue
                 if not any(req.specifier.contains(v, prereleases=True) for v in versions):
                     entry["conflict"] = True

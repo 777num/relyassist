@@ -1,0 +1,142 @@
+{
+  "mode": "offline_schema_match",
+  "query": "我项目里 LangGraph StateGraph.__init__ 的签名有哪些参数？是否显式接受 context_schema？请给出本地源文件及行号，区分声明、安装记录与运行结果。",
+  "rows": [
+    {
+      "project": "relyassist",
+      "version": "1.2.24",
+      "discovered": [
+        "mcp__local__inspect_api_signature"
+      ],
+      "invoked": [
+        "mcp__local__inspect_api_signature"
+      ],
+      "first_doc": "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-overview-runtime-context-py.mdx:0:9ebe47a61f16",
+      "status": "answered",
+      "matches_expected_path": true,
+      "model_calls": 0,
+      "tool_calls": 2,
+      "signature": "StateGraph.__init__(self, state_schema, context_schema=None, *, input_schema=None, output_schema=None, **kwargs)",
+      "source": "langgraph/graph/state.py",
+      "line": 216,
+      "parameters": [
+        "self",
+        "state_schema",
+        "context_schema",
+        "input_schema",
+        "output_schema",
+        "kwargs"
+      ],
+      "runtime_verified": false,
+      "usage": {
+        "duration_ms": 1499.9,
+        "generation_mode": "extractive",
+        "usage_incomplete": false
+      },
+      "warnings": [
+        "命中版本系列文档，具体参数需结合本地签名或对应发行版核对。"
+      ]
+    },
+    {
+      "project": "relyquery-agent",
+      "version": "1.0.5",
+      "discovered": [
+        "mcp__local__inspect_api_signature"
+      ],
+      "invoked": [
+        "mcp__local__inspect_api_signature"
+      ],
+      "first_doc": "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-nodes-runtime-llm-py.mdx:0:cd0e155a04b1",
+      "status": "answered",
+      "matches_expected_path": true,
+      "model_calls": 0,
+      "tool_calls": 2,
+      "signature": "StateGraph.__init__(self, state_schema, context_schema=None, *, input_schema=None, output_schema=None, **kwargs)",
+      "source": "langgraph/graph/state.py",
+      "line": 196,
+      "parameters": [
+        "self",
+        "state_schema",
+        "context_schema",
+        "input_schema",
+        "output_schema",
+        "kwargs"
+      ],
+      "runtime_verified": false,
+      "usage": {
+        "duration_ms": 1404.6,
+        "generation_mode": "extractive",
+        "usage_incomplete": false
+      },
+      "warnings": [
+        "命中版本系列文档，具体参数需结合本地签名或对应发行版核对。"
+      ]
+    },
+    {
+      "project": "lg020",
+      "version": "0.2.0",
+      "discovered": [
+        "mcp__local__inspect_api_signature"
+      ],
+      "invoked": [
+        "mcp__local__inspect_api_signature"
+      ],
+      "first_doc": "langgraph-0.2.0:docs/docs/concepts/low_level.md:1:f9f660812e46",
+      "status": "answered",
+      "matches_expected_path": true,
+      "model_calls": 0,
+      "tool_calls": 2,
+      "signature": "StateGraph.__init__(self, state_schema=None, config_schema=None, *, input=None, output=None)",
+      "source": "langgraph/graph/state.py",
+      "line": 127,
+      "parameters": [
+        "self",
+        "state_schema",
+        "config_schema",
+        "input",
+        "output"
+      ],
+      "runtime_verified": false,
+      "usage": {
+        "duration_ms": 1233.0,
+        "generation_mode": "extractive",
+        "usage_incomplete": false
+      },
+      "warnings": []
+    },
+    {
+      "project": "lg066",
+      "version": "0.6.6",
+      "discovered": [
+        "mcp__local__inspect_api_signature"
+      ],
+      "invoked": [
+        "mcp__local__inspect_api_signature"
+      ],
+      "first_doc": "langgraph-0.6.6:docs/docs/concepts/low_level.md:35:732ced05b5d3",
+      "status": "answered",
+      "matches_expected_path": true,
+      "model_calls": 0,
+      "tool_calls": 2,
+      "signature": "StateGraph.__init__(self, state_schema, context_schema=None, *, input_schema=None, output_schema=None, **kwargs)",
+      "source": "langgraph/graph/state.py",
+      "line": 187,
+      "parameters": [
+        "self",
+        "state_schema",
+        "context_schema",
+        "input_schema",
+        "output_schema",
+        "kwargs"
+      ],
+      "runtime_verified": false,
+      "usage": {
+        "duration_ms": 1263.7,
+        "generation_mode": "extractive",
+        "usage_incomplete": false
+      },
+      "warnings": []
+    }
+  ],
+  "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+}

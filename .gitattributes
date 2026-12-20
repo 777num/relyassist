@@ -1,0 +1,4 @@
+# Evaluation fixtures are hashed byte-for-byte, including on Windows.
+*.jsonl text eol=lf
+*.png binary
+*.zip binary

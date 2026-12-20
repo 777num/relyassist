@@ -12,6 +12,11 @@ def now() -> str:
     return datetime.now(UTC).isoformat()
 
 
+def advances_context(status: str) -> bool:
+    """A clarification or refusal is an intentional reply. An interruption is audit-only."""
+    return status in {"answered", "clarification", "refused"}
+
+
 class Store:
     def __init__(self, path: Path):
         self.path = path
@@ -28,6 +33,7 @@ class Store:
                   id INTEGER PRIMARY KEY, thread_id TEXT NOT NULL REFERENCES threads(id),
                   role TEXT NOT NULL, content TEXT NOT NULL, response TEXT, created_at TEXT NOT NULL
                 );
+                CREATE INDEX IF NOT EXISTS messages_thread ON messages(thread_id, id);
                 CREATE TABLE IF NOT EXISTS memories (
                   project_id TEXT NOT NULL, key TEXT NOT NULL, value TEXT NOT NULL,
                   revision INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL,
@@ -93,11 +99,32 @@ class Store:
         ]
 
     def finish_turn(
-        self, thread_id: str, project_id: str, question: str, response: dict, state: dict
+        self,
+        thread_id: str,
+        project_id: str,
+        question: str,
+        response: dict,
+        state: dict,
+        trace: dict,
     ) -> None:
-        self.thread(thread_id, project_id)
+        """Atomically persist the audit pair, portable trace and optional context update."""
+        if trace["id"] != response["run_id"]:
+            raise ValueError("Trace and response belong to different runs")
         timestamp = now()
         with self.connection() as db:
+            changed = db.execute(
+                "UPDATE threads SET state=CASE WHEN ? THEN ? ELSE state END, updated_at=? "
+                "WHERE id=? AND project_id=?",
+                (
+                    advances_context(response["status"]),
+                    json.dumps(state, ensure_ascii=False),
+                    timestamp,
+                    thread_id,
+                    project_id,
+                ),
+            )
+            if not changed.rowcount:
+                raise KeyError("Conversation does not exist in this project")
             db.executemany(
                 "INSERT INTO messages(thread_id,role,content,response,created_at) VALUES(?,?,?,?,?)",
                 [
@@ -112,8 +139,14 @@ class Store:
                 ],
             )
             db.execute(
-                "UPDATE threads SET state=?,updated_at=? WHERE id=? AND project_id=?",
-                (json.dumps(state, ensure_ascii=False), timestamp, thread_id, project_id),
+                "INSERT INTO runs(id,project_id,thread_id,trace,created_at) VALUES (?,?,?,?,?)",
+                (
+                    trace["id"],
+                    project_id,
+                    thread_id,
+                    json.dumps(trace, ensure_ascii=False),
+                    timestamp,
+                ),
             )
 
     def memories(self, project_id: str) -> list[dict]:
@@ -142,13 +175,6 @@ class Store:
                     "DELETE FROM memories WHERE project_id=? AND key=?", (project_id, key)
                 ).rowcount
                 > 0
-            )
-
-    def save_run(self, trace: dict, thread_id: str, project_id: str) -> None:
-        with self.connection() as db:
-            db.execute(
-                "INSERT OR REPLACE INTO runs VALUES (?,?,?,?,?)",
-                (trace["id"], project_id, thread_id, json.dumps(trace, ensure_ascii=False), now()),
             )
 
     def run(self, run_id: str, project_id: str) -> dict:

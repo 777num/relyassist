@@ -1,0 +1,206 @@
+{
+  "mode": "offline / real stdio MCP except two injected timeout results",
+  "corpus_sha256": "7ae8015ef8b542a6407de2e2b9f4b301d68a5609199eaf5673ceb67c10d711d7",
+  "code_sha256": {
+    "test_version_binding.py": "366f1118cde7207c467c916f58bee93bf235ca79d46f3602aa1b45804f68d62b",
+    "runtime.py": "940ab4aa59f2a43fb464c7554283a88706edb5095eab68f9aab275d0104cacfa",
+    "environment.py": "d2d25d908789943b23ffb47217e9569b90eaedb8ce640d516b0722f85ef96394",
+    "mcp_client.py": "393d51fd937051387d90961a2ec309ddb812613c504e581fef5c74e347163c14"
+  },
+  "passed": 4,
+  "cases": 16,
+  "results": [
+    {
+      "case": "single-lock",
+      "expected_target": "0.6.6",
+      "target": "0.6.6",
+      "locked": "0.6.6",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.6.6"
+      ],
+      "pass": true
+    },
+    {
+      "case": "changed-lock",
+      "expected_target": "0.2.0",
+      "target": "0.2.0",
+      "locked": "0.2.0",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.2.0"
+      ],
+      "pass": true
+    },
+    {
+      "case": "explicit-over-lock",
+      "expected_target": "0.2.0",
+      "target": "0.2.0",
+      "locked": "0.6.6",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.2.0"
+      ],
+      "pass": true
+    },
+    {
+      "case": "keep-explicit",
+      "expected_target": "0.2.0",
+      "target": "0.2.0",
+      "locked": "0.6.6",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.2.0"
+      ],
+      "pass": true
+    },
+    {
+      "case": "exact-declaration",
+      "expected_target": "0.2.0",
+      "target": null,
+      "locked": null,
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.6.6"
+      ],
+      "pass": false
+    },
+    {
+      "case": "range-only",
+      "expected_target": null,
+      "target": null,
+      "locked": null,
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.6.6"
+      ],
+      "pass": false
+    },
+    {
+      "case": "wildcard",
+      "expected_target": null,
+      "target": null,
+      "locked": null,
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.6.6"
+      ],
+      "pass": false
+    },
+    {
+      "case": "conditional-pin",
+      "expected_target": null,
+      "target": null,
+      "locked": null,
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.6.6"
+      ],
+      "pass": false
+    },
+    {
+      "case": "stale-lock",
+      "expected_target": null,
+      "target": "0.6.6",
+      "locked": "0.6.6",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.6.6"
+      ],
+      "pass": false
+    },
+    {
+      "case": "multi-resolution",
+      "expected_target": null,
+      "target": "0.6.6",
+      "locked": "0.6.6",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.6.6"
+      ],
+      "pass": false
+    },
+    {
+      "case": "lock-removed",
+      "expected_target": null,
+      "target": "0.6.6",
+      "locked": "0.6.6",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.6.6"
+      ],
+      "pass": false
+    },
+    {
+      "case": "package-removed",
+      "expected_target": null,
+      "target": "0.6.6",
+      "locked": "0.6.6",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.6.6"
+      ],
+      "pass": false
+    },
+    {
+      "case": "directory-changed",
+      "expected_target": "0.6.6",
+      "target": "0.2.0",
+      "locked": "0.6.6",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.2.0"
+      ],
+      "pass": false
+    },
+    {
+      "case": "invalid-manifest",
+      "expected_target": null,
+      "target": "0.6.6",
+      "locked": "0.6.6",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.6.6"
+      ],
+      "pass": false
+    },
+    {
+      "case": "timeout",
+      "expected_target": null,
+      "target": "0.6.6",
+      "locked": "0.6.6",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.6.6"
+      ],
+      "pass": false
+    },
+    {
+      "case": "explicit-after-timeout",
+      "expected_target": "0.2.0",
+      "target": "0.2.0",
+      "locked": "0.6.6",
+      "reason": null,
+      "status": "answered",
+      "scopes": [
+        "==0.2.0"
+      ],
+      "pass": false
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "n": 24,
+  "mode": "hybrid / extractive",
+  "macro_quote_recall": {
+    "retrieved": 0.8125,
+    "citations": 0.8125,
+    "old_prefix": 0.625,
+    "answer_preview": 0.6458
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E02",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        false
+      ],
+      "answer_preview": [
+        false
+      ]
+    },
+    {
+      "id": "E03",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E04",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        false
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E05",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E06",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E07",
+      "status": "answered",
+      "retrieved": [
+        false,
+        true
+      ],
+      "citations": [
+        false,
+        true
+      ],
+      "old_prefix": [
+        false,
+        true
+      ],
+      "answer_preview": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "E08",
+      "status": "answered",
+      "retrieved": [
+        true,
+        true
+      ],
+      "citations": [
+        true,
+        true
+      ],
+      "old_prefix": [
+        false,
+        false
+      ],
+      "answer_preview": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "E09",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        false
+      ]
+    },
+    {
+      "id": "E10",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E11",
+      "status": "answered",
+      "retrieved": [
+        false
+      ],
+      "citations": [
+        false
+      ],
+      "old_prefix": [
+        false
+      ],
+      "answer_preview": [
+        false
+      ]
+    },
+    {
+      "id": "E12",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E13",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E14",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E15",
+      "status": "answered",
+      "retrieved": [
+        false,
+        false
+      ],
+      "citations": [
+        false,
+        false
+      ],
+      "old_prefix": [
+        false,
+        false
+      ],
+      "answer_preview": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "E16",
+      "status": "answered",
+      "retrieved": [
+        false,
+        true
+      ],
+      "citations": [
+        false,
+        true
+      ],
+      "old_prefix": [
+        false,
+        true
+      ],
+      "answer_preview": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "E17",
+      "status": "answered",
+      "retrieved": [
+        false
+      ],
+      "citations": [
+        false
+      ],
+      "old_prefix": [
+        false
+      ],
+      "answer_preview": [
+        false
+      ]
+    },
+    {
+      "id": "E18",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        false
+      ]
+    },
+    {
+      "id": "E19",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E20",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E21",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E22",
+      "status": "answered",
+      "retrieved": [
+        true
+      ],
+      "citations": [
+        true
+      ],
+      "old_prefix": [
+        true
+      ],
+      "answer_preview": [
+        true
+      ]
+    },
+    {
+      "id": "E23",
+      "status": "answered",
+      "retrieved": [
+        true,
+        true
+      ],
+      "citations": [
+        true,
+        true
+      ],
+      "old_prefix": [
+        false,
+        false
+      ],
+      "answer_preview": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "E24",
+      "status": "answered",
+      "retrieved": [
+        true,
+        false
+      ],
+      "citations": [
+        true,
+        false
+      ],
+      "old_prefix": [
+        false,
+        false
+      ],
+      "answer_preview": [
+        false,
+        false
+      ]
+    }
+  ]
+}

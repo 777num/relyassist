@@ -1,0 +1,517 @@
+{
+  "n_cases": 40,
+  "n_episodes": 8,
+  "contract_checks_passed": 40,
+  "mode": "extractive",
+  "dataset_sha256": "79c737d1babfca39fead5a44e2905270700bcd05842011b3246d7b83a7f3db32",
+  "retrieval_metrics": {
+    "bm25": {
+      "n": 24,
+      "document_recall_in_top5_chunks": 0.8542,
+      "mrr_at5_chunks": 0.7361
+    },
+    "vector": {
+      "n": 24,
+      "document_recall_in_top5_chunks": 0.8125,
+      "mrr_at5_chunks": 0.7188
+    },
+    "rrf": {
+      "n": 24,
+      "document_recall_in_top5_chunks": 0.8542,
+      "mrr_at5_chunks": 0.7847
+    },
+    "hybrid": {
+      "n": 24,
+      "document_recall_in_top5_chunks": 0.9583,
+      "mrr_at5_chunks": 0.8611
+    }
+  },
+  "limitations": [
+    "Contract checks are not answer correctness or semantic citation support.",
+    "TF-IDF vector mode is lexical, not semantic embeddings.",
+    "Self-authored cases are a development/acceptance set, not an unseen public benchmark."
+  ],
+  "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27",
+  "checks": [
+    {
+      "id": "F01",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "T01",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "X01",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "X02",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "V01",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "V02",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": null
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": null
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": null
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": null
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": null
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": null
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": null
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": null
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": true,
+          "citation_ids_exist": true
+        },
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": true,
+          "citation_ids_exist": true
+        },
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": true,
+          "citation_ids_exist": true
+        },
+        {
+          "status_matches": true,
+          "version_matches": true,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": true,
+          "citation_ids_exist": true
+        },
+        {
+          "status_matches": true,
+          "version_matches": true,
+          "citation_ids_exist": null
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": true,
+          "citation_ids_exist": true
+        },
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": true,
+          "citation_ids_exist": true
+        },
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": true,
+          "citation_ids_exist": true
+        },
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "ok": true,
+      "turns": [
+        {
+          "status_matches": true,
+          "version_matches": true,
+          "citation_ids_exist": true
+        },
+        {
+          "status_matches": true,
+          "version_matches": null,
+          "citation_ids_exist": true
+        }
+      ]
+    }
+  ]
+}

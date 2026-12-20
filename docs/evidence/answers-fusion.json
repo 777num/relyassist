@@ -1,0 +1,498 @@
+{
+  "summary": {
+    "fusion": {
+      "n": 14,
+      "input_tokens": {
+        "n": 14,
+        "median": 2275.5,
+        "mean": 2134.6
+      },
+      "output_tokens": {
+        "n": 14,
+        "median": 82.0,
+        "mean": 79
+      },
+      "ttft_ms": {
+        "n": 14,
+        "median": 880.5,
+        "mean": 1008.6
+      },
+      "duration_ms": {
+        "n": 14,
+        "median": 1432.2,
+        "mean": 1439.4
+      },
+      "retrieval_ms": null,
+      "context_chars": {
+        "n": 14,
+        "median": 6889.5,
+        "mean": 6721.1
+      },
+      "cached_tokens": {
+        "n": 14,
+        "median": 256.0,
+        "mean": 384
+      },
+      "reference_in_context": 13,
+      "uses_reference_citation": 12,
+      "ids_valid": 14
+    }
+  },
+  "dataset_sha256": "e8f245d428c1b3c8f80b527eb3c6879a5398b07d79274addbbc4f4953a2c39e4",
+  "controls": "Separate later batch. Precomputed RRF top 5 replay, full context. Retrieval timing excluded.",
+  "rows": [
+    {
+      "id": "h01",
+      "version": "1.0.5",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "RelyQuery 的两个并行分支同时写入同一个列表字段，触发 INVALID_CONCURRENT_GRAPH_UPDATE。State 怎样定义才能把两份结果拼在一起？\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "用 `Annotated` 给该列表字段加 reducer，让并行写入合并而非覆盖：\n\n```python\nimport operator\nfrom typing import Annotated, TypedDict\n\nclass State(TypedDict):\n    results: Annotated[list, operator.add]\n```\n\n两个分支各返回 `{\"results\": [...]}`，结果会拼接。默认无 reducer 的字段被并行写入会报此错 [S1][S2]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S1",
+        "S2"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:0:bd004f223eb9",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:1:c6ddea0f2161",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:1:59accf6aec9e",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-branches-parallel-py.mdx:0:624889b1d058",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:1:5353f35c8a45"
+      ],
+      "context_sha256": "c61d252ed82072c38a2ef79ee3a86f97b4447c8c26c774080a05c8334c29aeb8",
+      "context_chars": 6308,
+      "input_tokens": 2094,
+      "cached_tokens": 128,
+      "output_tokens": 93,
+      "ttft_ms": 1094.9,
+      "duration_ms": 1456.5,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h02",
+      "version": "1.0.5",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "LangGraph 里某个 SQL 节点直接 return 了一组查询行，出现 InvalidUpdateError。节点必须返回什么结构？\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "节点必须返回 `dict`，且键要属于 state 中定义的字段，不能直接返回查询行列表 [S1]。最小用法：\n\n```python\ndef sql_node(state):\n    rows = ...\n    return {\"rows\": rows}  # 键需在 State 中定义\n```\n\n否则会报 `InvalidUpdateError: Expected dict, got [...]` [S1]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S1"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:12:f8a6d4360e5f",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-interrupt-py.mdx:0:6fb3cef9cdf2",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6"
+      ],
+      "context_sha256": "badfb9d88bd34ea2402dd4b652f6c423221e196aa80bd16f2ed464e9f3020c47",
+      "context_chars": 7891,
+      "input_tokens": 2305,
+      "cached_tokens": 128,
+      "output_tokens": 79,
+      "ttft_ms": 929.8,
+      "duration_ms": 1503.6,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h03",
+      "version": "1.2.24",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "Our LangGraph agent legitimately needs more graph steps. Where in invoke do I raise the recursion limit without changing the graph?\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "在 `invoke` 的顶层 config 中传 `recursion_limit`，无需改图；不要放进 `configurable` [S2]。\n\n```python\ngraph.invoke(inputs, {\"recursion_limit\": 1000})\n```\n\n超限会抛 `GraphRecursionError` [S2][S5]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S2",
+        "S5"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:9:2f8be1e40aee",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:39:1b041952db99",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:10:bf910e445e29",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:12:f8c0ba3ac91d",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/errors/GRAPH_RECURSION_LIMIT.mdx:1:c1a6b4835b2b"
+      ],
+      "context_sha256": "a54293b4dd958c0b554226ede23f60c2d1456ff9f6e13e48580859fa12857d0d",
+      "context_chars": 7149,
+      "input_tokens": 2433,
+      "cached_tokens": 128,
+      "output_tokens": 68,
+      "ttft_ms": 1155.5,
+      "duration_ms": 1452.3,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h04",
+      "version": "1.0.5",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "LangGraph 人工审批 SQL 时停在 interrupt，拿到确认结果后，下一次调用怎样把用户的选择交回暂停点？\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "用 `Command(resume=选择)` 恢复，并传入同一 `thread_id` 的 config；该值会成为 `interrupt()` 的返回值 [S2][S3]。例如 `graph.invoke(Command(resume={\"type\": \"accept\"}), config)`，或 `stream_events(Command(resume=...), config, version=\"v3\")` [S5]。需 checkpointer 保存状态 [S2]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:1:67ba115fdbf4",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-interrupts-approval-py.mdx:0:7e3321661a07",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-interrupt-py.mdx:0:6fb3cef9cdf2",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-resume-py.mdx:0:37cdc16b265d"
+      ],
+      "context_sha256": "a96ca5fcac89b3a48203b29f6b5bc63fac8566076ff0a04fac74bfeacfa51832",
+      "context_chars": 7901,
+      "input_tokens": 2419,
+      "cached_tokens": 1024,
+      "output_tokens": 92,
+      "ttft_ms": 2202.7,
+      "duration_ms": 2597.7,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h05",
+      "version": "1.2.24",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "A LangGraph approval node emails the reviewer before interrupt(). On resume they receive a second email. How should I design the side effect?\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "把发邮件移到 `interrupt()` 之后，或拆到独立节点，仅在批准后发送 [S1][S2]。恢复会重跑节点，所以副作用仍须幂等或去重，避免重试重复发送 [S1]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S1",
+        "S2"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:17:1b772bb583d3",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:18:9473920c1069",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/functional-api.mdx:16:501740a38dd6",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:19:491e8211ea71",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/backward-compatibility.mdx:6:c40c9d689f48"
+      ],
+      "context_sha256": "04a95d8b32593f625bbb9cf0819df5ee2039bdb091b5538a9dca1fd3fcc6c32a",
+      "context_chars": 8219,
+      "input_tokens": 2413,
+      "cached_tokens": 640,
+      "output_tokens": 53,
+      "ttft_ms": 689.7,
+      "duration_ms": 981.0,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h06",
+      "version": "1.0.5",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "LangGraph 子图发现 SQL 不合法，想从子图内部直接跳到父图的修复节点。Command 应该怎样指定目标图？\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "在子图节点中返回 `Command(goto=\"修复节点名\", graph=Command.PARENT)`，`goto` 填父图节点名，`graph=Command.PARENT` 指定目标为父图 [S1][S3][S5]。若更新了父子图共有的 state key，需在父图该 key 上定义 reducer [S1][S3]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S1",
+        "S3",
+        "S5"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-send-command.mdx:3:68b5962e2aeb",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:33:93628ad0f25e",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:13:99ac1d194383",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-shape-py.mdx:0:d8b1fbf048a0"
+      ],
+      "context_sha256": "4e9881de8847a363a7e1a62e8a9734637839a625cac63bfabf7a935a13eb65f5",
+      "context_chars": 4919,
+      "input_tokens": 1648,
+      "cached_tokens": 384,
+      "output_tokens": 84,
+      "ttft_ms": 763.0,
+      "duration_ms": 1155.2,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h07",
+      "version": "1.2.24",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "LangGraph 父图里的子图因为审批暂停了，我想从父图读取子图当前的状态快照，get_state 要怎么调用？\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "用 `graph.get_state(config, subgraphs=True)`，其中 `config` 含 `thread_id`。子图快照在 `tasks[0].state`，其 `config` 可用于后续 `update_state` 分叉 [S2][S3]。前提：子图已持久化且能被静态发现（作为节点或节点内调用）[S4]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:8:04aa875f5930",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:7:8b6e0db4bb22",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:9:f6afd004705f",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:19:5cf893f657cb",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/persistence.mdx:6:246e88be4f97"
+      ],
+      "context_sha256": "8b2a3bf5a59c028a852a54a65b6fc992b089358583c6c1004051d1d794ab7a48",
+      "context_chars": 6630,
+      "input_tokens": 2246,
+      "cached_tokens": 128,
+      "output_tokens": 80,
+      "ttft_ms": 1156.6,
+      "duration_ms": 1744.4,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h08",
+      "version": "1.0.5",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "The SQL tool in my LangGraph agent fails with Unknown column. Which database tool can look up the real field names before regenerating the query?\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "用 `sql_db_schema`。它接收逗号分隔的表名，返回表结构和样例行，可据此确认真实字段名，再重写 SQL [S1][S2]。若不确定表名，先调用 `sql_db_list_tables` [S1]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S1",
+        "S2"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:6:9cacae6bf238",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:0:01171445d352",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-define-steps-py.mdx:0:e442078851ce",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/sql-agent-explore-database-py.mdx:0:720c2e593b9d"
+      ],
+      "context_sha256": "b3c9dcf87ea7cd611482c568e16886aebfa562e246d3a301fc31c00c25922788",
+      "context_chars": 8828,
+      "input_tokens": 2520,
+      "cached_tokens": 1024,
+      "output_tokens": 59,
+      "ttft_ms": 735.2,
+      "duration_ms": 1241.3,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h09",
+      "version": "1.0.5",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "我想只对 LangGraph 中生成 SQL 的单个节点做单元测试，怎么从编译后的图里调用它，避免运行整条工作流？\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "编译后的图可通过 `compiled_graph.nodes[\"节点名\"].invoke(输入状态)` 单独调用该节点，从而绕过整条工作流 [S2]。注意这会跳过编译时传入的 checkpointer [S2]。最小用法：\n\n```python\nresult = compiled_graph.nodes[\"generate_sql\"].invoke({\"my_key\": \"initial_value\"})\n```\n\n节点名需替换为你的 SQL 生成节点实际名称。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S2"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:13:99ac1d194383",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:3:1957e8ffa4a7",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:11:6596cc473fed",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:2:8e56928eab58",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-test-retriever-tool-py.mdx:0:222ea7e44cea"
+      ],
+      "context_sha256": "5dfaf45c7064b655c669267ed87f620c238e93214b7f128833cd76e927db4ca8",
+      "context_chars": 3641,
+      "input_tokens": 1403,
+      "cached_tokens": 128,
+      "output_tokens": 89,
+      "ttft_ms": 765.8,
+      "duration_ms": 1288.5,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h10",
+      "version": "1.2.24",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "RelyAssist 的检索节点想在生成回答前主动发几条进度消息，LangGraph 的 custom 流应该怎么在节点里写入？\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "本轮证据未包含 `custom` 流或 `get_stream_writer` 的用法，无法确认在节点内写入进度消息的具体 API 与参数 [S1][S2][S3][S4][S5]。请补充相关文档片段或本地签名结果；仅凭现有证据不能给出最小用法。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": false,
+      "uses_reference_citation": false,
+      "observed_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-nodes-runtime-system-message-py.mdx:0:f5b94179f8da",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-nodes-retry-custom-py.mdx:0:eb882596f668",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:8:2c58410bbfa3",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/frontend/graph-execution.mdx:2:f9fabf52acc6",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/thinking-in-graph-api.mdx:16:7fa0b8f5e605"
+      ],
+      "context_sha256": "bda9cdf8d2fd93dd53fbad281c6c43cc1c0783379f2825049f65efcdda0c91a6",
+      "context_chars": 5089,
+      "input_tokens": 1722,
+      "cached_tokens": 128,
+      "output_tokens": 68,
+      "ttft_ms": 1106.6,
+      "duration_ms": 1472.4,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h11",
+      "version": "1.2.24",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "How do I set a retry limit on just one LangGraph node for transient errors without rerunning the entire workflow?\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "在 `add_node` 时给该节点单独传 `retry_policy=RetryPolicy(max_attempts=3)`，重试只作用于该节点，不会重跑整个图 [S1][S2]。重试耗尽后异常上抛，除非另配 `error_handler` [S5]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": false,
+      "observed_ids": [
+        "S1",
+        "S2",
+        "S5"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/thinking-in-graph-api.mdx:12:3eebdddd59d4",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:23:d839002a0bc2",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:26:739bf32466de",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:10:bf910e445e29",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:0:b7f320567606"
+      ],
+      "context_sha256": "61526129c3a22969ff3f5d855ef01a3c38fe7b8aedf82c626c542e988805f082",
+      "context_chars": 8049,
+      "input_tokens": 2654,
+      "cached_tokens": 512,
+      "output_tokens": 67,
+      "ttft_ms": 756.5,
+      "duration_ms": 1060.4,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h12",
+      "version": "1.0.5",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "LangGraph 中两个节点在同一个 super-step 并行执行，一个成功一个失败。开启持久化后，恢复时怎样保留已成功分支的写入？\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "开启 checkpointer 后，成功节点的写入会作为 task 级 pending writes 持久化，恢复时不会重跑成功分支，只重跑失败分支 [S1][S2][S3]。最小用法：编译图时传入 checkpointer，用同一 `thread_id` 恢复执行即可 [S2]。注意：该 super-step 的完整状态快照要等全部节点完成后才提交，时间旅行只能从 super-step 边界恢复 [S1]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:1:d0a0beada8e2",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:4:c3ee916bdb12",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:2:cd4b42d90c18",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/overview.mdx:2:057ac473710e"
+      ],
+      "context_sha256": "c3df3df194dafe5660ccdd9ec6cb5ca3eb7be7c21f48f24f1ea14cf5ca75abf2",
+      "context_chars": 7947,
+      "input_tokens": 2348,
+      "cached_tokens": 512,
+      "output_tokens": 99,
+      "ttft_ms": 831.1,
+      "duration_ms": 1412.2,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h13",
+      "version": "1.2.24",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "I want to fork my saved LangGraph run from an earlier checkpoint, change the input topic there, then execute the remaining nodes. How do I create the branch?\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "用 `graph.update_state(旧checkpoint.config, values={\"topic\": \"新主题\"})` 创建分支，再用 `graph.invoke(None, fork_config)` 从该分支继续执行 [S1]。`update_state` 不会回滚原线程，而是新建 checkpoint，原历史保留 [S1]。若需指定从哪个节点之后恢复，可传 `as_node` [S3]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S1",
+        "S3"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:14:f8e4eca7c410",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:41:d06d7a7f94a9",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:20:9f22efd13e91"
+      ],
+      "context_sha256": "bc4451ca7ba6aab8b8ae392bf48b51f4826e37a318b593ccfe9099d4b687417f",
+      "context_chars": 6180,
+      "input_tokens": 1950,
+      "cached_tokens": 384,
+      "output_tokens": 87,
+      "ttft_ms": 765.5,
+      "duration_ms": 1133.3,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    },
+    {
+      "id": "h14",
+      "version": "1.2.24",
+      "mode": "fusion",
+      "model": "deepseek-flash",
+      "query": "LangGraph 的 State 使用 reducer 累加结果，但某次查询需要彻底重置这个字段，如何绕过合并逻辑直接替换？\n请用中文回答。核心结论和最小用法即可，控制在 150 字以内，引用实际支持结论的 [S编号]。证据不足请直说。",
+      "answer": "用 `Overwrite` 包裹新值返回，即可绕过 reducer 直接替换该字段，而非合并 [S2]。最小用法：\n\n```python\nfrom langgraph.types import Overwrite\n\nreturn {\"errors\": Overwrite([])}\n```\n\n注意：同一 super-step 内多个节点对同一 key 使用 `Overwrite` 会抛 `InvalidUpdateError`，且它会丢弃其他节点的普通写入 [S2]。",
+      "status": "answered",
+      "ids_valid": true,
+      "reference_in_context": true,
+      "uses_reference_citation": true,
+      "observed_ids": [
+        "S2"
+      ],
+      "chunk_ids": [
+        "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:9:b339d18b08d5",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+        "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-reducers-merge-does-not-clear-py.mdx:0:9003a1416cc5",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:8:e1be0b05c6ee",
+        "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:13:3d75ee09427e"
+      ],
+      "context_sha256": "dd738c6e80d9cbf138174642d8724af67eb9375ca1f7f79136db65d5f7519184",
+      "context_chars": 5345,
+      "input_tokens": 1730,
+      "cached_tokens": 128,
+      "output_tokens": 88,
+      "ttft_ms": 1167.3,
+      "duration_ms": 1653.4,
+      "retrieval_ms": null,
+      "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "mode": "live",
+  "query": "我项目里 LangGraph StateGraph.__init__ 的签名有哪些参数？是否显式接受 context_schema？请给出本地源文件及行号，区分声明、安装记录与运行结果。",
+  "rows": [
+    {
+      "project": "relyassist",
+      "version": "1.2.24",
+      "discovered": [
+        "mcp__local__inspect_api_signature"
+      ],
+      "invoked": [
+        "mcp__local__inspect_api_signature"
+      ],
+      "first_doc": "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-overview-runtime-context-py.mdx:0:9ebe47a61f16",
+      "status": "answered",
+      "matches_expected_path": true,
+      "model_calls": 2,
+      "tool_calls": 2,
+      "signature": "StateGraph.__init__(self, state_schema, context_schema=None, *, input_schema=None, output_schema=None, **kwargs)",
+      "source": "langgraph/graph/state.py",
+      "line": 216,
+      "parameters": [
+        "self",
+        "state_schema",
+        "context_schema",
+        "input_schema",
+        "output_schema",
+        "kwargs"
+      ],
+      "runtime_verified": false,
+      "usage": {
+        "prompt_tokens": 5413,
+        "completion_tokens": 638,
+        "total_tokens": 6051,
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 3493,
+        "duration_ms": 4590.5,
+        "generation_mode": "api",
+        "usage_incomplete": false
+      },
+      "warnings": [
+        "命中版本系列文档，具体参数需结合本地签名或对应发行版核对。"
+      ],
+      "model": "deepseek-flash",
+      "answer": "## 结论\n\n在你项目的本地安装包中，`StateGraph.__init__` 的静态签名是：\n\n```python\nStateGraph.__init__(self, state_schema, context_schema=None, *, input_schema=None, output_schema=None, **kwargs)\n```\n\n**是的，它显式接受 `context_schema`**，且该参数位于 `*` 之前，因此既可以按位置传入，也可以按关键字传入，默认值为 `None` [S6]。\n\n## 参数说明\n\n| 参数 | 位置/形式 | 默认值 | 说明 |\n|---|---|---|---|\n| `self` | 位置 | — | 实例方法自身 |\n| `state_schema` | 位置（必填） | 无 | 状态模式 |\n| `context_schema` | 位置或关键字 | `None` | 运行时上下文模式，**显式声明** |\n| `input_schema` | 仅关键字 | `None` | 位于 `*` 之后 |\n| `output_schema` | 仅关键字 | `None` | 位于 `*` 之后 |\n| `**kwargs` | 关键字可变 | — | 透传的额外关键字参数 |\n\n## 证据分层\n\n- **声明（静态源码）**：`langgraph/graph/state.py` 第 **216** 行，`StateGraph.__init__` 的定义处 [S6]。这是通过 AST 静态读取安装包源码得到的签名，**注解已省略，部分默认值被隐去**，装饰器与运行时行为均未验证 [S6]。\n- **安装记录**：本地 `.venv` 中安装的 `langgraph` 版本为 **1.2.24**，与 lockfile 锁定的 `1.2.24` 一致；`declared_pin` 为 `null`（未在依赖声明中固定版本）[S6]。\n- **运行结果**：**未验证**。`runtime_verified: false`，本轮没有执行任何项目代码，因此不能据此断言实际调用时的行为、参数校验或异常表现 [S6]。\n\n## 补充说明\n\n文档快照 [S1]–[S5] 中 `StateGraph(State, context_schema=ContextSchema)` 的用法与本地签名一致，可作为该参数存在的旁证；但那些文档标注的适用范围是 `langgraph >=1.0,<2`，属于版本系列参考，不能替代对 1.2.24 具体签名的判断 [S1][S5]。若需确认运行时行为（例如传入非法 `context_schema` 时的报错），需要实际运行或查看对应版本的运行时校验逻辑。"
+    }
+  ],
+  "corpus": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+}

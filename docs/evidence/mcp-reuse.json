@@ -1,0 +1,214 @@
+{
+  "project": "relyassist",
+  "system": "Windows",
+  "python": "3.12.15",
+  "versions": {
+    "langgraph": "1.2.24",
+    "mcp": "2.3.0"
+  },
+  "code_sha256": {
+    "scripts/benchmark_mcp_reuse.py": "b38a767f815132d1bdcb86c52fe3d526630cf8817075e20f4391e6a48bfcdfa7",
+    "src/relyassist/mcp_registry.py": "6a5e19619a2cbbfa211780e07cd70d484b536c2f75f80ef331690ff63145db6e",
+    "src/relyassist/signature_server.py": "e3edeab474b4109dc0831d65f894ad2c08145a47e4eaba794fd0d04321788a3f",
+    "src/relyassist/environment.py": "abd0b8201339a3239ddff8d29199e2f069128ef7b849ca3aac8500cea91cbcdd"
+  },
+  "scope": "Two different sequential inspect_api_signature calls via one local stdio server. Includes configuration, launch, discovery, both calls and shutdown. Excludes chat, model, retrieval and reference checks. No cross-turn pooling or concurrent load.",
+  "symbols": [
+    "StateGraph.__init__",
+    "Pregel.invoke"
+  ],
+  "strategy": {
+    "fresh_per_lookup": "Control: open and close an MCPRegistry separately for each symbol.",
+    "shared_per_pair": "Application lifecycle: open once for both lookups and close afterwards."
+  },
+  "warmup_pairs_excluded": 1,
+  "paired_observations": 8,
+  "all_responses_equal": true,
+  "reference_results": [
+    {
+      "ok": true,
+      "data": {
+        "status": "evidence",
+        "reason": "ast_signature",
+        "message": "Static definition only. Annotations omitted, most defaults redacted. Decorators, runtime behavior and actual interpreter are unverified.",
+        "package": "langgraph",
+        "symbol": "StateGraph.__init__",
+        "signature": "StateGraph.__init__(self, state_schema, context_schema=None, *, input_schema=None, output_schema=None, **kwargs)",
+        "parameters": [
+          "self",
+          "state_schema",
+          "context_schema",
+          "input_schema",
+          "output_schema",
+          "kwargs"
+        ],
+        "source": "langgraph/graph/state.py",
+        "line": 216,
+        "installed_version": "1.2.24",
+        "locked_version": "1.2.24",
+        "declared_pin": null,
+        "warnings": [],
+        "runtime_verified": false
+      },
+      "error_code": null,
+      "error": null,
+      "retryable": false
+    },
+    {
+      "ok": true,
+      "data": {
+        "status": "evidence",
+        "reason": "ast_signature",
+        "message": "Static definition only. Annotations omitted, most defaults redacted. Decorators, runtime behavior and actual interpreter are unverified.",
+        "package": "langgraph",
+        "symbol": "Pregel.invoke",
+        "signature": "Pregel.invoke(self, input, config=None, *, context=None, stream_mode=..., print_mode=..., output_keys=None, interrupt_before=None, interrupt_after=None, durability=None, control=None, version=..., **kwargs)",
+        "parameters": [
+          "self",
+          "input",
+          "config",
+          "context",
+          "stream_mode",
+          "print_mode",
+          "output_keys",
+          "interrupt_before",
+          "interrupt_after",
+          "durability",
+          "control",
+          "version",
+          "kwargs"
+        ],
+        "source": "langgraph/pregel/main.py",
+        "line": 3948,
+        "installed_version": "1.2.24",
+        "locked_version": "1.2.24",
+        "declared_pin": null,
+        "warnings": [],
+        "runtime_verified": false
+      },
+      "error_code": null,
+      "error": null,
+      "retryable": false
+    }
+  ],
+  "median_pair_ms": {
+    "fresh_per_lookup": 2424.358,
+    "shared_per_pair": 1257.595
+  },
+  "reduction_pct_of_medians": 48.13,
+  "shared_faster_pairs": 8,
+  "observations": [
+    {
+      "order": [
+        "fresh_per_lookup",
+        "shared_per_pair"
+      ],
+      "ms": {
+        "fresh_per_lookup": 2473.836,
+        "shared_per_pair": 1336.188
+      },
+      "response_sha256": {
+        "fresh_per_lookup": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a",
+        "shared_per_pair": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a"
+      }
+    },
+    {
+      "order": [
+        "shared_per_pair",
+        "fresh_per_lookup"
+      ],
+      "ms": {
+        "shared_per_pair": 1372.076,
+        "fresh_per_lookup": 2473.765
+      },
+      "response_sha256": {
+        "shared_per_pair": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a",
+        "fresh_per_lookup": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a"
+      }
+    },
+    {
+      "order": [
+        "fresh_per_lookup",
+        "shared_per_pair"
+      ],
+      "ms": {
+        "fresh_per_lookup": 2379.344,
+        "shared_per_pair": 1243.232
+      },
+      "response_sha256": {
+        "fresh_per_lookup": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a",
+        "shared_per_pair": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a"
+      }
+    },
+    {
+      "order": [
+        "shared_per_pair",
+        "fresh_per_lookup"
+      ],
+      "ms": {
+        "shared_per_pair": 1271.958,
+        "fresh_per_lookup": 2456.113
+      },
+      "response_sha256": {
+        "shared_per_pair": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a",
+        "fresh_per_lookup": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a"
+      }
+    },
+    {
+      "order": [
+        "fresh_per_lookup",
+        "shared_per_pair"
+      ],
+      "ms": {
+        "fresh_per_lookup": 2374.544,
+        "shared_per_pair": 1241.888
+      },
+      "response_sha256": {
+        "fresh_per_lookup": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a",
+        "shared_per_pair": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a"
+      }
+    },
+    {
+      "order": [
+        "shared_per_pair",
+        "fresh_per_lookup"
+      ],
+      "ms": {
+        "shared_per_pair": 1234.743,
+        "fresh_per_lookup": 2416.274
+      },
+      "response_sha256": {
+        "shared_per_pair": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a",
+        "fresh_per_lookup": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a"
+      }
+    },
+    {
+      "order": [
+        "fresh_per_lookup",
+        "shared_per_pair"
+      ],
+      "ms": {
+        "fresh_per_lookup": 2323.845,
+        "shared_per_pair": 1230.585
+      },
+      "response_sha256": {
+        "fresh_per_lookup": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a",
+        "shared_per_pair": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a"
+      }
+    },
+    {
+      "order": [
+        "shared_per_pair",
+        "fresh_per_lookup"
+      ],
+      "ms": {
+        "shared_per_pair": 1276.066,
+        "fresh_per_lookup": 2432.442
+      },
+      "response_sha256": {
+        "shared_per_pair": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a",
+        "fresh_per_lookup": "33b5e0b9a66f35136f23048c351383b63902658d84a94ed2a0a00c3cfc669b9a"
+      }
+    }
+  ]
+}

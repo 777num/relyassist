@@ -1,4 +1,4 @@
-"""Small-corpus BM25, lexical TF-IDF or API vectors, and rank-only RRF fusion.
+"""Version-scoped BM25, lexical TF-IDF or API vectors, RRF and passage reranking.
 
 TF-IDF is an explicitly offline *lexical* baseline. It does not masquerade as a
 semantic embedding model. No gold answers enter query expansion or retrieval.
@@ -10,7 +10,7 @@ import json
 import math
 import re
 import sqlite3
-from collections import Counter
+from collections import Counter, OrderedDict
 from contextvars import ContextVar
 from pathlib import Path
 from typing import Any
@@ -19,8 +19,10 @@ import httpx
 from packaging.specifiers import InvalidSpecifier, SpecifierSet
 from packaging.version import InvalidVersion, Version
 
-from relyassist.ingestion import sha256
+from relyassist.ingestion import anchor_sources, sha256
+from relyassist.lexical import LexicalIndex
 from relyassist.models import Chunk, SearchHit
+from relyassist.reranking import Passage, features, identifiers, rerank
 
 STOP = set(
     "a an the is are was were to of for from on in and or with how what why do does can i it this that please me use using when as be at by my we you your".split()
@@ -72,6 +74,51 @@ ALIASES = {
 }
 
 
+# Extra *query-side* vocabulary for technical questions in Chinese. Source, path
+# and heading remain separate from the verbatim text shown as evidence.
+DEVELOPER_TERMS = {
+    "子图": "subgraph subgraphs",
+    "父图": "parent graph",
+    "分支": "branch fork",
+    "回放": "replay",
+    "回溯": "time travel",
+    "时间旅行": "time travel",
+    "快照": "snapshot",
+    "上下文": "context runtime",
+    "并发": "concurrent parallel",
+    "合并": "merge reducer",
+    "条件": "conditional",
+    "路由": "routing route",
+    "批量": "batch",
+    "可视化": "visualize visualization",
+    "画图": "draw diagram",
+    "超时": "timeout",
+    "容错": "fault tolerance",
+    "调试": "debug",
+    "测试": "test testing",
+    "部署": "deploy deployment",
+    "环境变量": "environment variable",
+    "项目结构": "application structure",
+    "本地服务": "local server",
+    "恢复执行": "resume interrupt",
+    "断点": "breakpoints",
+    "暂停": "pause interrupt",
+    "审批": "approval",
+    "跨会话": "cross thread long term",
+    "工具调用": "tool calls",
+    "模型": "model llm",
+    "节点返回": "node return",
+    "更新": "update",
+    "命名空间": "namespace",
+    "持久执行": "durable execution",
+    "令牌": "tokens",
+    "增量": "updates delta",
+    "追踪": "trace tracing",
+    "迁移": "migration migrate",
+    "报错": "error",
+}
+
+
 def tokenize(text: str, *, expand: bool = False) -> list[str]:
     if expand:
         text += " " + " ".join(value for key, value in ALIASES.items() if key in text)
@@ -113,9 +160,15 @@ class Retriever:
         embedding_model: str = "",
         embedding_base_url: str = "",
         embedding_api_key: str = "",
+        *,
+        ranking: str = "context",
     ):
         if embedding_provider not in {"tfidf", "api"}:
             raise ValueError("embedding_provider must be tfidf or api")
+        if ranking not in {"global", "scoped", "context"}:
+            raise ValueError("Unknown lexical ranking policy")
+        self.ranking = ranking
+        self._stamp = None
         self.corpus_dir = Path(corpus_dir)
         self.cache_dir = Path(cache_dir)
         self.embedding_provider = embedding_provider
@@ -138,9 +191,17 @@ class Retriever:
 
     def _load(self) -> None:
         path = self.corpus_dir / "chunks.jsonl"
-        contents = path.read_text(encoding="utf-8") if path.exists() else ""
+        try:
+            stat = path.stat()
+            stamp = stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+        except FileNotFoundError:
+            stamp = ()
+        if stamp == self._stamp:
+            return
+        contents = path.read_text(encoding="utf-8") if stamp else ""
         fingerprint = sha256(contents)
         if fingerprint == self._fingerprint:
+            self._stamp = stamp
             return
         chunks = [Chunk.model_validate_json(line) for line in contents.splitlines() if line.strip()]
         if len({chunk.id for chunk in chunks}) != len(chunks):
@@ -148,14 +209,42 @@ class Retriever:
         for chunk in chunks:
             if chunk.content_sha256 and sha256(chunk.text) != chunk.content_sha256:
                 raise ValueError(f"Corrupted chunk: {chunk.id}")
+        anchor_sources(self.corpus_dir, chunks)
         self.chunks = chunks
         self._fingerprint = fingerprint
-        self._terms = [Counter(tokenize(f"{c.title} {c.heading} {c.text}")) for c in chunks]
-        self._lengths = [sum(terms.values()) for terms in self._terms]
-        self._avg_length = sum(self._lengths) / max(1, len(chunks))
-        self._df: Counter[str] = Counter()
-        for terms in self._terms:
-            self._df.update(terms.keys())
+        self._stamp = stamp
+        self._partitions: OrderedDict[tuple, LexicalIndex] = OrderedDict()
+        self._terms, self._passages = [], []
+        for c in chunks:
+            label = c.heading
+            if self.ranking == "context":
+                # Page and section stay attached to fragments, especially standalone code examples.
+                label = f"{c.title} {label} {Path(c.path).stem.replace('-', ' ')}"
+            terms = Counter(tokenize(f"{c.title} {c.heading} {c.text}"))
+            self._terms.append(terms)
+            self._passages.append(
+                Passage(features(terms), features(tokenize(label)), identifiers(c.text))
+            )
+
+    def _lexical(self, terms, indices, mode):
+        # Do not key by arbitrary user version strings. Versions sharing the same
+        # eligible population also share postings, including ranges with floors.
+        key = tuple(indices) if self.ranking != "global" else tuple(range(len(self.chunks)))
+        if key not in self._partitions:
+            if len(self._partitions) >= 8:
+                self._partitions.popitem(last=False)
+            self._partitions[key] = LexicalIndex(self._terms, list(key))
+        self._partitions.move_to_end(key)
+        bm, vector = self._partitions[key].score(
+            terms,
+            bm25=mode != "vector",
+            vector=mode != "bm25" and self.embedding_provider == "tfidf",
+        )
+        if self.ranking == "global":
+            allowed = set(indices)
+            bm = {i: v for i, v in bm.items() if i in allowed}
+            vector = {i: v for i, v in vector.items() if i in allowed}
+        return bm, vector
 
     def stats(self) -> dict[str, Any]:
         self._load()
@@ -188,43 +277,6 @@ class Retriever:
             }
             for (p, version, snapshot), count in sorted(groups.items())
         ]
-
-    def _bm25(self, query: list[str], indices: list[int]) -> dict[int, float]:
-        result = {}
-        n = len(self.chunks)
-        for i in indices:
-            score = 0.0
-            for term in set(query):
-                tf = self._terms[i].get(term, 0)
-                if not tf:
-                    continue
-                df = self._df[term]
-                idf = math.log(1 + (n - df + 0.5) / (df + 0.5))
-                norm = 1.2 * (0.25 + 0.75 * self._lengths[i] / max(self._avg_length, 1))
-                score += idf * tf * 2.2 / (tf + norm)
-            if score > 0:
-                result[i] = score
-        return result
-
-    def _tfidf(self, terms: Counter) -> dict[str, float]:
-        return {
-            word: (1 + math.log(count)) * math.log(1 + len(self.chunks) / (1 + self._df[word]))
-            for word, count in terms.items()
-            if self._df.get(word)
-        }
-
-    def _lexical_vectors(self, query: list[str], indices: list[int]) -> dict[int, float]:
-        q = self._tfidf(Counter(query))
-        norm_q = math.sqrt(sum(x * x for x in q.values()))
-        if not norm_q:
-            return {}
-        scores = {}
-        for i in indices:
-            d = self._tfidf(self._terms[i])
-            dot = sum(value * d.get(term, 0) for term, value in q.items())
-            if dot > 0:
-                scores[i] = dot / (norm_q * math.sqrt(sum(value * value for value in d.values())))
-        return scores
 
     def _cache_key(self, text: str) -> str:
         return sha256(json.dumps([self.embedding_base_url, self.embedding_model, text]))
@@ -291,7 +343,7 @@ class Retriever:
         top_k: int = 5,
         mode: str = "hybrid",
     ) -> list[SearchHit]:
-        if mode not in {"bm25", "vector", "hybrid"}:
+        if mode not in {"bm25", "vector", "rrf", "rerank", "hybrid"}:
             raise ValueError("Unknown retrieval mode")
         if not 1 <= top_k <= 50:
             raise ValueError("top_k must be between 1 and 50")
@@ -303,36 +355,75 @@ class Retriever:
             "embedding_cache_hits": 0,
         }
         terms = tokenize(query, expand=True)
+        if self.ranking == "context":
+            extra = " ".join(v for k, v in DEVELOPER_TERMS.items() if k in query)
+            terms.extend(tokenize(extra))
         if not terms:
             return []
-        indices = [i for i, c in enumerate(self.chunks) if applicable(c, package, version)]
+        allowed = {}
+        indices = []
+        for i, chunk in enumerate(self.chunks):
+            scope = (chunk.package, chunk.version_scope)
+            if scope not in allowed:
+                allowed[scope] = applicable(chunk, package, version)
+            if allowed[scope]:
+                indices.append(i)
         if not indices:
             return []
-        lexical = self._bm25(terms, indices) if mode != "vector" else {}
-        vector = {}
-        if mode != "bm25":
-            if self.embedding_provider == "tfidf":
-                vector = self._lexical_vectors(terms, indices)
-            else:
-                embedded = await self._embed([query] + [self.chunks[i].text for i in indices])
-                q, *docs = embedded
-                qnorm = math.sqrt(sum(x * x for x in q))
-                for i, values in zip(indices, docs, strict=True):
-                    norm = qnorm * math.sqrt(sum(x * x for x in values))
-                    score = sum(a * b for a, b in zip(q, values, strict=True)) / norm if norm else 0
-                    if score > 0:
-                        vector[i] = score
+        lexical, vector = self._lexical(terms, indices, mode)
+        if mode != "bm25" and self.embedding_provider == "api":
+            fingerprint = self._fingerprint
+            embedded = await self._embed([query] + [self.chunks[i].text for i in indices])
+            if fingerprint != self._fingerprint:
+                raise RuntimeError("Corpus changed during embedding. Retry the search.")
+            q, *docs = embedded
+            qnorm = math.sqrt(sum(x * x for x in q))
+            for i, values in zip(indices, docs, strict=True):
+                norm = qnorm * math.sqrt(sum(x * x for x in values))
+                score = sum(a * b for a, b in zip(q, values, strict=True)) / norm if norm else 0
+                if score > 0:
+                    vector[i] = score
         if mode == "bm25":
             scores = lexical
         elif mode == "vector":
             scores = vector
         else:
             scores = Counter()
-            for arm in (lexical, vector):
+            ranks = {}
+            for name, arm in (("bm25", lexical), ("vector", vector)):
                 # Rank fusion: never compare cosine and BM25's incomparable raw scores.
                 ordered = sorted(arm, key=lambda i: (-arm[i], self.chunks[i].id))[:50]
                 for rank, i in enumerate(ordered, 1):
                     scores[i] += 1 / (60 + rank)
+                    ranks.setdefault(i, {})[name] = rank
+            fused = sorted(scores, key=lambda i: (-scores[i], self.chunks[i].id))
+            if mode == "rrf":
+                ranked = [(i, scores[i], {"rrf_rank": n}) for n, i in enumerate(fused[:top_k], 1)]
+            else:
+                ranked = rerank(
+                    query,
+                    terms,
+                    self.chunks,
+                    self._passages,
+                    fused,
+                    top_k,
+                    diversify=mode == "hybrid",
+                )
+            return [
+                SearchHit(
+                    chunk=self.chunks[i],
+                    score=score,
+                    rank=rank,
+                    method=mode,
+                    explanation={
+                        "arm_ranks": ranks[i],
+                        "rrf": scores[i],
+                        "ranking": self.ranking,
+                        **details,
+                    },
+                )
+                for rank, (i, score, details) in enumerate(ranked, 1)
+            ]
         ordered = sorted(scores, key=lambda i: (-scores[i], self.chunks[i].id))[:top_k]
         return [
             SearchHit(chunk=self.chunks[i], score=scores[i], rank=rank, method=mode)

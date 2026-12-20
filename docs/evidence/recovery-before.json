@@ -1,0 +1,77 @@
+{
+  "scenarios": 7,
+  "context_recovered": 0,
+  "audit_consistent": 6,
+  "cases": [
+    {
+      "phase": "status",
+      "fault": "error",
+      "audit_consistent": true,
+      "state_preserved": false,
+      "version_after_restart": "0.2.0",
+      "clean_query": false,
+      "clean_history": false,
+      "recovered": false
+    },
+    {
+      "phase": "status",
+      "fault": "cancelled",
+      "audit_consistent": true,
+      "state_preserved": false,
+      "version_after_restart": "0.2.0",
+      "clean_query": false,
+      "clean_history": false,
+      "recovered": false
+    },
+    {
+      "phase": "citations",
+      "fault": "error",
+      "audit_consistent": true,
+      "state_preserved": false,
+      "version_after_restart": "0.2.0",
+      "clean_query": false,
+      "clean_history": false,
+      "recovered": false
+    },
+    {
+      "phase": "citations",
+      "fault": "cancelled",
+      "audit_consistent": true,
+      "state_preserved": false,
+      "version_after_restart": "0.2.0",
+      "clean_query": false,
+      "clean_history": false,
+      "recovered": false
+    },
+    {
+      "phase": "token",
+      "fault": "error",
+      "audit_consistent": true,
+      "state_preserved": false,
+      "version_after_restart": "0.2.0",
+      "clean_query": false,
+      "clean_history": false,
+      "recovered": false
+    },
+    {
+      "phase": "token",
+      "fault": "cancelled",
+      "audit_consistent": true,
+      "state_preserved": false,
+      "version_after_restart": "0.2.0",
+      "clean_query": false,
+      "clean_history": false,
+      "recovered": false
+    },
+    {
+      "phase": "commit",
+      "fault": "sqlite",
+      "audit_consistent": false,
+      "state_preserved": false,
+      "version_after_restart": "0.2.0",
+      "clean_query": false,
+      "clean_history": false,
+      "recovered": false
+    }
+  ]
+}

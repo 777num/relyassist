@@ -7,8 +7,9 @@ import os
 import sys
 from pathlib import Path
 
-from mcp import Client
+from mcp import Client, MCPError
 from mcp.client.stdio import StdioServerParameters
+from mcp.types import REQUEST_TIMEOUT
 
 from relyassist.models import ToolResult
 
@@ -91,7 +92,15 @@ class ProjectMCPClient:
             if payload is None:
                 texts = [item.text for item in result.content if item.type == "text"]
                 payload = json.loads("\n".join(texts))
-            return ToolResult.model_validate(payload)
+            envelope = ToolResult.model_validate(payload)
+            if envelope.ok:
+                data = envelope.data or {}
+                deps = data.get("dependencies")
+                if not isinstance(deps, list) or not all(
+                    isinstance(row, dict) and isinstance(row.get("name"), str) for row in deps
+                ):
+                    raise ValueError("Missing dependency list")
+            return envelope
         except (ValueError, TypeError, AttributeError):
             return ToolResult(
                 ok=False,
@@ -102,6 +111,15 @@ class ProjectMCPClient:
             # Business failures use the server's typed envelope above. Exceptions
             # mean this client did not obtain a usable response; no project content
             # or provider credentials are echoed in the error message.
+            if isinstance(exc, TimeoutError) or (
+                isinstance(exc, MCPError) and exc.code == REQUEST_TIMEOUT
+            ):
+                return ToolResult(
+                    ok=False,
+                    error_code="MCP_TIMEOUT",
+                    error="MCP dependency read timed out.",
+                    retryable=True,
+                )
             return ToolResult(
                 ok=False,
                 error_code="MCP_TRANSPORT_ERROR",

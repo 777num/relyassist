@@ -1,5 +1,6 @@
 """Explicit configuration; credentials never appear in API configuration responses."""
 
+import sys
 from pathlib import Path
 from typing import Literal
 
@@ -7,6 +8,17 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def signature_registration(project: Path) -> dict:
+    """Use the application's interpreter. Never run Python from the inspected project."""
+    return {
+        "name": "local",
+        "project": str(project.resolve(strict=True)),
+        "command": sys.executable,
+        "args": ["-I", "-B", "-m", "relyassist.signature_server", "--project", "{project}"],
+        "tools": ["inspect_api_signature"],
+    }
 
 
 class Settings(BaseSettings):
@@ -28,10 +40,16 @@ class Settings(BaseSettings):
     max_tool_calls: int = Field(default=5, ge=1, le=20)
     max_model_calls: int = Field(default=4, ge=1, le=10)
     context_char_budget: int = 24000
+    evidence_mode: Literal["full", "compact"] = "full"
     history_char_budget: int = 16000
     project_roots: str = ""
     tracerca_url: str = ""
     enable_mcp: bool = True
+    # Operator-only config. Never accept executable paths or commands in a chat request.
+    mcp_config: Path | None = None
+    # Same-process chat avoids a fresh stdio server per turn. Never silently
+    # switch readers on failure when the operator has selected MCP.
+    dependency_transport: Literal["mcp", "local"] = "local"
 
     @property
     def database(self) -> Path:

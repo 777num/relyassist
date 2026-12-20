@@ -1,7 +1,8 @@
-"""Read-only dependency metadata over the official MCP SDK's stdio transport."""
+"""Internal manifest reader or a single-project evidence tool for other hosts."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -15,10 +16,12 @@ from relyassist.models import ToolResult
 
 def allowed_roots_from_env() -> list[Path]:
     encoded = os.environ.get("RELYASSIST_MCP_ROOTS_JSON")
-    if encoded:
+    if encoded is not None:
         try:
             entries = json.loads(encoded)
-            if not isinstance(entries, list) or not all(isinstance(p, str) for p in entries):
+            if not isinstance(entries, list) or not all(
+                isinstance(p, str) and p.strip() and Path(p).is_absolute() for p in entries
+            ):
                 return []
             return [Path(p).resolve() for p in entries]
         except (ValueError, OSError):
@@ -53,8 +56,25 @@ def create_server(allowed_roots: list[Path] | None = None) -> MCPServer:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument(
+        "--project", type=Path, help="Bind the external docs tool to one absolute project directory."
+    )
+    parser.add_argument("--corpus", type=Path, help="Trusted RelyAssist corpus for --project.")
+    args = parser.parse_args()
+    if args.project is None:
+        if args.corpus is not None:
+            parser.error("--corpus requires --project")
+        server = create_server()
+    else:
+        from relyassist.project_docs import create_docs_server
+
+        try:
+            server = create_docs_server(args.project, args.corpus)
+        except (OSError, ValueError, RuntimeError) as exc:
+            parser.error(str(exc))
     # Do not print to stdout: it is reserved for MCP JSON-RPC messages.
-    create_server().run(transport="stdio")
+    server.run(transport="stdio")
 
 
 if __name__ == "__main__":

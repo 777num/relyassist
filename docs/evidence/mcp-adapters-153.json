@@ -1,0 +1,59 @@
+{
+  "scope": "Scripted tool calls only. No model. Child process counts, not timings.",
+  "same_signature_result": true,
+  "signature": {
+    "status": "evidence",
+    "reason": "ast_signature",
+    "message": "Static definition only. Annotations omitted, most defaults redacted. Decorators, runtime behavior and actual interpreter are unverified.",
+    "package": "langgraph",
+    "symbol": "StateGraph.__init__",
+    "signature": "StateGraph.__init__(self, state_schema, context_schema=None, *, input_schema=None, output_schema=None, **kwargs)",
+    "parameters": [
+      "self",
+      "state_schema",
+      "context_schema",
+      "input_schema",
+      "output_schema",
+      "kwargs"
+    ],
+    "source": "langgraph/graph/state.py",
+    "line": 216,
+    "installed_version": "1.2.24",
+    "locked_version": "1.2.24",
+    "declared_pin": null,
+    "warnings": [],
+    "runtime_verified": false
+  },
+  "adapter": {
+    "versions": {
+      "langgraph": "1.2.24",
+      "langgraph-prebuilt": "1.1.3",
+      "langchain-core": "1.8.5",
+      "mcp": "2.3.0",
+      "langchain": "1.5.3",
+      "fastmcp": "4.2.10"
+    },
+    "session_discovery_plus_two_calls": 1,
+    "routes": [
+      "inspect_api_signature"
+    ],
+    "extra_field": {
+      "tool_status": "success",
+      "same_signature": true
+    }
+  },
+  "registry": {
+    "versions": {
+      "langgraph": "1.2.24",
+      "langgraph-prebuilt": "1.1.3",
+      "langchain-core": "1.8.5",
+      "mcp": "2.3.0"
+    },
+    "discovery_plus_two_calls": 1,
+    "extra_field": "INVALID_TOOL_ARGUMENTS",
+    "visible_fixture_tools": [
+      "mcp__a__read",
+      "mcp__b__read"
+    ]
+  }
+}

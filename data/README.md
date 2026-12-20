@@ -1,20 +1,21 @@
 # RelyAssist 数据说明
 
-本项目使用小型、可追溯的官方文档语料与自建验收集。它用于实习展示项目的实现比较，不是生产用户分布或官方 benchmark。
+本项目使用小型、可追溯的官方文档语料与自建验收集。它用于比较检索策略和检查回归，样本未按线上流量采集。
 
 ## 知识库
 
-`corpus/manifest.json` 记录每个文件的仓库、固定提交、原始路径、永久链接、规范化文本 SHA-256、快照 ID 和版本依据。`corpus/raw/` 保留源 Markdown/MDX，`corpus/licenses/` 保留三个快照对应的 MIT 许可证。当前为 20 份文件，切成 371 个片段；运行重新切片后数量可能随算法修订变化。
+`corpus/manifest.json` 记录每个文件的仓库、固定提交、原始路径、永久链接、规范化文本 SHA-256、快照 ID 和版本依据。`corpus/raw/` 保留源 Markdown/MDX，`corpus/licenses/` 保留三个上游提交对应的 MIT 许可证。当前共 234 份来源文件、1,142 个片段。原有 20 份文件、371 个片段保留在前三个快照中。
 
 | 快照 | 固定提交 | 文档范围 | 版本解释 |
 |---|---|---|---|
 | langgraph-0.2.0 | `172b4af6ed088c74f9a53346e9b8017270cc85c0` | 6份概念/检查点/SQLite/Postgres文档 | 只接受明确 `langgraph==0.2.0` 的过滤，不外推至整个0.2系列 |
 | langgraph-0.6.6 | `a692e24a58cd120c27ae3f741f1c2c32efa4d4d2` | 10份概念/持久化/记忆/流式/检查点文档 | 只接受明确 `langgraph==0.6.6` 的过滤，不外推其他版本 |
 | langchain-docs-ba020fb8 | `ba020fb8603ab6480628cad12ef7605a36f89f21` | 4份overview/agents/tools/short-term-memory文档 | 未确认其精确包版本，`version_scope`为空；不能认证任何指定版本 |
+| langgraph-docs-ba020fb8 | `ba020fb8603ab6480628cad12ef7605a36f89f21` | 43 个正文页、1 份共享更新日志、3 份迁移和发行资料、163 份 Python 示例、4 份共享组件 | 用于 1.x 指南检索，对部分有明确最低版本的特性逐段加严，具体补丁版本仍需核对 |
 
-LangGraph 文档来自该 core release 的仓库树。这**不代表**独立发布的 `langgraph-checkpoint-sqlite` 或 `langgraph-checkpoint-postgres` 包版本也等于 core 版本；需要这些包的具体兼容信息时应继续取证。固定 commit 证明资料身份，并不证明原文中的所有建议都已经在本机复现。
+两个 0.x 快照来自对应 core release 的仓库树。独立发布的 `langgraph-checkpoint-sqlite` 和 `langgraph-checkpoint-postgres` 包需另查版本。固定 commit 证明资料身份，具体建议是否适用于某个环境还需要单独验证。
 
-当前源文件包括Python/JavaScript示例以及MDX组件；不是完整文档站镜像，外链和snippet引用不自动展开。回答必须以实际检索到的片段为依据。`scripts/snapshot_docs.py` 默认离线核验原文hash并重建；显式 `--refresh` 才重下同一组固定文件，下载失败会报错，不移动pin。
+LangGraph 1.x 索引过滤 JavaScript 分支，纳入页面引用的 Python 示例。详见[覆盖清单](corpus/langgraph-inventory.json)和[文档接入及验证](../docs/corpus-langgraph.md)。旧版快照保留原始切片。外部 API 参考站和所有外链不在范围内。`scripts/snapshot_docs.py` 默认离线核验原文哈希并重建，显式 `--refresh` 才重下同一组固定文件。
 
 ## 切片和检索
 

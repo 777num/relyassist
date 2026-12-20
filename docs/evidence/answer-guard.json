@@ -1,0 +1,82 @@
+{
+  "scope": "Forced first draft; real MCP, SQLite and LangGraph. No generated code executed. This does not measure natural LLM error rates.",
+  "input": "LangGraph 的 StateGraph 应怎样声明每次调用传入的可配置字段 llm？请只展示一个完整的 Python 建图代码块，含导入、State、Context 的 TypedDict 定义和构造函数。不要调用模型、不要升级或展示其他版本，简短解释并引用依据。",
+  "draft": "示例 [S1]\n```python\nfrom typing import TypedDict\nfrom langgraph.graph import StateGraph\nclass State(TypedDict):\n    result: str\nclass Context(TypedDict):\n    llm: str\nbuilder = StateGraph(State, context_schema=Context)\n```",
+  "results": [
+    {
+      "version": "0.6.6",
+      "steps": [
+        "scripted_skip_tools",
+        "injected_draft"
+      ],
+      "checks": [
+        {
+          "attempt": 1,
+          "checked": [
+            "StateGraph.__init__"
+          ],
+          "conflicts": [],
+          "unknown": [],
+          "incomplete": false,
+          "missing_after_retry": [],
+          "action": "release"
+        }
+      ],
+      "model_api_calls": 0,
+      "tool_calls_including_lock": 2,
+      "signature": [
+        "StateGraph.__init__(self, state_schema, context_schema=None, *, input_schema=None, output_schema=None, **kwargs)\n.venv · langgraph 0.6.6 · langgraph/graph/state.py:187\n仅静态读取安装包源码，未执行项目，无法据此确认运行时行为。"
+      ],
+      "emitted_equals_history": true,
+      "published": "示例 [S1]\n```python\nfrom typing import TypedDict\nfrom langgraph.graph import StateGraph\nclass State(TypedDict):\n    result: str\nclass Context(TypedDict):\n    llm: str\nbuilder = StateGraph(State, context_schema=Context)\n```",
+      "usage_tokens": 0
+    },
+    {
+      "version": "0.2.0",
+      "steps": [
+        "scripted_skip_tools",
+        "injected_draft",
+        "deepseek-flash"
+      ],
+      "checks": [
+        {
+          "attempt": 1,
+          "checked": [],
+          "conflicts": [
+            {
+              "line": 9,
+              "symbol": "StateGraph.__init__",
+              "unsupported": [
+                "context_schema"
+              ],
+              "signature": "StateGraph.__init__(self, state_schema=None, config_schema=None, *, input=None, output=None)"
+            }
+          ],
+          "unknown": [],
+          "incomplete": false,
+          "missing_after_retry": [],
+          "action": "retry"
+        },
+        {
+          "attempt": 2,
+          "checked": [
+            "StateGraph.__init__"
+          ],
+          "conflicts": [],
+          "unknown": [],
+          "incomplete": true,
+          "missing_after_retry": [],
+          "action": "release"
+        }
+      ],
+      "model_api_calls": 1,
+      "tool_calls_including_lock": 2,
+      "signature": [
+        "StateGraph.__init__(self, state_schema=None, config_schema=None, *, input=None, output=None)\n.venv · langgraph 0.2.0 · langgraph/graph/state.py:127\n仅静态读取安装包源码，未执行项目，无法据此确认运行时行为。"
+      ],
+      "emitted_equals_history": true,
+      "published": "```python\nfrom typing import TypedDict\n\nfrom langgraph.graph import StateGraph\n\n\nclass State(TypedDict):\n    messages: list\n\n\nclass Context(TypedDict):\n    llm: str\n\n\ndef node_a(state: State, config: Context):\n    llm_type = config.get(\"configurable\", {}).get(\"llm\", \"openai\")\n    return {\"messages\": [llm_type]}\n\n\ngraph = StateGraph(State, config_schema=Context)\ngraph.add_node(\"node_a\", node_a)\ngraph.set_entry_point(\"node_a\")\ngraph = graph.compile()\n\nconfig = {\"configurable\": {\"llm\": \"anthropic\"}}\ngraph.invoke({\"messages\": []}, config=config)\n```\n\n在 langgraph 0.2.0 中，`StateGraph.__init__` 的静态签名是 `(state_schema=None, config_schema=None, *, input=None, output=None)`，没有 `context_schema` 参数，因此可配置字段应通过 `config_schema` 声明 [S6]。`config_schema` 接收一个 `TypedDict`，调用时把字段放在 `config[\"configurable\"]` 下传入，节点内再从 `config.get(\"configurable\", {})` 读取 [S2]。`State` 作为图的状态 schema 传给 `state_schema`，节点和边都基于它接收输入 [S3]。",
+      "usage_tokens": 3006
+    }
+  ]
+}

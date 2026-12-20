@@ -1,0 +1,2752 @@
+{
+  "corpus_sha256": {
+    "original": "7ae8015ef8b542a6407de2e2b9f4b301d68a5609199eaf5673ceb67c10d711d7",
+    "expanded_global": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27",
+    "expanded_scoped": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27",
+    "expanded_context": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27"
+  },
+  "review": "AI-authored. No model answer accuracy inferred.",
+  "target": "snapshot + path + exact substring; first rank per anchor. Binary nDCG.",
+  "sets": {
+    "legacy": {
+      "file": "evidence_cases.jsonl",
+      "sha256": "3d6eb9d8c5e7b1f78704bc8907a2dcc8109f9d540caa83e95738ec30b18f4850",
+      "cases": [
+        {
+          "id": "E01",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:2:65f17ab587aa",
+              "langgraph-0.2.0:docs/docs/reference/checkpoints.md:0:a0e898e0a852",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:9:95257e2cdaa5",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64"
+            ],
+            "expanded_global": [
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:2:65f17ab587aa",
+              "langgraph-0.2.0:docs/docs/reference/checkpoints.md:0:a0e898e0a852",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:9:95257e2cdaa5",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:2:65f17ab587aa",
+              "langgraph-0.2.0:docs/docs/reference/checkpoints.md:0:a0e898e0a852",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:9:95257e2cdaa5",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59"
+            ],
+            "expanded_context": [
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:2:65f17ab587aa",
+              "langgraph-0.2.0:docs/docs/reference/checkpoints.md:0:a0e898e0a852",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:9:95257e2cdaa5",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E02",
+          "language": "en",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              2
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:11:f2977a1edccb",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:12:c8ab4b2b8768",
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36"
+            ],
+            "expanded_global": [
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:11:f2977a1edccb",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:6:de690491f18a",
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:11:f2977a1edccb",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:15:6c3c0294c1fb",
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36"
+            ],
+            "expanded_context": [
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:11:f2977a1edccb",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:15:6c3c0294c1fb",
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E03",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              2
+            ],
+            "expanded_global": [
+              2
+            ],
+            "expanded_scoped": [
+              2
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:28:425e578c0197",
+              "langgraph-0.2.0:libs/checkpoint/README.md:0:b8e024fb351b",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:9:95257e2cdaa5"
+            ],
+            "expanded_global": [
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:28:425e578c0197",
+              "langgraph-0.2.0:libs/checkpoint/README.md:0:b8e024fb351b",
+              "langgraph-0.2.0:libs/langgraph/README.md:2:737b0916b5a5",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:9:95257e2cdaa5"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:28:425e578c0197",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:libs/checkpoint/README.md:0:b8e024fb351b",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:9:95257e2cdaa5"
+            ],
+            "expanded_context": [
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:28:425e578c0197",
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:3:b1274fd8f91b",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:libs/checkpoint/README.md:0:b8e024fb351b"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E04",
+          "language": "en",
+          "ranks": {
+            "original": [
+              4
+            ],
+            "expanded_global": [
+              4
+            ],
+            "expanded_scoped": [
+              4
+            ],
+            "expanded_context": [
+              4
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:14:287d9dda9ace",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:17:4f8adfdc831c",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:18:f0ae27fdadb9",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59"
+            ],
+            "expanded_global": [
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:14:287d9dda9ace",
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:17:4f8adfdc831c",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:18:f0ae27fdadb9",
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:14:287d9dda9ace",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:17:4f8adfdc831c",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:18:f0ae27fdadb9",
+              "langgraph-0.2.0:libs/langgraph/README.md:2:737b0916b5a5"
+            ],
+            "expanded_context": [
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:14:287d9dda9ace",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:17:4f8adfdc831c",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:18:f0ae27fdadb9",
+              "langgraph-0.2.0:libs/langgraph/README.md:2:737b0916b5a5"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E05",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64",
+              "langgraph-0.2.0:libs/checkpoint/README.md:2:023a36088662",
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e"
+            ],
+            "expanded_global": [
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64",
+              "langgraph-0.2.0:libs/checkpoint/README.md:2:023a36088662",
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64",
+              "langgraph-0.2.0:libs/checkpoint/README.md:2:023a36088662",
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e"
+            ],
+            "expanded_context": [
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:7:5f17f8979b64",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:27:ecf58b9b4781",
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E06",
+          "language": "en",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              4
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.2.0:libs/checkpoint/README.md:1:78559d7457c8",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:22:4279ab367554",
+              "langgraph-0.2.0:libs/checkpoint/README.md:5:c9952e8f5617",
+              "langgraph-0.2.0:docs/docs/reference/checkpoints.md:1:53a8af414eaf",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844"
+            ],
+            "expanded_global": [
+              "langgraph-0.2.0:libs/checkpoint/README.md:5:c9952e8f5617",
+              "langgraph-0.2.0:docs/docs/reference/checkpoints.md:1:53a8af414eaf",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:22:4279ab367554",
+              "langgraph-0.2.0:libs/checkpoint/README.md:1:78559d7457c8",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.2.0:libs/checkpoint/README.md:1:78559d7457c8",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:22:4279ab367554",
+              "langgraph-0.2.0:docs/docs/reference/checkpoints.md:1:53a8af414eaf",
+              "langgraph-0.2.0:libs/checkpoint/README.md:5:c9952e8f5617",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844"
+            ],
+            "expanded_context": [
+              "langgraph-0.2.0:libs/checkpoint/README.md:1:78559d7457c8",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:22:4279ab367554",
+              "langgraph-0.2.0:docs/docs/reference/checkpoints.md:1:53a8af414eaf",
+              "langgraph-0.2.0:libs/checkpoint/README.md:5:c9952e8f5617",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E07",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null,
+              1
+            ],
+            "expanded_global": [
+              null,
+              1
+            ],
+            "expanded_scoped": [
+              null,
+              1
+            ],
+            "expanded_context": [
+              null,
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.5,
+            "expanded_global": 0.5,
+            "expanded_scoped": 0.5,
+            "expanded_context": 0.5
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.2.0:libs/checkpoint/README.md:2:023a36088662",
+              "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:1:108b5c33e8c5",
+              "langgraph-0.2.0:libs/checkpoint-postgres/README.md:1:cd0b62d083bb",
+              "langgraph-0.2.0:libs/checkpoint/README.md:4:09659aa823a7",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844"
+            ],
+            "expanded_global": [
+              "langgraph-0.2.0:libs/checkpoint/README.md:2:023a36088662",
+              "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:1:108b5c33e8c5",
+              "langgraph-0.2.0:libs/checkpoint/README.md:6:58fe08e86b7a",
+              "langgraph-0.2.0:libs/checkpoint-postgres/README.md:1:cd0b62d083bb",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.2.0:libs/checkpoint/README.md:2:023a36088662",
+              "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:1:108b5c33e8c5",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844",
+              "langgraph-0.2.0:libs/checkpoint/README.md:6:58fe08e86b7a",
+              "langgraph-0.2.0:libs/checkpoint-postgres/README.md:1:cd0b62d083bb"
+            ],
+            "expanded_context": [
+              "langgraph-0.2.0:libs/checkpoint/README.md:2:023a36088662",
+              "langgraph-0.2.0:libs/checkpoint-sqlite/README.md:1:108b5c33e8c5",
+              "langgraph-0.2.0:libs/checkpoint-postgres/README.md:1:cd0b62d083bb",
+              "langgraph-0.2.0:libs/checkpoint/README.md:6:58fe08e86b7a",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:20:b8629904e844"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E08",
+          "language": "en",
+          "ranks": {
+            "original": [
+              1,
+              4
+            ],
+            "expanded_global": [
+              1,
+              4
+            ],
+            "expanded_scoped": [
+              1,
+              2
+            ],
+            "expanded_context": [
+              1,
+              2
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:19:44c16f9c01f9",
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+              "langgraph-0.2.0:libs/checkpoint/README.md:0:b8e024fb351b"
+            ],
+            "expanded_global": [
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:19:44c16f9c01f9",
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+              "langgraph-0.2.0:libs/checkpoint/README.md:0:b8e024fb351b"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:19:44c16f9c01f9",
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36"
+            ],
+            "expanded_context": [
+              "langgraph-0.2.0:libs/langgraph/README.md:5:2edd866d7f59",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:16:7eac14868047",
+              "langgraph-0.2.0:libs/langgraph/README.md:8:3d2238a5f17e",
+              "langgraph-0.2.0:docs/docs/concepts/low_level.md:19:44c16f9c01f9",
+              "langgraph-0.2.0:libs/langgraph/README.md:7:9637c3919f36"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E09",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:20:037f5086e2d6",
+              "langgraph-0.6.6:libs/checkpoint/README.md:6:7dae9e5aec1a",
+              "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:1:98ee71f6efe6",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:21:aaf0a4ea94cf",
+              "langgraph-0.6.6:libs/checkpoint-postgres/README.md:3:6bf89d691f88"
+            ],
+            "expanded_global": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:20:037f5086e2d6",
+              "langgraph-0.6.6:libs/checkpoint/README.md:6:7dae9e5aec1a",
+              "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:1:98ee71f6efe6",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:21:aaf0a4ea94cf",
+              "langgraph-0.6.6:libs/checkpoint-postgres/README.md:3:6bf89d691f88"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:20:037f5086e2d6",
+              "langgraph-0.6.6:libs/checkpoint/README.md:6:7dae9e5aec1a",
+              "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:1:98ee71f6efe6",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:21:aaf0a4ea94cf",
+              "langgraph-0.6.6:libs/checkpoint-postgres/README.md:3:6bf89d691f88"
+            ],
+            "expanded_context": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:20:037f5086e2d6",
+              "langgraph-0.6.6:libs/checkpoint/README.md:6:7dae9e5aec1a",
+              "langgraph-0.6.6:libs/checkpoint-sqlite/README.md:1:98ee71f6efe6",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:21:aaf0a4ea94cf",
+              "langgraph-0.6.6:libs/checkpoint-postgres/README.md:3:6bf89d691f88"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E10",
+          "language": "en",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:29:a3438b7625ab",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:25:f157584ea1fb",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:24:6486e4e0bc35",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:10:06f1b26eb09d"
+            ],
+            "expanded_global": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:29:a3438b7625ab",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:25:f157584ea1fb",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:28:1020874612f4",
+              "langgraph-0.6.6:libs/checkpoint/README.md:5:5104211c6b74"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:29:a3438b7625ab",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:25:f157584ea1fb",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:24:6486e4e0bc35",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:10:06f1b26eb09d"
+            ],
+            "expanded_context": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:29:a3438b7625ab",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:25:f157584ea1fb",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:24:6486e4e0bc35",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:10:06f1b26eb09d"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E11",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              null
+            ],
+            "expanded_scoped": [
+              null
+            ],
+            "expanded_context": [
+              null
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 0.0,
+            "expanded_scoped": 0.0,
+            "expanded_context": 0.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:1:847d241add2a",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:25:f1ae2a75ed1f",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:17:634f7e7ff838",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:3:eff47a7bd6fd",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:31:e839d042274e"
+            ],
+            "expanded_global": [
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:1:847d241add2a",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:25:f1ae2a75ed1f",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:17:634f7e7ff838",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:0:a0322514589a",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:3:eff47a7bd6fd"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:1:847d241add2a",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:25:f1ae2a75ed1f",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:31:e839d042274e",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:0:a0322514589a",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:17:634f7e7ff838"
+            ],
+            "expanded_context": [
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:1:847d241add2a",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:25:f1ae2a75ed1f",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:31:e839d042274e",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:0:a0322514589a",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:17:634f7e7ff838"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E12",
+          "language": "en",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:11:12d2abfa33d9",
+              "langgraph-0.6.6:libs/checkpoint/README.md:4:09659aa823a7",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:0:a4987a8dd786",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a"
+            ],
+            "expanded_global": [
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:11:12d2abfa33d9",
+              "langgraph-0.6.6:libs/checkpoint/README.md:4:09659aa823a7",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:0:a4987a8dd786",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:11:12d2abfa33d9",
+              "langgraph-0.6.6:libs/checkpoint/README.md:4:09659aa823a7",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:0:a4987a8dd786",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a"
+            ],
+            "expanded_context": [
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:11:12d2abfa33d9",
+              "langgraph-0.6.6:libs/checkpoint/README.md:4:09659aa823a7",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:0:a4987a8dd786",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:13:cd7567842a65",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:37:6c273d36f81a"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E13",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              2
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              2
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:28:9a3e347aa222",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:29:8b3ea686ed40",
+              "langgraph-0.6.6:libs/checkpoint/README.md:3:fa28f1c1a446",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:27:8ebc5492873a",
+              "langgraph-0.6.6:libs/checkpoint-postgres/README.md:2:9b59acec6d0f"
+            ],
+            "expanded_global": [
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:29:8b3ea686ed40",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:28:9a3e347aa222",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:27:8ebc5492873a",
+              "langgraph-0.6.6:libs/checkpoint/README.md:3:fa28f1c1a446",
+              "langgraph-0.6.6:libs/checkpoint-postgres/README.md:2:9b59acec6d0f"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:28:9a3e347aa222",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:29:8b3ea686ed40",
+              "langgraph-0.6.6:libs/checkpoint/README.md:3:fa28f1c1a446",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:27:8ebc5492873a",
+              "langgraph-0.6.6:libs/checkpoint-postgres/README.md:2:9b59acec6d0f"
+            ],
+            "expanded_context": [
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:29:8b3ea686ed40",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:28:9a3e347aa222",
+              "langgraph-0.6.6:libs/checkpoint/README.md:3:fa28f1c1a446",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:27:8ebc5492873a",
+              "langgraph-0.6.6:libs/checkpoint-postgres/README.md:2:9b59acec6d0f"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E14",
+          "language": "en",
+          "ranks": {
+            "original": [
+              2
+            ],
+            "expanded_global": [
+              2
+            ],
+            "expanded_scoped": [
+              2
+            ],
+            "expanded_context": [
+              2
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:24:970ef9b690e0",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:34:67a67c8c7dbd",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:4:c31d647f776b",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:27:1476777dc1c7",
+              "langgraph-0.6.6:docs/docs/concepts/streaming.md:0:f78639854f61"
+            ],
+            "expanded_global": [
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:24:970ef9b690e0",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:34:67a67c8c7dbd",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:4:c31d647f776b",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:27:1476777dc1c7",
+              "langgraph-0.6.6:docs/docs/concepts/streaming.md:0:f78639854f61"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:24:970ef9b690e0",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:34:67a67c8c7dbd",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:4:c31d647f776b",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:27:1476777dc1c7",
+              "langgraph-0.6.6:docs/docs/concepts/streaming.md:1:831ff071b1f7"
+            ],
+            "expanded_context": [
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:24:970ef9b690e0",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:34:67a67c8c7dbd",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:4:c31d647f776b",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:27:1476777dc1c7",
+              "langgraph-0.6.6:docs/docs/concepts/streaming.md:1:831ff071b1f7"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E15",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null,
+              null
+            ],
+            "expanded_global": [
+              null,
+              null
+            ],
+            "expanded_scoped": [
+              null,
+              null
+            ],
+            "expanded_context": [
+              3,
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 0.0,
+            "expanded_scoped": 0.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:21:2528a675a521",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:30:b9163388112e",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:8:a4bfa4e3e95d",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:3:add9e40dfc75",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:32:216c3ad8cd3b"
+            ],
+            "expanded_global": [
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:8:a4bfa4e3e95d",
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:21:2528a675a521",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:30:b9163388112e",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:3:add9e40dfc75",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:32:216c3ad8cd3b"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.6.6:docs/docs/concepts/persistence.md:21:2528a675a521",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:8:a4bfa4e3e95d",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:30:b9163388112e",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:3:add9e40dfc75",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:16:65c7eb5aba22"
+            ],
+            "expanded_context": [
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:12:6a3b0ae0f59c",
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:30:17344e2d47e3",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:10:d40c54e7cbf7",
+              "langgraph-0.6.6:docs/docs/concepts/streaming.md:1:831ff071b1f7",
+              "langgraph-0.6.6:docs/docs/how-tos/streaming.md:13:fff4d5f3618b"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E16",
+          "language": "en",
+          "ranks": {
+            "original": [
+              null,
+              1
+            ],
+            "expanded_global": [
+              null,
+              1
+            ],
+            "expanded_scoped": [
+              null,
+              1
+            ],
+            "expanded_context": [
+              null,
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.5,
+            "expanded_global": 0.5,
+            "expanded_scoped": 0.5,
+            "expanded_context": 0.5
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:34:b6c358463efa",
+              "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:0:532c19382289",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:14:c47e0ae642e1",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:33:b23daee496c5",
+              "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:2:4724e63254bd"
+            ],
+            "expanded_global": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:34:b6c358463efa",
+              "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:0:532c19382289",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:14:c47e0ae642e1",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:33:b23daee496c5",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:31:f8030cdccceb"
+            ],
+            "expanded_scoped": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:34:b6c358463efa",
+              "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:0:532c19382289",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:14:c47e0ae642e1",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:33:b23daee496c5",
+              "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:2:4724e63254bd"
+            ],
+            "expanded_context": [
+              "langgraph-0.6.6:docs/docs/concepts/low_level.md:34:b6c358463efa",
+              "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:0:532c19382289",
+              "langgraph-0.6.6:docs/docs/concepts/memory.md:14:c47e0ae642e1",
+              "langgraph-0.6.6:docs/docs/how-tos/memory/add-memory.md:33:b23daee496c5",
+              "langgraph-0.6.6:docs/docs/concepts/human_in_the_loop.md:2:4724e63254bd"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E17",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              null
+            ],
+            "expanded_scoped": [
+              null
+            ],
+            "expanded_context": [
+              null
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 0.0,
+            "expanded_scoped": 0.0,
+            "expanded_context": 0.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:4:d330d67ad0c4",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:28:d5fdf4f4ea2f",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:18:21ba3a1610c1",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:17:cd1322ba61dd"
+            ],
+            "expanded_global": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:4:d330d67ad0c4",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:28:d5fdf4f4ea2f",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:18:21ba3a1610c1",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:17:cd1322ba61dd"
+            ],
+            "expanded_scoped": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:4:d330d67ad0c4",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:28:d5fdf4f4ea2f",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:3:948ba6fc4f7c"
+            ],
+            "expanded_context": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:4:d330d67ad0c4",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:28:d5fdf4f4ea2f",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:3:948ba6fc4f7c"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E18",
+          "language": "en",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:25:a2d7e0a008b5",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:26:1b212020e1ee",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:7:8ba102ebd9f4",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:24:906cd0772961",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:10:65c5757183a2"
+            ],
+            "expanded_global": [
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:25:a2d7e0a008b5",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:26:1b212020e1ee",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:7:8ba102ebd9f4",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:10:65c5757183a2",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:29:8f8054fb5499"
+            ],
+            "expanded_scoped": [
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:25:a2d7e0a008b5",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:26:1b212020e1ee",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:7:8ba102ebd9f4",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:10:65c5757183a2",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:24:906cd0772961"
+            ],
+            "expanded_context": [
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:25:a2d7e0a008b5",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:26:1b212020e1ee",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:7:8ba102ebd9f4",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:10:65c5757183a2",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:24:906cd0772961"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E19",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:42:2bd985a36ba8",
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:1:5b656005da7d",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:35:123dbfd2d55f",
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:2:069d2b8583ed"
+            ],
+            "expanded_global": [
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:42:2bd985a36ba8",
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:1:5b656005da7d",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:35:123dbfd2d55f",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:1:d9e2067ad394"
+            ],
+            "expanded_scoped": [
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:42:2bd985a36ba8",
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:1:5b656005da7d",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:35:123dbfd2d55f",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:2:069d2b8583ed"
+            ],
+            "expanded_context": [
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:42:2bd985a36ba8",
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:1:5b656005da7d",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:35:123dbfd2d55f",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:1:d9e2067ad394"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E20",
+          "language": "en",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:6:c5750ff4c6fa",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:33:e669619ce4ce",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:20:4ec23b2286ae",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:31:af1c615a79fd",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:0:0d1196d8fc9f"
+            ],
+            "expanded_global": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:6:c5750ff4c6fa",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:33:e669619ce4ce",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:4:769f4b6c64ef",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:31:af1c615a79fd",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:20:4ec23b2286ae"
+            ],
+            "expanded_scoped": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:6:c5750ff4c6fa",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:33:e669619ce4ce",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:20:4ec23b2286ae",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:0:0d1196d8fc9f",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:22:766aa4b74627"
+            ],
+            "expanded_context": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:6:c5750ff4c6fa",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:33:e669619ce4ce",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:0:0d1196d8fc9f",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:20:4ec23b2286ae",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:22:766aa4b74627"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E21",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:14:48d2d477a44a",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:17:cd1322ba61dd",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:15:af468bd58906",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:18:6c4c0152d6bd",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:5:9d094167a3da"
+            ],
+            "expanded_global": [
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:14:48d2d477a44a",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:17:cd1322ba61dd",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:15:af468bd58906",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:18:6c4c0152d6bd",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:5:9d094167a3da"
+            ],
+            "expanded_scoped": [
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:14:48d2d477a44a",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:17:cd1322ba61dd",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:15:af468bd58906",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:18:6c4c0152d6bd",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:5:9d094167a3da"
+            ],
+            "expanded_context": [
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:14:48d2d477a44a",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:17:cd1322ba61dd",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:15:af468bd58906",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:18:6c4c0152d6bd",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:5:9d094167a3da"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E22",
+          "language": "en",
+          "ranks": {
+            "original": [
+              1
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:16:b1ebc7dd90a2",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:6:de05899e7829",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:14:48d2d477a44a",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:13:2d37b4315814"
+            ],
+            "expanded_global": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:16:b1ebc7dd90a2",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:14:48d2d477a44a",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:35:123dbfd2d55f",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:7:8ba102ebd9f4"
+            ],
+            "expanded_scoped": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:16:b1ebc7dd90a2",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:0:7f0ab53bd707",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:3:401d18ae0420",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:6:de05899e7829"
+            ],
+            "expanded_context": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:16:b1ebc7dd90a2",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:27:677f55e72671",
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:0:7f0ab53bd707",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:3:401d18ae0420",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:6:de05899e7829"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E23",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              4,
+              5
+            ],
+            "expanded_global": [
+              4,
+              5
+            ],
+            "expanded_scoped": [
+              3,
+              4
+            ],
+            "expanded_context": [
+              5,
+              3
+            ]
+          },
+          "excerpt_recall": {
+            "original": 1.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:7:8ba102ebd9f4",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:18:21ba3a1610c1",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:4:769f4b6c64ef",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:10:cab89c13c865"
+            ],
+            "expanded_global": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:7:8ba102ebd9f4",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:18:21ba3a1610c1",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:4:769f4b6c64ef",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:10:cab89c13c865"
+            ],
+            "expanded_scoped": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:7:8ba102ebd9f4",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:4:769f4b6c64ef",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:10:cab89c13c865",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:18:21ba3a1610c1"
+            ],
+            "expanded_context": [
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:18:21ba3a1610c1",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:7:8ba102ebd9f4",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:10:cab89c13c865",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:4:769f4b6c64ef"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "E24",
+          "language": "en",
+          "ranks": {
+            "original": [
+              1,
+              null
+            ],
+            "expanded_global": [
+              3,
+              null
+            ],
+            "expanded_scoped": [
+              3,
+              null
+            ],
+            "expanded_context": [
+              3,
+              null
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.5,
+            "expanded_global": 0.5,
+            "expanded_scoped": 0.5,
+            "expanded_context": 0.5
+          },
+          "eligible": {
+            "original": true,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:0:7f0ab53bd707",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:6:de05899e7829",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:8:bbd7d319b1d3",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:19:eaaf28bb8f91"
+            ],
+            "expanded_global": [
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:8:bbd7d319b1d3",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:6:de05899e7829",
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:0:7f0ab53bd707",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:19:eaaf28bb8f91"
+            ],
+            "expanded_scoped": [
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:6:de05899e7829",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:8:bbd7d319b1d3",
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:0:7f0ab53bd707",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:37:d8691c54330d",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489"
+            ],
+            "expanded_context": [
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:6:de05899e7829",
+              "langchain-docs-ba020fb8:src/oss/langchain/agents.mdx:8:bbd7d319b1d3",
+              "langchain-docs-ba020fb8:src/oss/langchain/overview.mdx:0:7f0ab53bd707",
+              "langchain-docs-ba020fb8:src/oss/langchain/tools.mdx:37:d8691c54330d",
+              "langchain-docs-ba020fb8:src/oss/langchain/short-term-memory.mdx:17:206213985489"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        }
+      ],
+      "metrics": {
+        "all": {
+          "original": {
+            "n": 24,
+            "recall_at_5": 0.8125,
+            "mrr_at_5": 0.75,
+            "top1_hits": 16,
+            "complete_at_5": 18,
+            "ndcg_at_5": 0.7309,
+            "excerpt_recall_at_5": 0.8125,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_global": {
+            "n": 24,
+            "recall_at_5": 0.8125,
+            "mrr_at_5": 0.691,
+            "top1_hits": 14,
+            "complete_at_5": 18,
+            "ndcg_at_5": 0.6944,
+            "excerpt_recall_at_5": 0.8125,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_scoped": {
+            "n": 24,
+            "recall_at_5": 0.8125,
+            "mrr_at_5": 0.7257,
+            "top1_hits": 15,
+            "complete_at_5": 18,
+            "ndcg_at_5": 0.7261,
+            "excerpt_recall_at_5": 0.8125,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_context": {
+            "n": 24,
+            "recall_at_5": 0.8542,
+            "mrr_at_5": 0.809,
+            "top1_hits": 18,
+            "complete_at_5": 19,
+            "ndcg_at_5": 0.7941,
+            "excerpt_recall_at_5": 0.8542,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          }
+        },
+        "zh": {
+          "original": {
+            "n": 12,
+            "recall_at_5": 0.7083,
+            "mrr_at_5": 0.6042,
+            "top1_hits": 6,
+            "complete_at_5": 8,
+            "ndcg_at_5": 0.6147,
+            "excerpt_recall_at_5": 0.7083,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_global": {
+            "n": 12,
+            "recall_at_5": 0.7083,
+            "mrr_at_5": 0.6458,
+            "top1_hits": 7,
+            "complete_at_5": 8,
+            "ndcg_at_5": 0.6454,
+            "excerpt_recall_at_5": 0.7083,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_scoped": {
+            "n": 12,
+            "recall_at_5": 0.7083,
+            "mrr_at_5": 0.6111,
+            "top1_hits": 6,
+            "complete_at_5": 8,
+            "ndcg_at_5": 0.6205,
+            "excerpt_recall_at_5": 0.7083,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_context": {
+            "n": 12,
+            "recall_at_5": 0.7917,
+            "mrr_at_5": 0.7778,
+            "top1_hits": 9,
+            "complete_at_5": 9,
+            "ndcg_at_5": 0.7564,
+            "excerpt_recall_at_5": 0.7917,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          }
+        },
+        "en": {
+          "original": {
+            "n": 12,
+            "recall_at_5": 0.9167,
+            "mrr_at_5": 0.8958,
+            "top1_hits": 10,
+            "complete_at_5": 10,
+            "ndcg_at_5": 0.8471,
+            "excerpt_recall_at_5": 0.9167,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_global": {
+            "n": 12,
+            "recall_at_5": 0.9167,
+            "mrr_at_5": 0.7361,
+            "top1_hits": 7,
+            "complete_at_5": 10,
+            "ndcg_at_5": 0.7433,
+            "excerpt_recall_at_5": 0.9167,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_scoped": {
+            "n": 12,
+            "recall_at_5": 0.9167,
+            "mrr_at_5": 0.8403,
+            "top1_hits": 9,
+            "complete_at_5": 10,
+            "ndcg_at_5": 0.8318,
+            "excerpt_recall_at_5": 0.9167,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_context": {
+            "n": 12,
+            "recall_at_5": 0.9167,
+            "mrr_at_5": 0.8403,
+            "top1_hits": 9,
+            "complete_at_5": 10,
+            "ndcg_at_5": 0.8318,
+            "excerpt_recall_at_5": 0.9167,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          }
+        }
+      }
+    },
+    "holdout": {
+      "file": "langgraph1_holdout.jsonl",
+      "sha256": "e8f245d428c1b3c8f80b527eb3c6879a5398b07d79274addbbc4f4953a2c39e4",
+      "cases": [
+        {
+          "id": "h01",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              3
+            ],
+            "expanded_scoped": [
+              3
+            ],
+            "expanded_context": [
+              2
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:1:c6ddea0f2161",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:0:bd004f223eb9",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CHAT_HISTORY.mdx:1:2d71cd4f425f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/workflows-agents.mdx:15:9daf9bf43398"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:1:c6ddea0f2161",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:0:bd004f223eb9",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CHAT_HISTORY.mdx:1:2d71cd4f425f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/workflows-agents.mdx:15:9daf9bf43398"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:1:c6ddea0f2161",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:0:bd004f223eb9",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:1:5353f35c8a45",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h02",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              2
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:12:f8a6d4360e5f",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-state-pydantic-invalid-py.mdx:0:6d601d3062f5"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:32:6889186cf1af",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-overview-command-update-goto-py.mdx:0:233caebae133"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-reducers-merge-does-not-clear-py.mdx:0:9003a1416cc5",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-state-pydantic-invalid-py.mdx:0:6d601d3062f5"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h03",
+          "language": "en",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              null
+            ],
+            "expanded_scoped": [
+              null
+            ],
+            "expanded_context": [
+              null
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 0.0,
+            "expanded_scoped": 0.0,
+            "expanded_context": 0.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:39:1b041952db99",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:9:2f8be1e40aee",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-branches-limit-py.mdx:0:72d0713e5a11",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-impose-limit-py.mdx:0:d77350fbe4df",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-recursion-limit-py.mdx:0:b272611df1d0"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:39:1b041952db99",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:9:2f8be1e40aee",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-branches-limit-py.mdx:0:72d0713e5a11",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-impose-limit-py.mdx:0:d77350fbe4df",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-recursion-limit-py.mdx:0:b272611df1d0"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:39:1b041952db99",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:9:2f8be1e40aee",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-recursion-limit-py.mdx:0:b272611df1d0",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-branches-limit-py.mdx:0:72d0713e5a11",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-impose-limit-py.mdx:0:d77350fbe4df"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h04",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              null
+            ],
+            "expanded_scoped": [
+              null
+            ],
+            "expanded_context": [
+              2
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 0.0,
+            "expanded_scoped": 0.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-interrupt-py.mdx:0:6fb3cef9cdf2",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:4:7ce406b91e93",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-resume-py.mdx:0:37cdc16b265d",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:1:ce08a4012a95"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:4:7ce406b91e93",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-interrupt-py.mdx:0:6fb3cef9cdf2",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/functional-api.mdx:15:ecee69d7dd08",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:1:ce08a4012a95"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:1:67ba115fdbf4",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/functional-api.mdx:15:ecee69d7dd08",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-interrupt-py.mdx:0:6fb3cef9cdf2",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:8:ce111b69dbb5"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h05",
+          "language": "en",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:17:1b772bb583d3",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/functional-api.mdx:16:501740a38dd6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:19:c5761fc64f8f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:18:9473920c1069",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/functional-api.mdx:14:8e913c993c11"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:17:1b772bb583d3",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/functional-api.mdx:16:501740a38dd6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:19:c5761fc64f8f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:18:9473920c1069",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:6:9037b5d46618"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:17:1b772bb583d3",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/functional-api.mdx:16:501740a38dd6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:19:c5761fc64f8f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:18:9473920c1069",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:6:9037b5d46618"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h06",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              3
+            ],
+            "expanded_scoped": [
+              4
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:33:93628ad0f25e",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-invoke-py.mdx:0:e9212ace9e89",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-send-command.mdx:3:68b5962e2aeb",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-shape-py.mdx:0:d8b1fbf048a0",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-overview-command-parent-py.mdx:0:63f81d5cdb58"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:33:93628ad0f25e",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-shape-py.mdx:0:d8b1fbf048a0",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-invoke-py.mdx:0:e9212ace9e89",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-send-command.mdx:3:68b5962e2aeb",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-overview-command-parent-py.mdx:0:63f81d5cdb58"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-send-command.mdx:3:68b5962e2aeb",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:33:93628ad0f25e",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-shape-py.mdx:0:d8b1fbf048a0",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-overview-command-parent-py.mdx:0:63f81d5cdb58",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-graph-py.mdx:0:012fc0fa10c1"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h07",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              2
+            ],
+            "expanded_scoped": [
+              2
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:8:04aa875f5930",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:20:138bf01756d4",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/backward-compatibility.mdx:3:03ea6cf0cd38",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CHAT_HISTORY.mdx:1:2d71cd4f425f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:7:8b6e0db4bb22"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:8:04aa875f5930",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:20:138bf01756d4",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/backward-compatibility.mdx:3:03ea6cf0cd38",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CHAT_HISTORY.mdx:1:2d71cd4f425f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:7:8b6e0db4bb22"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:20:138bf01756d4",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:7:8b6e0db4bb22",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:8:04aa875f5930",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:19:5cf893f657cb",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:6:025d3a120e4d"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h08",
+          "language": "en",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:6:9cacae6bf238",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-define-steps-py.mdx:0:e442078851ce",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/studio.mdx:5:e5e7b9c0cc8c",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:0:01171445d352"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:6:9cacae6bf238",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-define-steps-py.mdx:0:e442078851ce",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/studio.mdx:5:e5e7b9c0cc8c",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:0:01171445d352"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:6:9cacae6bf238",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-define-steps-py.mdx:0:e442078851ce",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:0:01171445d352",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/frontend/graph-execution.mdx:0:d061f9ce97aa"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h09",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              null
+            ],
+            "expanded_scoped": [
+              null
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 0.0,
+            "expanded_scoped": 0.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:8:cfbcd85e08a5",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-invoke-py.mdx:0:e9212ace9e89",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-branches-parallel-invoke-py.mdx:0:fe040580f3d7",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-reducers-merge-does-not-clear-py.mdx:0:9003a1416cc5",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:13:99ac1d194383"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:1:ce08a4012a95",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-invoke-py.mdx:0:e9212ace9e89",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-branches-parallel-invoke-py.mdx:0:fe040580f3d7",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-reducers-merge-does-not-clear-py.mdx:0:9003a1416cc5",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:13:99ac1d194383"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:3:1957e8ffa4a7",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-test-retriever-tool-py.mdx:0:222ea7e44cea",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/local-server.mdx:6:a748e8840f53",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:4:1cab7a0c56af",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/thinking-in-graph-api.mdx:17:955e69a2e717"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h10",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              null
+            ],
+            "expanded_scoped": [
+              null
+            ],
+            "expanded_context": [
+              null
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 0.0,
+            "expanded_scoped": 0.0,
+            "expanded_context": 0.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:8:2c58410bbfa3",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-assemble-graph-py.mdx:0:df150eea5fe5",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-try-retrieval-question-py.mdx:0:bfe0ae256e79",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:6:b2bbee402998",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/add-memory.mdx:27:f923b9668033"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:8:2c58410bbfa3",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-assemble-graph-py.mdx:0:df150eea5fe5",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-try-retrieval-question-py.mdx:0:bfe0ae256e79",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:6:b2bbee402998",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/add-memory.mdx:27:f923b9668033"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:8:2c58410bbfa3",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-try-retrieval-question-py.mdx:0:bfe0ae256e79",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-assemble-graph-py.mdx:0:df150eea5fe5",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:6:b2bbee402998",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-try-rewrite-py.mdx:0:47f19ad00957"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h11",
+          "language": "en",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              3
+            ],
+            "expanded_scoped": [
+              3
+            ],
+            "expanded_context": [
+              3
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/thinking-in-graph-api.mdx:12:3eebdddd59d4",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-thinking-in-graph-api-retry-policy-py.mdx:0:0a7b9e31a44c",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:26:739bf32466de",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-nodes.mdx:8:e8b191b44d25",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-nodes-error-handler-py.mdx:0:ab33057938a7"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/thinking-in-graph-api.mdx:12:3eebdddd59d4",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-thinking-in-graph-api-retry-policy-py.mdx:0:0a7b9e31a44c",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:26:739bf32466de",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-nodes.mdx:8:e8b191b44d25",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-branches-limit-py.mdx:0:72d0713e5a11"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/thinking-in-graph-api.mdx:12:3eebdddd59d4",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-thinking-in-graph-api-retry-policy-py.mdx:0:0a7b9e31a44c",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:26:739bf32466de",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-nodes.mdx:8:e8b191b44d25",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-branches-limit-py.mdx:0:72d0713e5a11"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h12",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              null
+            ],
+            "expanded_scoped": [
+              null
+            ],
+            "expanded_context": [
+              null
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 0.0,
+            "expanded_scoped": 0.0,
+            "expanded_context": 0.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:2:cd4b42d90c18",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:4:c3ee916bdb12",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:20:9f22efd13e91"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:2:cd4b42d90c18",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:4:c3ee916bdb12",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:20:9f22efd13e91"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:20:9f22efd13e91",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:4:c3ee916bdb12",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:2:cd4b42d90c18"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h13",
+          "language": "en",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              1
+            ],
+            "expanded_scoped": [
+              1
+            ],
+            "expanded_context": [
+              1
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 1.0,
+            "expanded_scoped": 1.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:20:9f22efd13e91",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:0:4b2fce1ee359",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:12:f8c0ba3ac91d"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:20:9f22efd13e91",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:0:4b2fce1ee359",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:12:f8c0ba3ac91d"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:20:9f22efd13e91",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:0:4b2fce1ee359",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:12:f8c0ba3ac91d"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        },
+        {
+          "id": "h14",
+          "language": "zh",
+          "ranks": {
+            "original": [
+              null
+            ],
+            "expanded_global": [
+              null
+            ],
+            "expanded_scoped": [
+              null
+            ],
+            "expanded_context": [
+              3
+            ]
+          },
+          "excerpt_recall": {
+            "original": 0.0,
+            "expanded_global": 0.0,
+            "expanded_scoped": 0.0,
+            "expanded_context": 1.0
+          },
+          "eligible": {
+            "original": false,
+            "expanded_global": true,
+            "expanded_scoped": true,
+            "expanded_context": true
+          },
+          "top5": {
+            "original": [],
+            "expanded_global": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:13:3d75ee09427e",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:3:49e45c766ba4",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-state-reducer-invoke-py.mdx:0:34b88d7e7763",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:9:54556b01a1da",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:9:b339d18b08d5"
+            ],
+            "expanded_scoped": [
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:13:3d75ee09427e",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:3:49e45c766ba4",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-state-reducer-invoke-py.mdx:0:34b88d7e7763",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:9:b339d18b08d5",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:9:54556b01a1da"
+            ],
+            "expanded_context": [
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-reducers-merge-does-not-clear-py.mdx:0:9003a1416cc5",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:8:783284c1f860",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+              "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:9:b339d18b08d5",
+              "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-reducers-overwrite-clear-py.mdx:0:4a72ff5a7933"
+            ]
+          },
+          "wrong_scope": {
+            "original": 0,
+            "expanded_global": 0,
+            "expanded_scoped": 0,
+            "expanded_context": 0
+          }
+        }
+      ],
+      "metrics": {
+        "all": {
+          "original": {
+            "n": 14,
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0,
+            "top1_hits": 0,
+            "complete_at_5": 0,
+            "ndcg_at_5": 0.0,
+            "excerpt_recall_at_5": 0.0,
+            "uncovered": 14,
+            "incompatible_returned": 0
+          },
+          "expanded_global": {
+            "n": 14,
+            "recall_at_5": 0.5714,
+            "mrr_at_5": 0.3929,
+            "top1_hits": 4,
+            "complete_at_5": 8,
+            "ndcg_at_5": 0.4379,
+            "excerpt_recall_at_5": 0.5714,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_scoped": {
+            "n": 14,
+            "recall_at_5": 0.5714,
+            "mrr_at_5": 0.3869,
+            "top1_hits": 4,
+            "complete_at_5": 8,
+            "ndcg_at_5": 0.433,
+            "excerpt_recall_at_5": 0.5714,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_context": {
+            "n": 14,
+            "recall_at_5": 0.7857,
+            "mrr_at_5": 0.5833,
+            "top1_hits": 6,
+            "complete_at_5": 11,
+            "ndcg_at_5": 0.6352,
+            "excerpt_recall_at_5": 0.7857,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          }
+        },
+        "zh": {
+          "original": {
+            "n": 9,
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0,
+            "top1_hits": 0,
+            "complete_at_5": 0,
+            "ndcg_at_5": 0.0,
+            "excerpt_recall_at_5": 0.0,
+            "uncovered": 9,
+            "incompatible_returned": 0
+          },
+          "expanded_global": {
+            "n": 9,
+            "recall_at_5": 0.4444,
+            "mrr_at_5": 0.2407,
+            "top1_hits": 1,
+            "complete_at_5": 4,
+            "ndcg_at_5": 0.2923,
+            "excerpt_recall_at_5": 0.4444,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_scoped": {
+            "n": 9,
+            "recall_at_5": 0.4444,
+            "mrr_at_5": 0.2315,
+            "top1_hits": 1,
+            "complete_at_5": 4,
+            "ndcg_at_5": 0.2846,
+            "excerpt_recall_at_5": 0.4444,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_context": {
+            "n": 9,
+            "recall_at_5": 0.7778,
+            "mrr_at_5": 0.537,
+            "top1_hits": 3,
+            "complete_at_5": 7,
+            "ndcg_at_5": 0.5992,
+            "excerpt_recall_at_5": 0.7778,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          }
+        },
+        "en": {
+          "original": {
+            "n": 5,
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0,
+            "top1_hits": 0,
+            "complete_at_5": 0,
+            "ndcg_at_5": 0.0,
+            "excerpt_recall_at_5": 0.0,
+            "uncovered": 5,
+            "incompatible_returned": 0
+          },
+          "expanded_global": {
+            "n": 5,
+            "recall_at_5": 0.8,
+            "mrr_at_5": 0.6667,
+            "top1_hits": 3,
+            "complete_at_5": 4,
+            "ndcg_at_5": 0.7,
+            "excerpt_recall_at_5": 0.8,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_scoped": {
+            "n": 5,
+            "recall_at_5": 0.8,
+            "mrr_at_5": 0.6667,
+            "top1_hits": 3,
+            "complete_at_5": 4,
+            "ndcg_at_5": 0.7,
+            "excerpt_recall_at_5": 0.8,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          },
+          "expanded_context": {
+            "n": 5,
+            "recall_at_5": 0.8,
+            "mrr_at_5": 0.6667,
+            "top1_hits": 3,
+            "complete_at_5": 4,
+            "ndcg_at_5": 0.7,
+            "excerpt_recall_at_5": 0.8,
+            "uncovered": 0,
+            "incompatible_returned": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,917 @@
+{
+  "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+  "commit": "2c4055b12046f11709e9df2c122e59ffbdc2f900",
+  "ce": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "ce_commit": "1427fd652930e4ba29e8149678df786c240d8825",
+  "sha256": {
+    "ce-model_quint8_avx2.onnx": "6c2513767fb63d008a4377bef7a7a3555433d9436342bb53e35a3a72ffc52d4b",
+    "ce-tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+    "model_int8.onnx": "d6ea442ff6a891daefed7c83b2f596fc5dc66bf697e4d006236f64f34bbcf4c8",
+    "tokenizer.json": "b60b6b43406a48bf3638526314f3d232d97058bc93472ff2de930d43686fa441"
+  },
+  "input_sha256": "e8f245d428c1b3c8f80b527eb3c6879a5398b07d79274addbbc4f4953a2c39e4",
+  "index": "2a272a16fa55427e3fc515989ad3cf27a7996ee2d677665341b57c2afc06cf27",
+  "windows": 2223,
+  "docs": 771,
+  "build_seconds": 40.999,
+  "incompatible_results": 0,
+  "metrics": {
+    "all": {
+      "lexical": {
+        "n": 14,
+        "hits_at_1": 6,
+        "hits_at_5": 11,
+        "hits_at_20": 13,
+        "mrr_at_5": 0.5833
+      },
+      "semantic": {
+        "n": 14,
+        "hits_at_1": 3,
+        "hits_at_5": 7,
+        "hits_at_20": 12,
+        "mrr_at_5": 0.306
+      },
+      "rrf": {
+        "n": 14,
+        "hits_at_1": 6,
+        "hits_at_5": 13,
+        "hits_at_20": 13,
+        "mrr_at_5": 0.6274
+      },
+      "lexical_ce": {
+        "n": 14,
+        "hits_at_1": 3,
+        "hits_at_5": 10,
+        "hits_at_20": 13,
+        "mrr_at_5": 0.4429
+      },
+      "rrf_ce": {
+        "n": 14,
+        "hits_at_1": 5,
+        "hits_at_5": 10,
+        "hits_at_20": 13,
+        "mrr_at_5": 0.5238
+      }
+    },
+    "zh": {
+      "lexical": {
+        "n": 9,
+        "hits_at_1": 3,
+        "hits_at_5": 7,
+        "hits_at_20": 8,
+        "mrr_at_5": 0.537
+      },
+      "semantic": {
+        "n": 9,
+        "hits_at_1": 1,
+        "hits_at_5": 2,
+        "hits_at_20": 7,
+        "mrr_at_5": 0.1389
+      },
+      "rrf": {
+        "n": 9,
+        "hits_at_1": 3,
+        "hits_at_5": 8,
+        "hits_at_20": 8,
+        "mrr_at_5": 0.5833
+      },
+      "lexical_ce": {
+        "n": 9,
+        "hits_at_1": 3,
+        "hits_at_5": 7,
+        "hits_at_20": 8,
+        "mrr_at_5": 0.5556
+      },
+      "rrf_ce": {
+        "n": 9,
+        "hits_at_1": 5,
+        "hits_at_5": 7,
+        "hits_at_20": 8,
+        "mrr_at_5": 0.6481
+      }
+    },
+    "en": {
+      "lexical": {
+        "n": 5,
+        "hits_at_1": 3,
+        "hits_at_5": 4,
+        "hits_at_20": 5,
+        "mrr_at_5": 0.6667
+      },
+      "semantic": {
+        "n": 5,
+        "hits_at_1": 2,
+        "hits_at_5": 5,
+        "hits_at_20": 5,
+        "mrr_at_5": 0.6067
+      },
+      "rrf": {
+        "n": 5,
+        "hits_at_1": 3,
+        "hits_at_5": 5,
+        "hits_at_20": 5,
+        "mrr_at_5": 0.7067
+      },
+      "lexical_ce": {
+        "n": 5,
+        "hits_at_1": 0,
+        "hits_at_5": 3,
+        "hits_at_20": 5,
+        "mrr_at_5": 0.24
+      },
+      "rrf_ce": {
+        "n": 5,
+        "hits_at_1": 0,
+        "hits_at_5": 3,
+        "hits_at_20": 5,
+        "mrr_at_5": 0.3
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "h01",
+      "lang": "zh",
+      "version": "1.0.5",
+      "eligible": 649,
+      "ms": {
+        "lexical": 51.42,
+        "semantic": 8.49,
+        "lexical_ce": 1058.89,
+        "rrf_ce": 1129.31
+      },
+      "ranks": {
+        "lexical": 2,
+        "semantic": 12,
+        "rrf": 1,
+        "lexical_ce": 2,
+        "rrf_ce": 3
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:1:c6ddea0f2161",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:0:bd004f223eb9",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:1:5353f35c8a45",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:1:59accf6aec9e",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-branches-parallel-py.mdx:0:624889b1d058",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-sequence-nodes-py.mdx:0:9160efdb1257",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-sequence-add-sequence-py.mdx:0:fdeec81f8cb1",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:2:0e131e5370a0"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:0:bd004f223eb9",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:1:c6ddea0f2161",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:1:59accf6aec9e",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-branches-parallel-py.mdx:0:624889b1d058",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:1:5353f35c8a45"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:0:bd004f223eb9",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/stores.mdx:2:fe16e4c4cd54",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:0:4b2fce1ee359",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:4:c3ee916bdb12",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:0:bd004f223eb9",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:6:c5e7b978a98a",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64"
+        ]
+      }
+    },
+    {
+      "id": "h02",
+      "lang": "zh",
+      "version": "1.0.5",
+      "eligible": 649,
+      "ms": {
+        "lexical": 3.09,
+        "semantic": 8.01,
+        "lexical_ce": 1106.62,
+        "rrf_ce": 1178.34
+      },
+      "ranks": {
+        "lexical": 2,
+        "semantic": 10,
+        "rrf": 1,
+        "lexical_ce": 1,
+        "rrf_ce": 1
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-reducers-merge-does-not-clear-py.mdx:0:9003a1416cc5",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-state-pydantic-invalid-py.mdx:0:6d601d3062f5"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:6:9cacae6bf238",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:37:e846e33f82c3",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/MISSING_CHECKPOINTER.mdx:0:e3ea43b7d584",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:4:c3ee916bdb12",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:12:f8a6d4360e5f",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-interrupt-py.mdx:0:6fb3cef9cdf2",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:32:6889186cf1af",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-use-graph-api-send-command-py.mdx:0:ba84f047955f"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx:0:a5ec8a78c9a6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:32:6889186cf1af",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/MISSING_CHECKPOINTER.mdx:0:e3ea43b7d584"
+        ]
+      }
+    },
+    {
+      "id": "h03",
+      "lang": "en",
+      "version": "1.2.24",
+      "eligible": 771,
+      "ms": {
+        "lexical": 47.71,
+        "semantic": 9.23,
+        "lexical_ce": 1158.54,
+        "rrf_ce": 1036.0
+      },
+      "ranks": {
+        "lexical": 10,
+        "semantic": 2,
+        "rrf": 5,
+        "lexical_ce": 15,
+        "rrf_ce": 17
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:39:1b041952db99",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:9:2f8be1e40aee",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-recursion-limit-py.mdx:0:b272611df1d0",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-branches-limit-py.mdx:0:72d0713e5a11",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-impose-limit-py.mdx:0:d77350fbe4df"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:12:f8c0ba3ac91d",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/GRAPH_RECURSION_LIMIT.mdx:1:c1a6b4835b2b",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:10:bf910e445e29",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-assemble-graph-py.mdx:0:df150eea5fe5",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-thinking-in-graph-api-retry-policy-py.mdx:0:0a7b9e31a44c"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:9:2f8be1e40aee",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:39:1b041952db99",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:10:bf910e445e29",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:12:f8c0ba3ac91d",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/GRAPH_RECURSION_LIMIT.mdx:1:c1a6b4835b2b"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:39:1b041952db99",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:10:bf910e445e29",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:12:f8c0ba3ac91d",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:9:2f8be1e40aee",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-impose-limit-py.mdx:0:d77350fbe4df"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:39:1b041952db99",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:10:bf910e445e29",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:12:f8c0ba3ac91d",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:9:2f8be1e40aee",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:1:18e38b167ad9"
+        ]
+      }
+    },
+    {
+      "id": "h04",
+      "lang": "zh",
+      "version": "1.0.5",
+      "eligible": 649,
+      "ms": {
+        "lexical": 2.88,
+        "semantic": 8.49,
+        "lexical_ce": 1105.76,
+        "rrf_ce": 1056.1
+      },
+      "ranks": {
+        "lexical": 2,
+        "semantic": 4,
+        "rrf": 2,
+        "lexical_ce": 1,
+        "rrf_ce": 1
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:1:67ba115fdbf4",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/functional-api.mdx:15:ecee69d7dd08",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-interrupt-py.mdx:0:6fb3cef9cdf2",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:8:ce111b69dbb5"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-interrupts-approval-py.mdx:0:7e3321661a07",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-resume-py.mdx:0:37cdc16b265d",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:1:67ba115fdbf4",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:0:f3883fda0c1e"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:1:67ba115fdbf4",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-interrupts-approval-py.mdx:0:7e3321661a07",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-interrupt-py.mdx:0:6fb3cef9cdf2",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-resume-py.mdx:0:37cdc16b265d"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:1:67ba115fdbf4",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:35:bb37f79149b1",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+          "langgraph-docs-ba020fb8:src/oss/python/migrate/langgraph-supervisor.mdx:9:3d2bf74e02a1",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-send-command.mdx:5:8308fe866854"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:1:67ba115fdbf4",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:13:35beb74e386d",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:0:f3883fda0c1e",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-send-command.mdx:5:8308fe866854"
+        ]
+      }
+    },
+    {
+      "id": "h05",
+      "lang": "en",
+      "version": "1.2.24",
+      "eligible": 771,
+      "ms": {
+        "lexical": 4.21,
+        "semantic": 8.44,
+        "lexical_ce": 1117.25,
+        "rrf_ce": 1306.57
+      },
+      "ranks": {
+        "lexical": 1,
+        "semantic": 3,
+        "rrf": 1,
+        "lexical_ce": 5,
+        "rrf_ce": 2
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:17:1b772bb583d3",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/functional-api.mdx:16:501740a38dd6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:19:c5761fc64f8f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:18:9473920c1069",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:6:9037b5d46618"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:19:491e8211ea71",
+          "langgraph-docs-ba020fb8:src/oss/python/migrate/langgraph-supervisor.mdx:4:2646e7096b94",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:17:1b772bb583d3",
+          "langgraph-docs-ba020fb8:src/oss/python/migrate/langgraph-supervisor.mdx:10:ac715a815114",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:18:9473920c1069"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:17:1b772bb583d3",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:18:9473920c1069",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/functional-api.mdx:16:501740a38dd6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:19:491e8211ea71",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/backward-compatibility.mdx:6:c40c9d689f48"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:19:c5761fc64f8f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/backward-compatibility.mdx:6:c40c9d689f48",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:10:db6fe5363e79",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-interrupts-approval-py.mdx:0:7e3321661a07",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:18:9473920c1069"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:19:c5761fc64f8f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:18:9473920c1069",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-interrupts-approval-py.mdx:0:7e3321661a07",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/backward-compatibility.mdx:6:c40c9d689f48",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:6:9037b5d46618"
+        ]
+      }
+    },
+    {
+      "id": "h06",
+      "lang": "zh",
+      "version": "1.0.5",
+      "eligible": 649,
+      "ms": {
+        "lexical": 4.28,
+        "semantic": 10.13,
+        "lexical_ce": 1136.07,
+        "rrf_ce": 1083.4
+      },
+      "ranks": {
+        "lexical": 1,
+        "semantic": null,
+        "rrf": 1,
+        "lexical_ce": 2,
+        "rrf_ce": 1
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-send-command.mdx:3:68b5962e2aeb",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:33:93628ad0f25e",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-shape-py.mdx:0:d8b1fbf048a0",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-overview-command-parent-py.mdx:0:63f81d5cdb58",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-graph-py.mdx:0:012fc0fa10c1"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:13:99ac1d194383",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-define-steps-py.mdx:0:e442078851ce",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/sql-agent-explore-database-py.mdx:0:720c2e593b9d",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:8:cfbcd85e08a5"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-send-command.mdx:3:68b5962e2aeb",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:33:93628ad0f25e",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:13:99ac1d194383",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-send-command-command-parent-shape-py.mdx:0:d8b1fbf048a0"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:19:5cf893f657cb",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-send-command.mdx:3:68b5962e2aeb",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/add-memory.mdx:10:2e99e30fbdee",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:7:c3deba083f32",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/persistence.mdx:6:246e88be4f97"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-send-command.mdx:3:68b5962e2aeb",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/add-memory.mdx:10:2e99e30fbdee",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:7:c3deba083f32",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:8:2c58410bbfa3"
+        ]
+      }
+    },
+    {
+      "id": "h07",
+      "lang": "zh",
+      "version": "1.2.24",
+      "eligible": 771,
+      "ms": {
+        "lexical": 3.78,
+        "semantic": 9.0,
+        "lexical_ce": 1130.15,
+        "rrf_ce": 1075.75
+      },
+      "ranks": {
+        "lexical": 1,
+        "semantic": 19,
+        "rrf": 4,
+        "lexical_ce": 2,
+        "rrf_ce": 1
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:20:138bf01756d4",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:7:8b6e0db4bb22",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:8:04aa875f5930",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:19:5cf893f657cb",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:6:025d3a120e4d"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:8:04aa875f5930",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:10:c4f1ce5ded5c",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/overview.mdx:2:057ac473710e",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:11:11f3a9b9e077",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx:0:bd004f223eb9"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:8:04aa875f5930",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:7:8b6e0db4bb22",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:9:f6afd004705f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:19:5cf893f657cb",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/persistence.mdx:6:246e88be4f97"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:1:67ba115fdbf4",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:20:138bf01756d4",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/add-memory.mdx:10:2e99e30fbdee",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:19:5cf893f657cb",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/persistence.mdx:6:246e88be4f97"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:20:138bf01756d4",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/add-memory.mdx:10:2e99e30fbdee",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/persistence.mdx:6:246e88be4f97",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:0:f3883fda0c1e",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-subgraphs.mdx:19:5cf893f657cb"
+        ]
+      }
+    },
+    {
+      "id": "h08",
+      "lang": "en",
+      "version": "1.0.5",
+      "eligible": 649,
+      "ms": {
+        "lexical": 3.24,
+        "semantic": 6.85,
+        "lexical_ce": 1059.95,
+        "rrf_ce": 1072.68
+      },
+      "ranks": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "lexical_ce": 14,
+        "rrf_ce": 16
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:6:9cacae6bf238",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-define-steps-py.mdx:0:e442078851ce",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:0:01171445d352",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/frontend/graph-execution.mdx:0:d061f9ce97aa"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:6:9cacae6bf238",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:13:99ac1d194383",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:0:01171445d352",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:1:ce08a4012a95"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:6:9cacae6bf238",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-tools-py.mdx:0:6c008b355663",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:0:01171445d352",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-define-steps-py.mdx:0:e442078851ce",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/sql-agent-explore-database-py.mdx:0:720c2e593b9d"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:8:cfbcd85e08a5",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-sql-agent-hitl-assemble-py.mdx:0:c5feefa55325",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-test-retriever-tool-py.mdx:0:222ea7e44cea",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:0:01171445d352",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/workflows-agents.mdx:15:9daf9bf43398"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:13:99ac1d194383",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:1:ce08a4012a95",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:0:01171445d352",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:8:cfbcd85e08a5"
+        ]
+      }
+    },
+    {
+      "id": "h09",
+      "lang": "zh",
+      "version": "1.0.5",
+      "eligible": 649,
+      "ms": {
+        "lexical": 2.92,
+        "semantic": 7.37,
+        "lexical_ce": 979.22,
+        "rrf_ce": 911.5
+      },
+      "ranks": {
+        "lexical": 1,
+        "semantic": 12,
+        "rrf": 2,
+        "lexical_ce": 2,
+        "rrf_ce": 2
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:3:1957e8ffa4a7",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-test-retriever-tool-py.mdx:0:222ea7e44cea",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/local-server.mdx:6:a748e8840f53",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:4:1cab7a0c56af",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/thinking-in-graph-api.mdx:17:955e69a2e717"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:13:99ac1d194383",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:2:8e56928eab58",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:1:ce08a4012a95",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:12:52595113eb77"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:13:99ac1d194383",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:3:1957e8ffa4a7",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:11:6596cc473fed",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:2:8e56928eab58",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-test-retriever-tool-py.mdx:0:222ea7e44cea"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:4:1cab7a0c56af",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:3:1957e8ffa4a7",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:13:99ac1d194383",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:11:6596cc473fed"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:4:1cab7a0c56af",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:3:1957e8ffa4a7",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/test.mdx:2:8e56928eab58",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/sql-agent.mdx:11:09ad47c5f052"
+        ]
+      }
+    },
+    {
+      "id": "h10",
+      "lang": "zh",
+      "version": "1.2.24",
+      "eligible": 771,
+      "ms": {
+        "lexical": 3.37,
+        "semantic": 7.49,
+        "lexical_ce": 944.44,
+        "rrf_ce": 936.25
+      },
+      "ranks": {
+        "lexical": null,
+        "semantic": null,
+        "rrf": null,
+        "lexical_ce": null,
+        "rrf_ce": null
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:8:2c58410bbfa3",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-try-retrieval-question-py.mdx:0:bfe0ae256e79",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-assemble-graph-py.mdx:0:df150eea5fe5",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:6:b2bbee402998",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-try-rewrite-py.mdx:0:47f19ad00957"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/frontend/graph-execution.mdx:2:f9fabf52acc6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/thinking-in-graph-api.mdx:16:7fa0b8f5e605",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/frontend/graph-execution.mdx:7:18a7f443563e",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/interrupts.mdx:12:f8a6d4360e5f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:30:ce9e79e1df46"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-nodes-runtime-system-message-py.mdx:0:f5b94179f8da",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-nodes-retry-custom-py.mdx:0:eb882596f668",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:8:2c58410bbfa3",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/frontend/graph-execution.mdx:2:f9fabf52acc6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/thinking-in-graph-api.mdx:16:7fa0b8f5e605"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:8:2c58410bbfa3",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-generate-query-or-respond-py.mdx:0:8ed13f4c6155",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:6:b2bbee402998",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/add-memory.mdx:27:f923b9668033",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-try-generate-answer-py.mdx:0:c15f5b55abb4"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:8:2c58410bbfa3",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-generate-query-or-respond-py.mdx:0:8ed13f4c6155",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/agentic-rag.mdx:6:b2bbee402998",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/add-memory.mdx:27:f923b9668033",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/agentic-rag-try-retrieval-question-py.mdx:0:bfe0ae256e79"
+        ]
+      }
+    },
+    {
+      "id": "h11",
+      "lang": "en",
+      "version": "1.2.24",
+      "eligible": 771,
+      "ms": {
+        "lexical": 3.44,
+        "semantic": 6.08,
+        "lexical_ce": 1020.87,
+        "rrf_ce": 1031.93
+      },
+      "ranks": {
+        "lexical": 3,
+        "semantic": 5,
+        "rrf": 3,
+        "lexical_ce": 2,
+        "rrf_ce": 2
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/thinking-in-graph-api.mdx:12:3eebdddd59d4",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-thinking-in-graph-api-retry-policy-py.mdx:0:0a7b9e31a44c",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:26:739bf32466de",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-nodes.mdx:8:e8b191b44d25",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-control-flow-loops-branches-limit-py.mdx:0:72d0713e5a11"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:0:b7f320567606",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:3:c253aac619df",
+          "langgraph-docs-ba020fb8:src/oss/python/releases/changelog.mdx:0:9ec835b128dc",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:6:9037b5d46618",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:15:f426ae3f4d74"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/thinking-in-graph-api.mdx:12:3eebdddd59d4",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:23:d839002a0bc2",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:26:739bf32466de",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:10:bf910e445e29",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:0:b7f320567606"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-nodes.mdx:5:9aacc0bb7b2a",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:26:739bf32466de",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-nodes-node-defaults-py.mdx:0:d7462d947632",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-thinking-in-graph-api-retry-policy-py.mdx:0:0a7b9e31a44c",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:10:bf910e445e29"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:0:b7f320567606",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:26:739bf32466de",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:17:642d6b8f64fb",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:6:9037b5d46618",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-nodes.mdx:3:0e04b0339085"
+        ]
+      }
+    },
+    {
+      "id": "h12",
+      "lang": "zh",
+      "version": "1.0.5",
+      "eligible": 649,
+      "ms": {
+        "lexical": 3.09,
+        "semantic": 7.99,
+        "lexical_ce": 979.9,
+        "rrf_ce": 1016.59
+      },
+      "ranks": {
+        "lexical": 8,
+        "semantic": 1,
+        "rrf": 2,
+        "lexical_ce": 17,
+        "rrf_ce": 18
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:20:9f22efd13e91",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:4:c3ee916bdb12",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:2:cd4b42d90c18"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:1:d0a0beada8e2",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:19:c5761fc64f8f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:16:de31a42913d0",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/overview.mdx:2:057ac473710e"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:1:d0a0beada8e2",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:4:c3ee916bdb12",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:2:cd4b42d90c18",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/overview.mdx:2:057ac473710e"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:2:cd4b42d90c18",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/fault-tolerance.mdx:6:9037b5d46618",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:19:c5761fc64f8f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:25:68a060cea8d9",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:2:cd4b42d90c18",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:19:c5761fc64f8f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:16:de31a42913d0"
+        ]
+      }
+    },
+    {
+      "id": "h13",
+      "lang": "en",
+      "version": "1.2.24",
+      "eligible": 771,
+      "ms": {
+        "lexical": 3.99,
+        "semantic": 10.72,
+        "lexical_ce": 1127.2,
+        "rrf_ce": 1152.37
+      },
+      "ranks": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "lexical_ce": 2,
+        "rrf_ce": 2
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:20:9f22efd13e91",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:5:35487eb0c58f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:0:4b2fce1ee359",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:12:f8c0ba3ac91d"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:41:d06d7a7f94a9",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:25:68a060cea8d9",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-control-flow.mdx:0:e03006d70c7f",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:3:dd9a39104500"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:14:f8e4eca7c410",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:41:d06d7a7f94a9",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:20:9f22efd13e91"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:0:4b2fce1ee359",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/backward-compatibility.mdx:1:27ec835201b5",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:14:f8e4eca7c410"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:0:4b2fce1ee359",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:3:59dd58a0cc59",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/use-time-travel.mdx:2:e5a7c433ec64",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/checkpointers.mdx:14:f8e4eca7c410",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/backward-compatibility.mdx:0:f537463c6a15"
+        ]
+      }
+    },
+    {
+      "id": "h14",
+      "lang": "zh",
+      "version": "1.2.24",
+      "eligible": 771,
+      "ms": {
+        "lexical": 3.19,
+        "semantic": 10.11,
+        "lexical_ce": 1263.87,
+        "rrf_ce": 1039.35
+      },
+      "ranks": {
+        "lexical": 3,
+        "semantic": 8,
+        "rrf": 2,
+        "lexical_ce": 1,
+        "rrf_ce": 1
+      },
+      "top5": {
+        "lexical": [
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-reducers-merge-does-not-clear-py.mdx:0:9003a1416cc5",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:8:783284c1f860",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:9:b339d18b08d5",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-reducers-overwrite-clear-py.mdx:0:4a72ff5a7933"
+        ],
+        "semantic": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:8:e1be0b05c6ee",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:12:3b190d634dbc",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:9:b339d18b08d5",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:9:54556b01a1da",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:13:3d75ee09427e"
+        ],
+        "rrf": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:9:b339d18b08d5",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-reducers-merge-does-not-clear-py.mdx:0:9003a1416cc5",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:8:e1be0b05c6ee",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:13:3d75ee09427e"
+        ],
+        "lexical_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:5:720c65ae6343",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-state-reducer-invoke-py.mdx:0:34b88d7e7763",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-reducers-overwrite-clear-py.mdx:0:4a72ff5a7933",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:13:3d75ee09427e"
+        ],
+        "rrf_ce": [
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:6:cb3343cfc2b6",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api-state.mdx:5:720c65ae6343",
+          "langgraph-docs-ba020fb8:src/snippets/code-samples/langgraph-graph-api-state-reducer-invoke-py.mdx:0:34b88d7e7763",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/graph-api.mdx:13:3d75ee09427e",
+          "langgraph-docs-ba020fb8:src/oss/langgraph/pregel.mdx:8:e1be0b05c6ee"
+        ]
+      }
+    }
+  ]
+}

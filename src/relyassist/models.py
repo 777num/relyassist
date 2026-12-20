@@ -25,6 +25,7 @@ class SearchHit(BaseModel):
     score: float
     rank: int = 0
     method: str = "bm25"
+    explanation: dict[str, Any] = Field(default_factory=dict)
 
 
 class ToolResult(BaseModel):
@@ -53,7 +54,7 @@ class ChatRequest(BaseModel):
     package: str | None = None
     version: str | None = None
     project_path: str | None = None
-    retrieval_mode: Literal["bm25", "vector", "hybrid"] = "hybrid"
+    retrieval_mode: Literal["bm25", "vector", "rrf", "hybrid"] = "hybrid"
 
 
 class Citation(BaseModel):

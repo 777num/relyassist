@@ -311,6 +311,13 @@ async function loadThreads() {
   }
 }
 
+function setProjectPath(value) {
+  state.projectPath = value || "";
+  $("project-path").value = state.projectPath;
+  $("environment-button").classList.toggle("active", !!state.projectPath);
+  $("environment-button").title = state.projectPath || "设置可读取的项目路径";
+}
+
 async function loadThread(id) {
   if (state.busy) { toast("请先停止当前执行"); return; }
   notice("");
@@ -319,6 +326,7 @@ async function loadThread(id) {
     const data = await api(`/api/threads/${encodeURIComponent(id)}?project_id=${encodeURIComponent(project)}`);
     if (project !== state.project) return;
     state.thread = id;
+    setProjectPath(data.thread?.state?.environment?.project_path);
     inheritEnvironment();
     $("thread-title").textContent = data.thread?.title || "会话记录";
     $("messages").replaceChildren();
@@ -348,10 +356,8 @@ function newThread() {
   if (state.busy) { toast("请先停止当前执行"); return; }
   state.thread = null;
   state.run = null;
-  state.projectPath = "";
+  setProjectPath("");
   inheritEnvironment();
-  $("project-path").value = "";
-  $("environment-button").classList.remove("active");
   $("thread-title").textContent = "新的会话";
   $("messages").replaceChildren();
   $("welcome").hidden = false;
@@ -447,7 +453,7 @@ async function submitChat(message) {
     thread_id: state.thread,
     package: $("package").value || null,
     version: $("version").value.trim() || null,
-    project_path: state.projectPath || null,
+    project_path: state.projectPath,
     retrieval_mode: $("retrieval-mode").value,
   };
   try {
@@ -595,7 +601,14 @@ async function initialize() {
       $("mode-notice").textContent = "回答由模型生成；当前向量检索采用本地 TF-IDF 词项表示。配置 embedding API 后可使用语义向量。";
       $("mode-notice").hidden = false;
     }
-    if (config.project_roots?.length) $("allowed-roots").textContent = `允许读取：${Array.isArray(config.project_roots) ? config.project_roots.join("；") : config.project_roots}`;
+    if (Array.isArray(config.project_roots) && config.project_roots.length) {
+      $("allowed-roots").textContent = "可选目录包括 " + config.project_roots.join("、");
+      $("project-options").replaceChildren(...config.project_roots.map(path => {
+        const option = document.createElement("option");
+        option.value = path;
+        return option;
+      }));
+    }
   } else {
     $("provider-badge").textContent = "连接失败";
     notice(`无法读取服务配置：${results[0].reason.message}`);
@@ -668,13 +681,11 @@ $("memory-form").addEventListener("submit", async (event) => {
 $("environment-button").addEventListener("click", () => { $("project-path").value = state.projectPath; $("environment-dialog").showModal(); });
 $("environment-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  state.projectPath = $("project-path").value.trim();
-  $("environment-button").classList.toggle("active", !!state.projectPath);
-  $("environment-button").title = state.projectPath || "设置可读取的项目路径";
+  setProjectPath($("project-path").value.trim());
   $("environment-dialog").close();
   toast(state.projectPath ? "已设置项目路径，下次提问将使用只读工具" : "已清除项目路径");
 });
-$("clear-path").addEventListener("click", () => { $("project-path").value = ""; state.projectPath = ""; $("environment-button").classList.remove("active"); $("environment-dialog").close(); });
+$("clear-path").addEventListener("click", () => { setProjectPath(""); $("environment-dialog").close(); });
 document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => $(button.dataset.close).close()));
 document.querySelectorAll("[data-prompt]").forEach((button) => button.addEventListener("click", () => { $("message").value = button.dataset.prompt; $("message").focus(); }));
 document.addEventListener("keydown", (event) => {

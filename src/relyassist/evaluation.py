@@ -55,12 +55,12 @@ async def evaluate(
         update={
             "data_dir": output / "runtime",
             "tracerca_url": "",
-            **({} if live else {"model_provider": "extractive"}),
+            **({} if live else {"model_provider": "extractive", "embedding_provider": "tfidf"}),
         }
     )
     runtime = Runtime(effective)
     rows, manual = [], []
-    modes = ["bm25", "vector", "hybrid"] if mode == "all" else [mode]
+    modes = ["bm25", "vector", "rrf", "hybrid"] if mode == "all" else [mode]
 
     async def discard(event, payload):
         pass
@@ -165,7 +165,7 @@ async def evaluate(
             "created_at": datetime.now(UTC).isoformat(),
             "mode": "live" if live else "extractive",
             "model": settings.model if live else "extractive",
-            "embedding_provider": settings.embedding_provider,
+            "embedding_provider": effective.embedding_provider,
             "dataset_sha256": hashlib.sha256(raw.encode()).hexdigest(),
             "corpus": runtime.retriever.stats(),
             "n_cases": len(rows),
